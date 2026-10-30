@@ -1,0 +1,143 @@
+{
+  "managedBy": "ClinicOS_INTERACTIVE scripts/release-to-website.mjs",
+  "interactive": {
+    "name": "clinicos-interactive",
+    "version": "0.1.0",
+    "commit": "281cc3f0d9c249ee5d758a5891b4ef169a8875d3",
+    "dirty": false
+  },
+  "build": {
+    "mode": "production",
+    "builtAt": "2026-10-30T10:25:39.958Z",
+    "base": "./",
+    "noindex": true,
+    "debugHooks": "?debug=1 exposes read-only diagnostics only"
+  },
+  "files": [
+    {
+      "path": "assets/clinicApp-BKgCMMkI.js",
+      "bytes": 633167,
+      "sha256": "57909c24e1751a0711d202aee94f11c40bcf7fdac44d64bc186b514f11ae5eb4"
+    },
+    {
+      "path": "assets/index-0mMYUUvw.css",
+      "bytes": 6454,
+      "sha256": "9db3ba7f1496e9fd55ac9a5e3a58fbf4028799519b9c72fe6487bfcec4743904"
+    },
+    {
+      "path": "assets/index-CnhfRLPN.js",
+      "bytes": 13279,
+      "sha256": "bcea76e9489454216474a4462617bb4b7c6b75fbb3bdf94162374cb00521aa8f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 850,
+      "sha256": "095d90553a39ab9f217c004a18e61a60d34b2ba312da36b32bacf38d3eb186d4"
+    },
+    {
+      "path": "models/consult/ao.png",
+      "bytes": 183589,
+      "sha256": "529f659602933a78ce6a58829f0a76400b9ce6537860e9cdfcf554784b4bf0c4"
+    },
+    {
+      "path": "models/consult/consult.glb",
+      "bytes": 1128348,
+      "sha256": "5c38bcba588951fa09953921e779d1260ca3d7b43de904ba36caea3b322065a0"
+    },
+    {
+      "path": "models/consult/lightmap.png",
+      "bytes": 171254,
+      "sha256": "484c4c8a5725f8f77dcbbd9d3367cf0bb8ce8c6122a906690bf4434931bd9fa6"
+    },
+    {
+      "path": "models/doctor/ao.png",
+      "bytes": 190076,
+      "sha256": "df608d144eada0e99ea6015d44a1baebb792006f1f3506d348b32ab867b1f1e9"
+    },
+    {
+      "path": "models/doctor/doctor.glb",
+      "bytes": 858976,
+      "sha256": "f61a08fd4e32da1ffcc1cdd4b79f557eb5b64a7e93e0b763b41a646073e106c2"
+    },
+    {
+      "path": "models/doctor/lightmap.png",
+      "bytes": 203933,
+      "sha256": "a75556c9deb0d1af3bfb2e180035087b4ea66c5a83f5cc9525dd38fa33d7b93e"
+    },
+    {
+      "path": "models/lobby/ao.png",
+      "bytes": 213858,
+      "sha256": "a8ec209f0a264b1a1ffa7ffea49ba5e574fbfa553b6fbcad2c8b998661e96d3c"
+    },
+    {
+      "path": "models/lobby/lightmap.png",
+      "bytes": 165527,
+      "sha256": "f2bca23df012c8ff7c2c9e8f17d64748dfe73e79199abee2224634622ce4bc82"
+    },
+    {
+      "path": "models/lobby/lobby.glb",
+      "bytes": 2665864,
+      "sha256": "91876727e445f278116aaff619c09ebdb21b136a4a00accb023673f4f53a8a33"
+    },
+    {
+      "path": "models/nurse/ao.png",
+      "bytes": 185734,
+      "sha256": "1d00fd298e22dfd3d3c2425428c164667bca3d2e6249afeb5e2d25eb9b9bb3d8"
+    },
+    {
+      "path": "models/nurse/lightmap.png",
+      "bytes": 201507,
+      "sha256": "60be370b7f9ce9701e9fd6dfbcb7d7138d2d8ad97a963c543f7ae4fe1a76bdf4"
+    },
+    {
+      "path": "models/nurse/nurse.glb",
+      "bytes": 852964,
+      "sha256": "920dbd41b97867bc10b4fd499270ed963982b0408d903522961cf59f10a38afa"
+    },
+    {
+      "path": "models/office/ao.png",
+      "bytes": 188954,
+      "sha256": "c5521ea7ba29d224238af21a3832e14b393e08f78ae318cf7fc5ec89d6d5cad4"
+    },
+    {
+      "path": "models/office/lightmap.png",
+      "bytes": 189714,
+      "sha256": "4af2f6abf788b4fc7d38984b04fa44c06cad8d38533d484c883fb0bc4263686e"
+    },
+    {
+      "path": "models/office/office.glb",
+      "bytes": 990944,
+      "sha256": "42e5b9f42d09ae0acb219cd134d7a985ebcd7b78f768157051902ce24f9f95ef"
+    },
+    {
+      "path": "models/shell/ao.png",
+      "bytes": 109608,
+      "sha256": "a770778001f9c779282d8b7289ef7ecc08b19056cc2eb84a701de9535b4cb5a6"
+    },
+    {
+      "path": "models/shell/lightmap.png",
+      "bytes": 115822,
+      "sha256": "5379d88a04af6120b860dc872289d6915d07ef13bf32853b366e0331f0a497ad"
+    },
+    {
+      "path": "models/shell/shell.glb",
+      "bytes": 499268,
+      "sha256": "30aee7a61292d51e1f221a73a71bbd0626cfa8cfe97a6ec49872e855f5d90a32"
+    },
+    {
+      "path": "models/treatment/ao.png",
+      "bytes": 168728,
+      "sha256": "145d09b999b430e87e2870fe3e730e3872154532d9f6be841b162f993c138348"
+    },
+    {
+      "path": "models/treatment/lightmap.png",
+      "bytes": 183846,
+      "sha256": "4da3d33f4143337288bd869388bb2d089a3cee28296f4562fe8cb51c55a6034b"
+    },
+    {
+      "path": "models/treatment/treatment.glb",
+      "bytes": 612288,
+      "sha256": "40444b757426f862417ca5d61d7dc1b2ec5162315328ce03cf0108e90d587a30"
+    }
+  ]
+}
