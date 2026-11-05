@@ -3,36 +3,122 @@
   "interactive": {
     "name": "clinicos-interactive",
     "version": "0.1.0",
-    "commit": "281cc3f0d9c249ee5d758a5891b4ef169a8875d3",
+    "commit": "4b32f463d7a95efcca4fc73cb675036738019acc",
     "dirty": false
   },
   "build": {
     "mode": "production",
-    "builtAt": "2026-10-30T10:25:39.958Z",
+    "viteMode": "clinic",
+    "builtAt": "2026-11-05T10:44:17.416Z",
     "base": "./",
     "noindex": true,
     "debugHooks": "?debug=1 exposes read-only diagnostics only"
   },
+  "approvedCharacters": [
+    "AI2D-CONSULT-FULL",
+    "AI2D-CONSULT-HEAD",
+    "AI2D-DOCTOR-FULL",
+    "AI2D-DOCTOR-HEAD",
+    "AI2D-NURSE-FULL",
+    "AI2D-NURSE-HEAD",
+    "AI2D-OFFICE-FULL",
+    "AI2D-OFFICE-HEAD",
+    "AI2D-RECEPTION-FULL",
+    "AI2D-RECEPTION-HEAD",
+    "AI2D-TREATMENT-FULL",
+    "AI2D-TREATMENT-HEAD",
+    "AI2D-VISITOR-FULL"
+  ],
   "files": [
     {
-      "path": "assets/clinicApp-BKgCMMkI.js",
-      "bytes": 633167,
-      "sha256": "57909c24e1751a0711d202aee94f11c40bcf7fdac44d64bc186b514f11ae5eb4"
+      "path": "assets/clinicApp-BKKji1pe.js",
+      "bytes": 974763,
+      "sha256": "e12e692f257f360768f9324ac916b281c1cf3fd522a7981f545285e1f4e62f5c"
     },
     {
-      "path": "assets/index-0mMYUUvw.css",
-      "bytes": 6454,
-      "sha256": "9db3ba7f1496e9fd55ac9a5e3a58fbf4028799519b9c72fe6487bfcec4743904"
+      "path": "assets/index-CHdYr26M.css",
+      "bytes": 40140,
+      "sha256": "6e18851aa3d197f6b1e5462027916302f1431fe8d621b480edad840aa177df3f"
     },
     {
-      "path": "assets/index-CnhfRLPN.js",
-      "bytes": 13279,
-      "sha256": "bcea76e9489454216474a4462617bb4b7c6b75fbb3bdf94162374cb00521aa8f"
+      "path": "assets/index-DReRawh1.js",
+      "bytes": 13574,
+      "sha256": "7cf3bd6be2282fc9358d0362a819b62723ec6511916aea882dc10f519bfa9bb2"
+    },
+    {
+      "path": "characters/consult/consult_full_idle.png",
+      "bytes": 796949,
+      "sha256": "6061bcafeea871fa1fe6a5d012c14f1a7ab8065e2702d9ae2b483dc9d33ecb5f"
+    },
+    {
+      "path": "characters/consult/consult_head_idle.png",
+      "bytes": 322588,
+      "sha256": "95b08f80c833ec782b0f39e8649b2c845a6a0192b5ee8fc390ed1d93734ed486"
+    },
+    {
+      "path": "characters/doctor/doctor_full_idle.png",
+      "bytes": 670402,
+      "sha256": "7f6e7d68990dceda5ff1fe3d2dcc745981ee9342898574fe7bea4656bc79da1d"
+    },
+    {
+      "path": "characters/doctor/doctor_head_idle.png",
+      "bytes": 217660,
+      "sha256": "f510ddb3f594e7857b8d208c40af2a843b3e9cee08daef4399e73ef86107a5d7"
+    },
+    {
+      "path": "characters/nurse/nurse_full_idle.png",
+      "bytes": 559906,
+      "sha256": "3c086e6ef42905a8b0a56786ee133e360d4c0c2cfca1e9d2aede05570463ec6a"
+    },
+    {
+      "path": "characters/nurse/nurse_head_idle.png",
+      "bytes": 180487,
+      "sha256": "8982073a280a4552b8efed79aa4308b8b6a8260629c1dd43fde54fd361ebc507"
+    },
+    {
+      "path": "characters/office/office_full_idle.png",
+      "bytes": 620511,
+      "sha256": "bdf574e3e92816d1bad6f3eb15d0e2489b0877e4dd2b4120019fda229c95891c"
+    },
+    {
+      "path": "characters/office/office_head_idle.png",
+      "bytes": 234893,
+      "sha256": "15d3dcac3b06ef69ad8adb5062072d5d1dc63781143608a74c544560efe07c12"
+    },
+    {
+      "path": "characters/reception/reception_full_idle.png",
+      "bytes": 720520,
+      "sha256": "d607e1f90a298804d0a7352d4511ad55f94a1ce63d05c6643687620c3ec663d8"
+    },
+    {
+      "path": "characters/reception/reception_head_idle.png",
+      "bytes": 306253,
+      "sha256": "41d535d6083d88f848d5b5d7690c9be647bb78f31df51a0947d44e535e82e32a"
+    },
+    {
+      "path": "characters/treatment/treatment_full_idle.png",
+      "bytes": 547522,
+      "sha256": "c3c0b2ad31d40159a2ebb3eec45087b71fee62154c26285fccf63090cad0cd2c"
+    },
+    {
+      "path": "characters/treatment/treatment_head_idle.png",
+      "bytes": 204653,
+      "sha256": "a4bcfd6c840a3472d79f0525f9d661ca463a229925283b9a62b5528e76e30cea"
+    },
+    {
+      "path": "characters/visitor/visitor_full_idle.png",
+      "bytes": 618451,
+      "sha256": "52d7fcf6fe1601d7d742e63351d76a2483a30905c23c282f900753391d3508ea"
     },
     {
       "path": "index.html",
-      "bytes": 850,
-      "sha256": "095d90553a39ab9f217c004a18e61a60d34b2ba312da36b32bacf38d3eb186d4"
+      "bytes": 867,
+      "sha256": "7e1302f7cc27de08553b7d864b522bb7023843f579f5ba6fe7cb6286159cd9ee"
+    },
+    {
+      "path": "models/characters/reception-cast.glb",
+      "bytes": 425856,
+      "sha256": "7214bb23a3f7327e454b2972d7ba69060c665f33a133e4f3616dfd48698dbf5a"
     },
     {
       "path": "models/consult/ao.png",
