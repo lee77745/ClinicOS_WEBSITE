@@ -138,11 +138,12 @@ test('「日常」頁入口指向 /clinic/；公開頁面不再連到 /interacti
   assert.doesNotMatch(home, /\.glb/, '首頁不得載入 3D 模型');
 });
 
-test('浮動入口指向 /clinic/，小遊戲入口保留在 site.js', () => {
+test('三個獨立浮動入口：互動式診所 /clinic/、小遊戲 /game/、診所營運健檢；點擊事件各自獨立', () => {
   const siteJs = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'site.js'), 'utf8');
-  assert.match(siteJs, /var FLOAT_TOP = 'clinic';/);
-  assert.match(siteJs, /clinic: \{ href: '\/clinic\/'/);
-  assert.match(siteJs, /game: \{ href: '\/game\/'/);
+  assert.match(siteJs, /cls: 'float-entry--clinic', href: '\/clinic\/'.*event: 'clinicFloatingClick'/);
+  assert.match(siteJs, /cls: 'float-entry--game', href: '\/game\/'.*title: '挑戰當一天院長'.*event: 'gameFloatingClick'/);
+  assert.match(siteJs, /link\.href = CHECKUP_PATH \+ '\?from=floating-entry';/);
+  assert.match(siteJs, /'clinicCheckupFloatingClick'/);
 });
 
 test('官網沒有把 /clinic/ 放進 sitemap，robots 不變', () => {

@@ -508,9 +508,10 @@ body.is-locked .float-entry { opacity: 0; visibility: hidden; pointer-events: no
 }
 
 /* ---------------------------------------------------------------------
-   Floating stack (WEB-GAME-001) — the two entries share one fixed
-   bottom-right column: 「挑戰當一天院長」on top, the unchanged
-   「診所營運健檢」pill below, 10px apart. The column owns the position;
+   Floating stack (WEB-GAME-001; three entries since
+   CLINICOS-WEBSITE-INTERACTIVE-004) — one fixed bottom-right column,
+   top to bottom 「探索互動式診所」, 「挑戰當一天院長」, the unchanged
+   「診所營運健檢」pill, 10px apart. The column owns the position;
    the pills inside it flow statically. The empty column never eats clicks.
    --------------------------------------------------------------------- */
 .float-stack {
@@ -527,15 +528,20 @@ body.is-locked .float-entry { opacity: 0; visibility: hidden; pointer-events: no
 .float-stack .float-entry { position: static; pointer-events: auto; }
 .float-stack .float-entry:not(.is-visible) { pointer-events: none; }
 
-.float-entry--game {
+/* 「探索互動式診所」(CLINICOS-WEBSITE-INTERACTIVE-004) wears the same pill as the game entry */
+.float-entry--game,
+.float-entry--clinic {
   background: #FFFFFF;
   color: #16325C;
   border: 1px solid rgba(15, 127, 123, 0.35);
   box-shadow: 0 6px 20px -8px rgba(22, 50, 92, 0.35);
 }
-.float-entry--game .float-entry__icon { background: #0F7F7B; color: #FFFFFF; }
-.float-entry--game:hover { background: #EAF5F4; color: #16325C; }
-.float-entry--game:focus-visible { outline-color: #0F7F7B; }
+.float-entry--game .float-entry__icon,
+.float-entry--clinic .float-entry__icon { background: #0F7F7B; color: #FFFFFF; }
+.float-entry--game:hover,
+.float-entry--clinic:hover { background: #EAF5F4; color: #16325C; }
+.float-entry--game:focus-visible,
+.float-entry--clinic:focus-visible { outline-color: #0F7F7B; }
 
 /* the game invite owns the screen while open */
 body.has-game-invite .float-entry { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -546,10 +552,13 @@ body.has-game-invite .float-entry { opacity: 0; visibility: hidden; pointer-even
   }
 }
 @media (max-width: 480px) {
-  /* narrow phones: the game entry folds into a 48px icon button (full aria-label kept) */
-  .float-entry--game { min-height: 48px; width: 48px; height: 48px; padding: 0; justify-content: center; }
+  /* narrow phones: the clinic and game entries fold into 48px icon buttons (full aria-label kept) */
+  .float-entry--game,
+  .float-entry--clinic { min-height: 48px; width: 48px; height: 48px; padding: 0; justify-content: center; }
   .float-entry--game .float-entry__text,
-  .float-entry--game .float-entry__arrow { display: none; }
+  .float-entry--game .float-entry__arrow,
+  .float-entry--clinic .float-entry__text,
+  .float-entry--clinic .float-entry__arrow { display: none; }
 }
 
 /* ---------------------------------------------------------------------
