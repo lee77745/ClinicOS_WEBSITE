@@ -226,7 +226,7 @@
      《院長，今天又出事了！》（同網域 /game/）。
      - 只在首頁；同一瀏覽工作階段最多自動顯示一次（sessionStorage
        clinicos_game_invite_v1，實際顯示的當下就記錄）。
-     - 從遊戲返回（?from=game）不顯示，並記錄為已處理。
+     - 從遊戲（?from=game）或互動式診所（?from=clinic）返回不顯示，並記錄為已處理。
      - sessionStorage 不可用時不自動顯示；手機選單開著時這次不顯示
        （不強行關閉選單）。
      - X、點遮罩、Esc、「先逛逛官網」都能關閉；關閉後焦點回到原位。
@@ -247,8 +247,9 @@
     if (!store) return;                                       // 無法記錄就不自動顯示，避免每次都彈出
 
     try {
-      if (/(?:^|[?&])from=game(?:&|$)/.test(window.location.search)) {
-        store.setItem(KEY, 'from-game');                      // 從遊戲返回：不再邀請
+      var from = /(?:^|[?&])from=(game|clinic)(?:&|$)/.exec(window.location.search);
+      if (from) {
+        store.setItem(KEY, 'from-' + from[1]);                // 從遊戲／互動式診所返回：不再邀請
         return;
       }
       if (store.getItem(KEY)) return;
@@ -334,7 +335,8 @@
 
   /* ---------------------------------------------------------------
      Floating entries — right-bottom stack on every public page:
-       上：「挑戰當一天院長」→ /game/（WEB-GAME-001）
+       上：「探索互動式診所」→ /clinic/（CLINICOS-WEBSITE-INTERACTIVE-001；
+           原「挑戰當一天院長」→ /game/ 保留於 FLOAT_ENTRIES.game）
        下：「診所營運健檢」（原有入口；網址、文字、aria、出現時機與事件都不變）
      Never rendered on the checkup page itself (any query/hash).
      Appears after the reader scrolls 20% or stays 3 seconds (one shared timer).
@@ -350,15 +352,29 @@
     var stack = document.createElement('div');
     stack.className = 'float-stack';
 
+    /* CLINICOS-WEBSITE-INTERACTIVE-001：上方入口為「探索互動式診所」→ /clinic/（預設即 2D 版）。
+       位置與外觀（float-entry--game 樣式）不變，只換圖示（診所建築；手機只顯示圖示）；
+       原本的小遊戲入口保留在 FLOAT_ENTRIES.game，把 FLOAT_TOP 改回 'game' 即可恢復。 */
+    var FLOAT_TOP = 'clinic';
+    var FLOAT_ICONS = {
+      gamepad: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5.5"></rect><path d="M8 11v3M6.5 12.5h3"></path><circle cx="15.5" cy="11.5" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="17.5" cy="13.5" r="0.9" fill="currentColor" stroke="none"></circle></svg>',
+      clinic: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"></path><path d="M5 20.5V9.5L12 4l7 5.5v11"></path><path d="M12 8.5v5M9.5 11h5"></path><path d="M10 20.5v-3.5h4v3.5"></path></svg>',
+    };
+    var FLOAT_ENTRIES = {
+      game: { href: '/game/', aria: '挑戰當一天院長：3D 診所經營小遊戲', title: '挑戰當一天院長', sub: '3D 診所經營小遊戲', icon: 'gamepad', event: 'gameFloatingClick' },
+      clinic: { href: '/clinic/', aria: '探索互動式診所：走進六大空間，體驗 ClinicOS', title: '探索互動式診所', sub: '走進六大空間，體驗 ClinicOS', icon: 'clinic', event: 'clinicFloatingClick' },
+    };
+    var primary = FLOAT_ENTRIES[FLOAT_TOP];
+
     var game = document.createElement('a');
     game.className = 'float-entry float-entry--game';
-    game.href = '/game/';
-    game.setAttribute('aria-label', '挑戰當一天院長：3D 診所經營小遊戲');
+    game.href = primary.href;
+    game.setAttribute('aria-label', primary.aria);
     game.innerHTML =
-      '<span class="float-entry__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5.5"></rect><path d="M8 11v3M6.5 12.5h3"></path><circle cx="15.5" cy="11.5" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="17.5" cy="13.5" r="0.9" fill="currentColor" stroke="none"></circle></svg></span>' +
-      '<span class="float-entry__text"><span class="float-entry__title">挑戰當一天院長</span><span class="float-entry__sub">3D 診所經營小遊戲</span></span>' +
+      '<span class="float-entry__icon" aria-hidden="true">' + FLOAT_ICONS[primary.icon] + '</span>' +
+      '<span class="float-entry__text"><span class="float-entry__title">' + primary.title + '</span><span class="float-entry__sub">' + primary.sub + '</span></span>' +
       '<span class="float-entry__arrow" aria-hidden="true">›</span>';
-    game.addEventListener('click', function () { trackEvent('gameFloatingClick'); });
+    game.addEventListener('click', function () { trackEvent(primary.event); });
 
     var link = document.createElement('a');
     link.className = 'float-entry';
