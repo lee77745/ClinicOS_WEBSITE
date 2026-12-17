@@ -539,6 +539,13 @@
 .ck-lead__note { margin-top: var(--sp-3); font-size: var(--fs-small); color: var(--c-text-mute); max-width: 36em; }
 .ck-lead .form { margin-top: var(--sp-6); }
 .ck-lead .form__foot { margin-top: var(--sp-7); }
+/* CONTINUATION-12：個資告知與同意勾選（與 contact.html 的 v2.css 同一組樣式；本頁不載入 v2.css） */
+.ck-lead .v2-consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-small); line-height: 1.75; color: var(--c-text-soft); }
+.ck-lead .v2-consent input { margin-top: 0.35em; width: 18px; height: 18px; flex: none; accent-color: var(--c-accent); }
+.ck-lead .v2-privacy { margin-top: var(--sp-4); padding: 14px 16px; border-radius: 10px; background: var(--c-paper-sunken); font-size: 0.8125rem; line-height: 1.8; color: var(--c-text-soft); }
+.ck-lead .v2-privacy summary { cursor: pointer; color: var(--c-text); }
+.ck-lead .v2-privacy ul { margin: 8px 0 0; padding-left: 1.2em; }
+.ck-lead .v2-privacy a { text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 
 .ck-disclaimer {
   margin-top: var(--sp-9);

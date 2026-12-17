@@ -5,34 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F2">
 
-<title>未來｜ClinicOS 珂立雲</title>
-<meta name="description" content="AI 智慧助手、人員成長、經營成長——今天需要的只是開始，明天需要的，ClinicOS 也會準備好。這是 ClinicOS 的產品藍圖。">
+<title>未來｜診所數位化與產品藍圖｜ClinicOS 珂立雲</title>
+<meta name="description" content="ClinicOS 診所管理系統的產品藍圖：AI 智慧助手、人員成長、經營成長等發展方向，陪伴診所一步一步走向數位化與智慧營運。">
 <link rel="canonical" href="https://clinicos.com.tw/future.html">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="ClinicOS">
-<meta property="og:title" content="未來｜ClinicOS 珂立雲">
+<meta property="og:title" content="未來｜診所數位化與產品藍圖｜ClinicOS 珂立雲">
 <meta property="og:description" content="陪伴診所持續成長。">
 <meta property="og:url" content="https://clinicos.com.tw/future.html">
 <meta property="og:image" content="https://clinicos.com.tw/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="未來｜ClinicOS 珂立雲">
+<meta name="twitter:title" content="未來｜診所數位化與產品藍圖｜ClinicOS 珂立雲">
 <meta name="twitter:description" content="陪伴診所持續成長。">
 
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/future.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,8 +44,8 @@
       "@type": "WebPage",
       "@id": "https://clinicos.com.tw/future.html#webpage",
       "url": "https://clinicos.com.tw/future.html",
-      "name": "未來｜ClinicOS 珂立雲",
-      "description": "AI 智慧助手、人員成長、經營成長——今天需要的只是開始，明天需要的，ClinicOS 也會準備好。這是 ClinicOS 的產品藍圖。",
+      "name": "未來｜診所數位化與產品藍圖｜ClinicOS 珂立雲",
+      "description": "ClinicOS 診所管理系統的產品藍圖：AI 智慧助手、人員成長、經營成長等發展方向，陪伴診所一步一步走向數位化與智慧營運。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://clinicos.com.tw/#website"
@@ -72,6 +75,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -98,7 +107,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html">預約產品導覽</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -121,12 +130,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品導覽</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="fu">
+<main id="main" data-layout="brand" class="fu">
 
 <!-- =================================================================
      Hero
@@ -323,27 +332,32 @@
 <!-- =================================================================
      藍圖聲明
      ================================================================= -->
-<section class="fu-note" aria-label="產品藍圖說明">
+<!-- C23 ADDENDUM-04（UI-WEBSITE-CHAPTER-END-LAYOUT-001）：改為精簡說明區塊（內容不變，拆成三點）；
+     原本 36em 寬、上下大留白的單段文字只占左側。 -->
+<section class="fu-note" aria-labelledby="fu-note-title">
   <div class="shell">
-    <p class="fu-note__text">
-      本頁描述的是 ClinicOS 的產品藍圖與發展方向，非現行版本已提供的功能；
-      三張卡片下方的示意圖為說明用途，不是產品實際畫面。實際推出時間與內容，
-      將依開發進度與診所實際需求調整。
-    </p>
+    <div class="fu-note__box">
+      <p class="fu-note__label" id="fu-note-title">產品藍圖說明</p>
+      <ul class="fu-note__list">
+        <li>本頁描述的是 ClinicOS 的產品藍圖與發展方向，非現行版本已提供的功能。</li>
+        <li>三張卡片下方的示意圖為說明用途，不是產品實際畫面。</li>
+        <li>實際推出時間與內容，將依開發進度與診所實際需求調整。</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- =================================================================
-     CTA
+     品牌結語 — C23 ADDENDUM-04：原本這裡另有「下一章　啟程」按鈕，與下方 NEXT CHAPTER 重複導覽；
+     只保留品牌結語，下一章統一由 NEXT CHAPTER 區塊導覽。
      ================================================================= -->
-<section class="fu-cta" aria-label="前往下一章">
+<section class="fu-cta" aria-label="品牌結語">
   <div class="shell fu-cta__grid">
     <div class="fu-cta__word">
       <img class="fu-cta__logo" src="assets/brand/clinicos-logo-light.png" alt="ClinicOS 珂立雲" width="766" height="326" loading="lazy" decoding="async">
       <span class="fu-cta__bar" aria-hidden="true"></span>
-      <p class="fu-cta__text">我們會一直在，一起讓每一家診所更好。</p>
+      <p class="fu-cta__text">我們會一直在，<span class="v2-keep">一起讓每一家診所更好。</span></p>
     </div>
-    <a class="btn btn--primary" href="contact.html">下一章　啟程</a>
   </div>
 </section>
 
@@ -379,25 +393,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

@@ -119,7 +119,9 @@ test('Render 認證歸屬說明正確，並附官方連結', () => {
   assert.match(html, /href="https:\/\/render\.com\/docs\/certifications-compliance" target="_blank" rel="noopener noreferrer"/);
 });
 
-test('備份三項狀態標示正確；全系統備份明確為「規劃中」', () => {
+/* CONTINUATION-05-V2 UAT-WEBSITE-003：公開頁面不寫開發／發布進度（規劃中、尚未正式上線），
+   但資料保護的限制仍須如實揭露：全系統異地備份寫成「目前不提供」。 */
+test('備份三項狀態標示正確；全系統備份明確為「不提供」，且不寫開發進度', () => {
   const statusOf = (key) => {
     const block = section(html, `data-backup="${key}"`, '</h3>');
     const m = block.match(/class="sec-status[^"]*">([^<]+)</);
@@ -127,15 +129,15 @@ test('備份三項狀態標示正確；全系統備份明確為「規劃中」',
   };
   assert.equal(statusOf('snapshot'), '已啟用');
   assert.equal(statusOf('drive-photos'), '可設定');
-  assert.equal(statusOf('drive-full'), '規劃中');
+  assert.equal(statusOf('drive-full'), '不提供');
 
   const full = visibleText(section(html, 'data-backup="drive-full"', '<!-- ===== 05'));
-  assert.ok(full.includes('規劃中'));
-  assert.ok(full.includes('尚未正式上線'));
-  assert.doesNotMatch(full, /已啟用|已完成|已上線/);
+  assert.ok(full.includes('目前不提供 Google Drive 全系統自動異地備份'));
+  assert.doesNotMatch(full, /已啟用|已完成|已上線|規劃中|預計|尚未正式上線/);
 
   const faq = visibleText(section(html, 'data-sec="faq"', '</section>'));
-  assert.match(faq, /全系統自動異地備份目前仍在規劃中/);
+  assert.match(faq, /目前不提供 Google Drive 全系統自動異地備份/);
+  assert.doesNotMatch(faq, /規劃中|尚未正式上線/);
 });
 
 test('不存在誇大或不實的安全宣稱', () => {
@@ -174,7 +176,11 @@ test('FAQ 至少六題，結構化資料與頁面文字一致', () => {
 
 test('只用既有腳本與頁面專屬 CSS，不新增外部依賴', () => {
   const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(scripts.sort(), ['assets/js/clarity.js', 'assets/js/site.js']);
+  // C21 OD-40：GA4 全站，改由共用 ga4.js 載入（規格變更）
+  // C23 OD-C22-01：Cookie 事前同意 consent.js 先於分析程式載入（規格變更）；仍只有本站腳本、沒有外部依賴
+  // C23 ADDENDUM-05 OD-A4-01：網址資料保護 url-guard.js 在分析程式之前載入（規格變更）；仍只有本站腳本
+  assert.deepEqual(scripts.sort(), ['assets/js/clarity.js', 'assets/js/consent.js', 'assets/js/ga4.js', 'assets/js/site.js', 'assets/js/url-guard.js']);
+  assert.doesNotMatch(html, /<script[^>]+src="https?:\/\/|<link rel="(?:stylesheet|preconnect|preload)"[^>]+href="https?:\/\//, '不載入任何外部腳本或樣式（C23 字型自行託管）');
   assert.match(html, /<link rel="stylesheet" href="assets\/css\/security\.css">/);
   assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'css', 'security.css')));
 });

@@ -2,6 +2,17 @@
    ClinicOS — Chapter 05「經營」
 
    Page-scoped under .mg, plus the Website V2 navigation scoped to
+   ===================================================================== */
+
+/* C23 ADDENDUM-03 REV-02：還原 cf70f0d（2026-08-06）遺失的章節色彩變數（原值；mute 提高到 4.5:1 以上）。 */
+.mg {
+  --mg-ink: #1A3B32;
+  --mg-ink-soft: #3F534C;
+  --mg-body: #45514D;
+  --mg-mute: #5E6B66;
+  --mg-line: rgba(26, 59, 50, 0.14);
+  --mg-line-soft: rgba(26, 59, 50, 0.08);
+}
 
 /* --- Type ------------------------------------------------------------ */
 .mg .mg-h1 {
@@ -168,7 +179,7 @@
   gap: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
   align-items: center;
 }
-@media (min-width: 900px) { .mg-end__grid { grid-template-columns: 1.1fr 1fr auto; } }
+@media (min-width: 900px) { .mg-end__grid { grid-template-columns: 1.1fr 1fr; } }   /* C23 ADDENDUM-04：按鈕移除後改為兩欄 */
 .mg-end__line {
   font-family: var(--ff-display);
   font-weight: 400;

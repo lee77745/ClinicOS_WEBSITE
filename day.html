@@ -5,34 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F2">
 
-<title>一天｜ClinicOS 珂立雲</title>
-<meta name="description" content="開診之前、第一位顧客、有人改約、療程之中、結帳、打烊之前——一間診所的一天，不是十件事，是一條線。這是 ClinicOS 串起這一天的方式。">
+<title>一天｜從開診到打烊的診所工作流程｜ClinicOS 珂立雲</title>
+<meta name="description" content="開診之前、第一位顧客、有人改約、療程之中、結帳、打烊之前——ClinicOS 診所管理系統把櫃檯、診間與經營者的一天，串成同一條工作線。">
 <link rel="canonical" href="https://clinicos.com.tw/day.html">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="ClinicOS">
-<meta property="og:title" content="一天｜ClinicOS 珂立雲">
+<meta property="og:title" content="一天｜從開診到打烊的診所工作流程｜ClinicOS 珂立雲">
 <meta property="og:description" content="一天結束的時候，這一天還在。">
 <meta property="og:url" content="https://clinicos.com.tw/day.html">
 <meta property="og:image" content="https://clinicos.com.tw/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="一天｜ClinicOS 珂立雲">
+<meta name="twitter:title" content="一天｜從開診到打烊的診所工作流程｜ClinicOS 珂立雲">
 <meta name="twitter:description" content="一天結束的時候，這一天還在。">
 
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/day.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,8 +44,8 @@
       "@type": "WebPage",
       "@id": "https://clinicos.com.tw/day.html#webpage",
       "url": "https://clinicos.com.tw/day.html",
-      "name": "一天｜ClinicOS 珂立雲",
-      "description": "開診之前、第一位顧客、有人改約、療程之中、結帳、打烊之前——一間診所的一天，不是十件事，是一條線。這是 ClinicOS 串起這一天的方式。",
+      "name": "一天｜從開診到打烊的診所工作流程｜ClinicOS 珂立雲",
+      "description": "開診之前、第一位顧客、有人改約、療程之中、結帳、打烊之前——ClinicOS 診所管理系統把櫃檯、診間與經營者的一天，串成同一條工作線。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://clinicos.com.tw/#website"
@@ -72,6 +75,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -103,7 +112,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html">預約產品導覽</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -126,12 +135,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品導覽</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="day">
+<main id="main" data-layout="brand" class="day">
 
 <!-- =================================================================
      01 · Hero — before anyone opens the door
@@ -140,8 +149,8 @@
   <div class="shell day-hero__grid">
     <div class="day-hero__copy">
       <p class="eyebrow" data-reveal>CHAPTER 02．一天</p>
-      <h1 class="day-h1 day-hero__title" id="page-title" data-reveal data-reveal-step="1">一天，從還沒<br>開門的時候<br>開始。</h1>
-      <p class="day-lead day-hero__lead" data-reveal data-reveal-step="2">這一頁不介紹功能。我們只把一天走一遍——從開診之前，走到打烊之後。</p>
+      <h1 class="day-h1 day-hero__title" id="page-title" data-reveal data-reveal-step="1">一天，<br><span class="v2-keep">從還沒開門的</span><span class="v2-keep">時候開始。</span></h1>
+      <p class="day-lead day-hero__lead" data-reveal data-reveal-step="2">這一頁不介紹功能。我們只把一天走一遍——從開診之前，走到<span class="v2-keep">打烊之後。</span></p>
     </div>
 
     <figure class="day-hero__figure" data-reveal data-reveal-step="1">
@@ -195,7 +204,7 @@
                     srcset="assets/img/day-rt-workbench-800.avif 800w, assets/img/day-rt-workbench-1200.avif 1200w, assets/img/day-rt-workbench-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                     srcset="assets/img/day-rt-workbench-800.webp 800w, assets/img/day-rt-workbench-1200.webp 1200w, assets/img/day-rt-workbench-1600.webp 1600w">
-            <img src="assets/img/day-rt-workbench-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
+            <img data-zoom-title="每日工作台" data-zoom-src="assets/img/day-rt-workbench-1600.jpg" src="assets/img/day-rt-workbench-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                  srcset="assets/img/day-rt-workbench-800.jpg 800w, assets/img/day-rt-workbench-1200.jpg 1200w, assets/img/day-rt-workbench-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 每日工作台：當日預約十四人、當日銷售與耗療金額，以及依時段排列的預約名單。"
                  loading="lazy" decoding="async">
@@ -204,7 +213,8 @@
       </figure>
       <div class="day-moment__copy">
         <p class="day-time" data-reveal>07:40</p>
-        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">還沒有人推門進來，<br>今天的樣子已經在那裡。</h3>
+        <p class="v2-tags day-moment__device" data-reveal><span class="v2-device v2-device--desktop">電腦版</span></p>
+        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">還沒有人推門進來，<br>今天的樣子已經<span class="v2-keep">在那裡。</span></h3>
         <p class="day-body day-moment__line" data-reveal data-reveal-step="2">誰會來、要做什麼、上一次留下了什麼。不必問，也不必翻。</p>
       </div>
     </article>
@@ -218,7 +228,7 @@
                     srcset="assets/img/day-rt-customer-800.avif 800w, assets/img/day-rt-customer-1200.avif 1200w, assets/img/day-rt-customer-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                     srcset="assets/img/day-rt-customer-800.webp 800w, assets/img/day-rt-customer-1200.webp 1200w, assets/img/day-rt-customer-1600.webp 1600w">
-            <img src="assets/img/day-rt-customer-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
+            <img data-zoom-title="客戶中心" data-zoom-src="assets/img/day-rt-customer-1600.jpg" src="assets/img/day-rt-customer-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                  srcset="assets/img/day-rt-customer-800.jpg 800w, assets/img/day-rt-customer-1200.jpg 1200w, assets/img/day-rt-customer-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 客戶中心：一位顧客的累積消費、剩餘療程、最近消費紀錄與下一次預約。"
                  loading="lazy" decoding="async">
@@ -227,7 +237,8 @@
       </figure>
       <div class="day-moment__copy">
         <p class="day-time" data-reveal>09:30</p>
-        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">她坐下來的時候，<br>上一次的事還記得。</h3>
+        <p class="v2-tags day-moment__device" data-reveal><span class="v2-device v2-device--desktop">電腦版</span></p>
+        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">她坐下來的時候，<br>上一次的事<span class="v2-keep">還記得。</span></h3>
         <p class="day-body day-moment__line" data-reveal data-reveal-step="2">做過什麼、還剩幾堂、上次說了什麼。接待的人，不必再問一次。</p>
       </div>
     </article>
@@ -241,7 +252,7 @@
                     srcset="assets/img/day-rt-appointments-800.avif 800w, assets/img/day-rt-appointments-1200.avif 1200w, assets/img/day-rt-appointments-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                     srcset="assets/img/day-rt-appointments-800.webp 800w, assets/img/day-rt-appointments-1200.webp 1200w, assets/img/day-rt-appointments-1600.webp 1600w">
-            <img src="assets/img/day-rt-appointments-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
+            <img data-zoom-title="今日預約總表" data-zoom-src="assets/img/day-rt-appointments-1600.jpg" src="assets/img/day-rt-appointments-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                  srcset="assets/img/day-rt-appointments-800.jpg 800w, assets/img/day-rt-appointments-1200.jpg 1200w, assets/img/day-rt-appointments-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 今日預約總表：依時段排列的當日預約，分為需要醫師與不需要醫師兩欄。"
                  loading="lazy" decoding="async">
@@ -250,7 +261,8 @@
       </figure>
       <div class="day-moment__copy">
         <p class="day-time" data-reveal>11:20</p>
-        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">一通電話，<br>整個下午重排一次。</h3>
+        <p class="v2-tags day-moment__device" data-reveal><span class="v2-device v2-device--desktop">電腦版</span></p>
+        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">一通電話，<br>整個下午<span class="v2-keep">重排一次。</span></h3>
         <p class="day-body day-moment__line" data-reveal data-reveal-step="2">誰改了、誰空出來、誰接得上。順序會跟著動，不必重新記一遍。</p>
       </div>
     </article>
@@ -264,7 +276,7 @@
                     srcset="assets/img/day-rt-usage-800.avif 800w, assets/img/day-rt-usage-1200.avif 1200w, assets/img/day-rt-usage-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                     srcset="assets/img/day-rt-usage-800.webp 800w, assets/img/day-rt-usage-1200.webp 1200w, assets/img/day-rt-usage-1600.webp 1600w">
-            <img src="assets/img/day-rt-usage-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
+            <img data-zoom-title="耗療單總覽" data-zoom-src="assets/img/day-rt-usage-1600.jpg" src="assets/img/day-rt-usage-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                  srcset="assets/img/day-rt-usage-800.jpg 800w, assets/img/day-rt-usage-1200.jpg 1200w, assets/img/day-rt-usage-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 耗療單總覽：當日十四張耗療單，含客戶、服務人員與金額。"
                  loading="lazy" decoding="async">
@@ -273,7 +285,8 @@
       </figure>
       <div class="day-moment__copy">
         <p class="day-time" data-reveal>14:00</p>
-        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">療程結束，留下的<br>不只是「已完成」。</h3>
+        <p class="v2-tags day-moment__device" data-reveal><span class="v2-device v2-device--desktop">電腦版</span></p>
+        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">療程結束，留下的<br>不只是<span class="v2-keep">「已完成」。</span></h3>
         <p class="day-body day-moment__line" data-reveal data-reveal-step="2">誰做的、用了什麼、扣在哪一堂。當下就記在該記的位置。</p>
       </div>
     </article>
@@ -287,7 +300,7 @@
                     srcset="assets/img/day-rt-sales-800.avif 800w, assets/img/day-rt-sales-1200.avif 1200w, assets/img/day-rt-sales-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                     srcset="assets/img/day-rt-sales-800.webp 800w, assets/img/day-rt-sales-1200.webp 1200w, assets/img/day-rt-sales-1600.webp 1600w">
-            <img src="assets/img/day-rt-sales-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
+            <img data-zoom-title="銷售單總覽" data-zoom-src="assets/img/day-rt-sales-1600.jpg" src="assets/img/day-rt-sales-1200.jpg" sizes="(min-width: 1440px) 880px, (min-width: 900px) 62vw, calc(100vw - 40px)"
                  srcset="assets/img/day-rt-sales-800.jpg 800w, assets/img/day-rt-sales-1200.jpg 1200w, assets/img/day-rt-sales-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 銷售單總覽：當日十一張銷售單、收款方式與收款總金額。"
                  loading="lazy" decoding="async">
@@ -296,7 +309,8 @@
       </figure>
       <div class="day-moment__copy">
         <p class="day-time" data-reveal>16:10</p>
-        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">走到櫃檯前，<br>金額不必再算一次。</h3>
+        <p class="v2-tags day-moment__device" data-reveal><span class="v2-device v2-device--desktop">電腦版</span></p>
+        <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">走到櫃檯前，<br>金額不必<span class="v2-keep">再算一次。</span></h3>
         <p class="day-body day-moment__line" data-reveal data-reveal-step="2">買了什麼、付了多少、還差多少。都在同一張單上，收完就結。</p>
       </div>
     </article>
@@ -310,7 +324,7 @@
                     srcset="assets/img/day-rt-closing-700.avif 700w, assets/img/day-rt-closing-1000.avif 1000w, assets/img/day-rt-closing-1400.avif 1400w">
             <source type="image/webp" sizes="(min-width: 1440px) 760px, (min-width: 900px) 54vw, calc(100vw - 40px)"
                     srcset="assets/img/day-rt-closing-700.webp 700w, assets/img/day-rt-closing-1000.webp 1000w, assets/img/day-rt-closing-1400.webp 1400w">
-            <img src="assets/img/day-rt-closing-1000.jpg" sizes="(min-width: 1440px) 760px, (min-width: 900px) 54vw, calc(100vw - 40px)"
+            <img data-zoom-title="今日關帳確認" data-zoom-src="assets/img/day-rt-closing-1400.jpg" src="assets/img/day-rt-closing-1000.jpg" sizes="(min-width: 1440px) 760px, (min-width: 900px) 54vw, calc(100vw - 40px)"
                  srcset="assets/img/day-rt-closing-700.jpg 700w, assets/img/day-rt-closing-1000.jpg 1000w, assets/img/day-rt-closing-1400.jpg 1400w"
                  width="1400" height="1120" alt="ClinicOS 今日關帳確認：營業日、當日預約與來客、當日銷售與耗療金額，以及關帳後將鎖定的提示。"
                  loading="lazy" decoding="async">
@@ -319,11 +333,88 @@
       </figure>
       <div class="day-moment__copy">
         <p class="day-time" data-reveal>18:30</p>
+        <p class="v2-tags day-moment__device" data-reveal><span class="v2-device v2-device--desktop">電腦版</span></p>
         <h3 class="day-h3 day-moment__title" data-reveal data-reveal-step="1">今天到此為止，<br>而不是帶回家再看。</h3>
         <p class="day-body day-moment__line" data-reveal data-reveal-step="2">收了多少、做了幾張、還有什麼沒結。一次對完，然後關上。</p>
       </div>
     </article>
 
+  </div>
+</section>
+
+<!-- =================================================================
+     V2 · 同一天，三種介面（TASK-CLINICOS-WEBSITE-V2-MASTER-001 P1-03）
+     沿用本頁既有時間軸，只標出每個時刻在哪一種介面完成。
+     ================================================================= -->
+<section class="v2-sec v2-sec--sunken" id="three-ends" aria-labelledby="three-ends-title" data-feature-key="tablet">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>One day · Three interfaces</p>
+      <h2 class="v2-sec__title" id="three-ends-title" data-reveal data-reveal-step="1">同一天，<br>在三種介面上接力。</h2>
+      <p class="v2-sec__lead" data-reveal data-reveal-step="2">上面六個時刻，多半發生在櫃檯的電腦前。但一天裡還有很多工作，是在諮詢室、診間與療程床邊完成的。</p>
+    </header>
+
+    <ol class="v2-sec__body v2-flow">
+      <li class="v2-flow__step" data-reveal>
+        <span class="v2-flow__time">07:40・開診前</span>
+        <span class="v2-flow__title">預約與顧客資料準備</span>
+        <span class="v2-flow__desc">今天誰會來、要做什麼、上一次留下了什麼，在電腦上先看過一遍。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="1">
+        <span class="v2-flow__time">09:30・顧客報到</span>
+        <span class="v2-flow__title">顧客自行建檔</span>
+        <span class="v2-flow__desc">櫃檯把平板交給顧客，顧客自己填寫基本資料，員工確認後建檔。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="2">
+        <span class="v2-flow__time">09:40・初診接待</span>
+        <span class="v2-flow__title">健康聲明</span>
+        <span class="v2-flow__desc">在同一台平板上填寫健康聲明書並簽名，不必再另外抄寫一次。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal>
+        <span class="v2-flow__time">10:00・諮詢服務</span>
+        <span class="v2-flow__title">顧客資料與銷售作業</span>
+        <span class="v2-flow__desc">諮詢師在平板上查看顧客紀錄與剩餘療程，當場建立銷售單，顧客在平板上簽名確認。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="1">
+        <span class="v2-flow__time">13:30・療程前</span>
+        <span class="v2-flow__title">電子同意書與簽署</span>
+        <span class="v2-flow__desc">顧客在平板上閱讀同意書並完成簽署，文件直接留在顧客的紀錄裡。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="2">
+        <span class="v2-flow__time">13:45・療程過程</span>
+        <span class="v2-flow__title">臨床拍照</span>
+        <span class="v2-flow__desc">用手機拍下療程照片，直接歸到這位顧客、這一次療程。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--mobile">手機版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal>
+        <span class="v2-flow__time">13:50・醫師診療</span>
+        <span class="v2-flow__title">治療紀錄與人體圖部位標註</span>
+        <span class="v2-flow__desc">醫師在平板上的人體圖標註施作部位，留下治療紀錄。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="1">
+        <span class="v2-flow__time">14:00・療程完成</span>
+        <span class="v2-flow__title">療程消耗與簽名</span>
+        <span class="v2-flow__desc">在療程床邊建立耗療單，顧客簽名後立即扣除堂數。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="2">
+        <span class="v2-flow__time">18:30・診所打烊</span>
+        <span class="v2-flow__title">財務日結與經營分析</span>
+        <span class="v2-flow__desc">回到電腦，今天平板與手機留下的紀錄，已經在日結與報表裡。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦版</span></span>
+      </li>
+    </ol>
+
+    <p class="v2-note">顧客資料、銷售與耗療也可以在電腦版建立與管理；新客戶資料填寫（含健康告知書）與電子同意書，也可透過連結由顧客用自己的手機完成。</p>
+    <div class="v2-actions">
+      <a class="btn btn--ghost" href="system.html">看三種介面的完整功能</a>
+    </div>
   </div>
 </section>
 
@@ -397,7 +488,7 @@
       <h2 class="day-h2 day-cta__title" id="cta-title" data-reveal data-reveal-step="1">我們想先聽您說，<br>您診所的一天<br>長什麼樣子。</h2>
       <p class="day-lead day-cta__lead" data-reveal data-reveal-step="2">約四十五分鐘，我們一起把您診所的一天走一遍，看看哪一段常常斷掉，哪一段值得先接起來。</p>
       <div class="day-cta__actions" data-reveal data-reveal-step="3">
-        <a class="btn btn--on-ink" href="contact.html">預約產品導覽</a>
+        <a class="btn btn--on-ink" href="contact.html#start-form">預約免費產品展示</a>
         <a class="btn btn--ghost-on-ink" href="contact.html">聯絡我們</a>
       </div>
     </div>
@@ -442,25 +533,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

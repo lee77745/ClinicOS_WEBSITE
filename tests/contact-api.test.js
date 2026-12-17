@@ -30,11 +30,13 @@ const realFetch = globalThis.fetch.bind(globalThis);
 
 let lineCalls = [];
 let lineShouldFail = false;
+let lineDelayMs = 0;
 
 globalThis.fetch = async function (input, init) {
   const url = typeof input === 'string' ? input : String(input && input.url);
   if (url.startsWith('https://api.line.me/')) {
     lineCalls.push({ url, init, body: JSON.parse(init.body) });
+    if (lineDelayMs) await new Promise((r) => setTimeout(r, lineDelayMs));
     if (lineShouldFail) return { ok: false, status: 500 };
     return { ok: true, status: 200 };
   }
@@ -44,6 +46,7 @@ globalThis.fetch = async function (input, init) {
 function resetLineMock() {
   lineCalls = [];
   lineShouldFail = false;
+  lineDelayMs = 0;
 }
 
 /* --- 測試伺服器 ------------------------------------------------------- */
@@ -81,6 +84,7 @@ function validPayload(overrides) {
     email: 'test@example.com',
     when: '上午',
     note: '交接常常漏掉',
+    consent: '已閱讀並同意',   // CONTINUATION-12：後端驗證個資告知同意
     website: '',
   }, overrides || {});
 }
@@ -113,7 +117,7 @@ function sign(rawBody, secret) {
   return crypto.createHmac('sha256', secret).update(Buffer.from(rawBody, 'utf8')).digest('base64');
 }
 
-test.beforeEach(() => resetLineMock());
+test.beforeEach(() => { resetLineMock(); app.__test.resetLeadCache(); });
 
 /* =====================================================================
    1–5 · 驗證
@@ -130,12 +134,26 @@ test('01 · 缺必填欄位 → 400', async () => {
   assert.equal(lineCalls.length, 0, '驗證失敗不應呼叫 LINE');
 });
 
-test('02 · specialty 空白 → 400', async () => {
-  const res = await postContact(validPayload({ specialty: '   ' }));
+/* V2（ADDENDUM-01）：必填只剩診所名稱、聯絡人、聯絡電話；科別與 Email 改為選填 */
+test('02 · specialty 與 Email 留白 → 200，LINE 顯示「未填寫」；來源與個資告知會帶入', async () => {
+  const res = await postContact(validPayload({
+    specialty: '   ', email: '',
+    source: 'utm_source=fb; utm_campaign=t14; landing=/intro/', consent: '已閱讀並同意',
+  }));
 
-  assert.equal(res.status, 400);
-  assert.equal(res.body.ok, false);
-  assert.equal(lineCalls.length, 0);
+  assert.equal(res.status, 200);
+  assert.equal(lineCalls.length, 1);
+  const text = lineCalls[0].body.messages[0].text;
+  assert.match(text, /科別：\n未填寫/);
+  assert.match(text, /Email：\n未填寫/);
+  // C23 ADDENDUM-04 規格變更（OD-A3-07）：伺服器只留受控值 — fb、t14 不在受控清冊內 → other；到達頁路徑保留
+  assert.match(text, /來源：\nutm_source=other; utm_campaign=other; landing=\/intro\//);
+  assert.match(text, /個資告知：\n已閱讀並同意/);
+
+  const missingPhone = await postContact(validPayload({ phone: '' }));
+  assert.equal(missingPhone.status, 400, '聯絡電話仍為必填');
+  const tooLongSource = await postContact(validPayload({ source: 'x'.repeat(401) }));
+  assert.equal(tooLongSource.status, 400, '來源最多 400 字');
 });
 
 test('03 · specialty 超過 100 字 → 400', async () => {
@@ -180,12 +198,13 @@ test('06 · honeypot 有值 → 200 且不呼叫 LINE', async () => {
 test('07 · rate limit 第 6 次 → 429', async () => {
   const ip = nextIp();
 
+  // R3-08：內容相同會被視為重複提交，所以每次的需求說明不同
   for (let i = 1; i <= 5; i += 1) {
-    const res = await postContact(validPayload(), ip);
+    const res = await postContact(validPayload({ note: `第 ${i} 次` }), ip);
     assert.equal(res.status, 200, `第 ${i} 次應成功`);
   }
 
-  const sixth = await postContact(validPayload(), ip);
+  const sixth = await postContact(validPayload({ note: '第 6 次' }), ip);
   assert.equal(sixth.status, 429);
   assert.deepEqual(sixth.body, { ok: false, message: '送出次數過多，請稍後再試。' });
   assert.equal(lineCalls.length, 5, '被限流的第 6 次不得呼叫 LINE');
@@ -350,4 +369,73 @@ test('14 · webhook 可辨識 userId／groupId', async () => {
 
   // 非 JSON body → null（不丟例外）
   assert.equal(describeWebhookSources(Buffer.from('not json', 'utf8')), null);
+});
+
+/* =====================================================================
+   15–19 · R3-08 名單唯一識別與冪等
+   ===================================================================== */
+
+const SUB_A = 'r3sub-aaaaaaaaaaaaaaaaaaaa';
+
+test('15 · 成功送出回傳 lead_id；lead_id 不含表單個資', async () => {
+  const res = await postContact(validPayload({ submission_id: SUB_A }));
+  assert.equal(res.status, 200);
+  assert.equal(res.body.ok, true);
+  assert.match(res.body.lead_id, /^[0-9a-f-]{36}$/);
+  assert.equal(res.body.duplicate, undefined);
+  const serialized = JSON.stringify(res.body);
+  for (const v of ['王小明', '02-12345678', 'test@example.com', 'ClinicOS 測試診所']) {
+    assert.ok(!serialized.includes(v), `回應不得含個資：${v}`);
+  }
+  assert.equal(lineCalls.length, 1);
+});
+
+test('16 · 同一 submission_id 重試 → 同一 lead_id，LINE 只送一次', async () => {
+  const first = await postContact(validPayload({ submission_id: SUB_A }));
+  const retry = await postContact(validPayload({ submission_id: SUB_A, note: '網路重試時內容略有不同' }));
+  assert.equal(retry.status, 200);
+  assert.equal(retry.body.lead_id, first.body.lead_id);
+  assert.equal(retry.body.duplicate, true);
+  assert.equal(lineCalls.length, 1);
+});
+
+test('17 · 快速連點（併發）→ LINE 只送一次，兩個回應同一 lead_id', async () => {
+  lineDelayMs = 150;
+  const [a, b] = await Promise.all([
+    postContact(validPayload({ submission_id: SUB_A })),
+    postContact(validPayload({ submission_id: SUB_A })),
+  ]);
+  assert.equal(a.status, 200);
+  assert.equal(b.status, 200);
+  assert.equal(a.body.lead_id, b.body.lead_id);
+  assert.equal(lineCalls.length, 1);
+  assert.equal([a.body.duplicate, b.body.duplicate].filter(Boolean).length, 1);
+});
+
+test('18 · 成功後重新整理再送一次相同內容（新 submission_id）→ 視為同一筆', async () => {
+  const first = await postContact(validPayload({ submission_id: SUB_A }));
+  const again = await postContact(validPayload({ submission_id: 'r3sub-bbbbbbbbbbbbbbbbbbbb' }));
+  assert.equal(again.body.lead_id, first.body.lead_id);
+  assert.equal(again.body.duplicate, true);
+  assert.equal(lineCalls.length, 1);
+  // 內容不同 → 新的一筆
+  const other = await postContact(validPayload({ submission_id: 'r3sub-cccccccccccccccccccc', note: '另一個需求' }));
+  assert.notEqual(other.body.lead_id, first.body.lead_id);
+  assert.equal(lineCalls.length, 2);
+});
+
+test('19 · LINE 失敗 → 502 不發 lead_id；同一 submission 重試成功才發', async () => {
+  lineShouldFail = true;
+  const failed = await postContact(validPayload({ submission_id: SUB_A }));
+  assert.equal(failed.status, 502);
+  assert.equal(failed.body.lead_id, undefined);
+  lineShouldFail = false;
+  const retry = await postContact(validPayload({ submission_id: SUB_A }));
+  assert.equal(retry.status, 200);
+  assert.match(retry.body.lead_id, /^[0-9a-f-]{36}$/);
+  assert.equal(retry.body.duplicate, undefined);
+  assert.equal(lineCalls.length, 2);
+  // 格式不合的 submission_id 被忽略（仍可送出）
+  const bad = await postContact(validPayload({ submission_id: '<script>', note: 'x' }));
+  assert.equal(bad.status, 200);
 });

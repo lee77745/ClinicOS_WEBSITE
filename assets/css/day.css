@@ -130,7 +130,9 @@
 @media (min-width: 1000px) {
   .day-hero { min-height: 82vh; display: flex; align-items: center; }
   .day-hero__grid { width: 100%; }
-  .day-hero__copy { grid-column: 1 / 7; }
+  /* CONTINUATION-15 UI-WEBSITE-HERO-LINEBREAK-001: the copy also takes the empty 7th column, so 「從還沒開門的時候開始。」
+     fits on one line at the shared H1 size; the figure keeps columns 8–12 and its size. */
+  .day-hero__copy { grid-column: 1 / 8; }
   .day-hero__figure { grid-column: 8 / 13; }
   .day-hero__figure .media { aspect-ratio: 3 / 4; }
 }

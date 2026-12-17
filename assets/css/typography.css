@@ -1,0 +1,604 @@
+/* =====================================================================
+   CLINICOS WEBSITE TYPOGRAPHY & SPACING STANDARD V1.0
+   （CONTINUATION-23 ADDENDUM-03 REVISION-02：UI-WEBSITE-GLOBAL-TYPOGRAPHY／SPACING／WRAPPING-001）
+
+   全站字體、段落、換行與四種頁面版型的唯一標準。載入順序：density.css 之後、consent.css 之前。
+   - 第一節：標準設計變數（唯一來源；覆寫 tokens.css／chapter-system.css／home.css 的同名變數）
+   - 第二節：文字層級對照（既有元件 → 標準層級）。選擇器前綴 html body 只為了穩定勝過頁面 CSS 的特異度。
+   - 第三節：中文換行
+   - 第四節：表單共用規格
+   - 第五節：四種頁面版型（<main data-layout="brand|product|task|read">，區塊可再指定）
+   - 第六節：已登記的品牌例外
+   不使用 zoom／transform: scale()；不使用 !important；不使用固定高度。
+   斷點：手機 < 768px、平板 768–1023px、電腦 ≥ 1024px。字級一律以 rem 表示，保留瀏覽器文字放大。
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   一、標準設計變數
+   --------------------------------------------------------------------- */
+:root,
+html body main {
+  /* 字級（手機） */
+  --fs-brand-h1: 2rem;        /* 32 品牌形象主標題 */
+  --fs-page-h1: 1.75rem;      /* 28 一般頁面主標題 */
+  --fs-h2: 1.5rem;            /* 24 章節標題 */
+  --fs-h3: 1.25rem;           /* 20 次標題 */
+  --fs-h4: 1.125rem;          /* 18 段落小標 */
+  --fs-statement: 1.5rem;     /* 24 品牌陳述句（例外，見第六節；手機與 H2 同級，避免 14 字句子掉單字） */
+  --fs-lead: 1.125rem;        /* 18 導言 */
+  --fs-body: 1.0625rem;       /* 17 一般內文 */
+  --fs-label: 1rem;           /* 16 表單欄位名稱 */
+  --fs-input: 1rem;           /* 16 表單輸入文字（手機 16px 可避免 iOS 自動放大） */
+  --fs-aux: 0.875rem;         /* 14 輔助說明 */
+  --fs-nav: 1rem;             /* 16 導覽選單 */
+  --fs-button: 1rem;          /* 16 按鈕文字 */
+  --fs-meta: 0.8125rem;       /* 13 眉標／編號（裝飾性標籤，不承載必要資訊） */
+
+  /* 舊變數一律指向標準（既有 CSS 不必逐一改寫） */
+  --fs-hero: var(--fs-brand-h1);
+  --fs-display: var(--fs-brand-h1);
+  --fs-h1: var(--fs-page-h1);
+  --fs-list: var(--fs-body);
+  --fs-small: var(--fs-aux);
+  --fs-caption: var(--fs-aux);
+
+  /* 行高 */
+  --lh-h1: 1.25;
+  --lh-h2: 1.35;
+  --lh-h3: 1.45;
+  --lh-statement: 1.5;
+  --lh-body: 1.75;
+  --lh-hero: var(--lh-h1);
+  --lh-display: var(--lh-h1);
+  --lh-heading: var(--lh-h2);
+
+  /* 間距尺度：4、8、12、16、24、32、40、48、64、80 */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 2.5rem; --s-8: 3rem; --s-9: 4rem; --s-10: 5rem;
+  --sp-para: var(--s-3);                 /* 段落間距（手機 12） */
+  --sp-head: var(--s-3);                 /* 標題與內文 */
+  --sp-section: var(--s-6);              /* 章節間距（手機 32） */
+
+  /* 容器寬度 */
+  --w-read: 57.5rem;                     /* 920px 長文閱讀容器 */
+  --w-form: 46rem;                       /* 736px 表單 */
+  --w-content: 81.25rem;                 /* 1300px 一般內容（同 --grid-max） */
+
+  /* 文字色彩（對比 ≥ 4.5:1，紙色底） */
+  --c-text-mute: #646B70;                /* 4.98:1 */
+  --c-text-invert-mute: #9AA3A5;         /* 深色底次要字：墨綠底 4.7:1、墨黑底 7:1（原 #7E8688 約 3.3:1） */
+  --c-field-line: #7E858A;               /* 輸入框邊界 ≥ 3:1（WCAG 1.4.11） */
+}
+@media (min-width: 768px) {
+  :root,
+  html body main {
+    --fs-brand-h1: 2.5rem;     /* 40 */
+    --fs-page-h1: 2rem;        /* 32 */
+    --fs-h2: 1.75rem;          /* 28 */
+    --fs-h3: 1.375rem;         /* 22 */
+    --fs-h4: 1.1875rem;        /* 19 */
+    --fs-statement: 2.125rem;  /* 34 */
+    --fs-lead: 1.1875rem;      /* 19 */
+    --fs-body: 1.0625rem;      /* 17 */
+    --fs-input: 1.0625rem;     /* 17 */
+    --fs-aux: 0.9375rem;       /* 15 */
+    --sp-para: var(--s-4);     /* 16 */
+    --sp-head: var(--s-4);
+    --sp-section: var(--s-7);  /* 40 */
+  }
+}
+@media (min-width: 1024px) {
+  :root,
+  html body main {
+    --fs-brand-h1: 3rem;       /* 48 */
+    --fs-page-h1: 2.25rem;     /* 36 */
+    --fs-h2: 1.875rem;         /* 30 */
+    --fs-h3: 1.5rem;           /* 24 */
+    --fs-h4: 1.25rem;          /* 20 */
+    --fs-statement: 2.5rem;    /* 40 */
+    --fs-lead: 1.25rem;        /* 20 */
+    --fs-body: 1.125rem;       /* 18 */
+    --fs-input: 1.125rem;      /* 18 */
+    --sp-section: var(--s-8);  /* 48 */
+  }
+}
+
+/* 次要灰字：各章節自訂的「mute」色一律提高到 4.5:1 以上（保留原色相） */
+html body .st { --st-mute: #5E6B66; }
+html body .tg { --tg-mute: #5E6B66; }
+html body .day { --day-mute: #5E6577; }
+html body .dtd { --dtd-mute: #5E6577; }
+html body [data-nav="v2"] { --nav-mute: #5E6B66; }
+
+/* ---------------------------------------------------------------------
+   二、文字層級對照（既有元件 → 標準層級）
+   --------------------------------------------------------------------- */
+
+/* H1 品牌形象主標題（TYPE-A 八章與首頁）：由 --fs-hero／--fs-brand-h1 供應 */
+html body .home-hero--split .home-hero__title,
+html body .hero__title {
+  font-size: var(--fs-brand-h1);
+  line-height: var(--lh-h1);
+}
+
+/* H1 一般頁面主標題（TYPE-B／C／D） */
+html body .page-hero__title,
+html body .v2-hero__title,
+html body .ck-welcome__title,
+html body .ck-result__title {
+  font-size: var(--fs-page-h1);
+  line-height: var(--lh-h1);
+  font-weight: 500;
+}
+
+/* H2 章節標題 */
+html body .h2,
+html body .duo__title,
+html body .v2-sec__title,
+html body .sec__title, html body .flow__title, html body .out__title,
+html body .mth__title,
+html body .cta__title,
+html body .day .day-h2,
+html body .dtd .dtd-h2,
+html body .dtd .dtd-h3,
+html body .tr .tr-h2,
+html body .tr .tr-h3,
+html body .fu .fu-h2,
+html body .mg .mg-h2,
+html body .fu-more__title,
+html body .tg-move__name,
+html body .st-form__title,
+html body .st-way__title.st-ways__head,
+html body .ck-q__title,
+html body .ck-result__mode,
+html body .ck-cta__title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* H3 次標題 */
+html body .v2-panel__title,
+html body .v2-trio__name,
+html body .st-way__title,
+html body .day .day-h3,
+html body .mg .mg-h3,
+html body .fu-card__name,
+html body .tg-note__name,
+html body .ocard__lead,
+html body .v2-entry__title,
+html body .ck-pain__title,
+html body .ck-card__title,
+html body .ck-rest__title, html body .ck-demo__title, html body .ck-lead__title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 500;
+}
+
+/* H4 段落小標（卡片名稱、條列標題、常見問題） */
+html body .h3,
+html body .row__term,
+html body .qa__q,
+html body .v2-feat__name,
+html body .v2-mgroup__title,
+html body .cap__title,
+html body .mth__points h3,
+html body .ocard__text h3,
+html body .tg-q__ask,
+html body .fu-more__name,
+html body .v2-price__name,
+html body .v2-flow__title,
+html body .v2-steps b,
+html body .scope__name,
+html body .ck-note__title {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h3);
+  font-weight: 500;
+}
+
+/* 導言 */
+html body .lead,
+html body .page-hero__lead,
+html body .band__aside .lead,
+html body .v2-sec__lead,
+html body .v2-hero__lead,
+html body .hero__desc,
+html body .home-hero__desc,
+html body .cta__desc,
+html body .st .st-lead,
+html body .tg .tg-lead,
+html body .tg-cta__sub,
+html body .fu-hero__lead,
+html body .fu-card__claim,
+html body .ck-welcome__lead,
+html body .ck-result__lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+html body .day .day-lead, html body .dtd .dtd-lead, html body .tr .tr-lead,
+html body .mg .mg-lead, html body .fu .fu-lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+
+/* 一般內文 */
+html body .body,
+html body .prose p,
+html body .sec-points li,
+html body .sec-note,
+html body .sec-contact,
+html body .qa__answer p,
+html body .details__desc,
+html body .v2-trio__desc, html body .v2-trio__list,
+html body .v2-feat__desc,
+html body .v2-entry__desc,
+html body .v2-panel__lead,
+html body .v2-fit li,
+html body .v2-checklist li,
+html body .v2-steps span,
+html body .v2-flow__desc,
+html body .v2-video__track li,
+html body .v2-expert__areas li,
+html body .v2-expert__text > p,
+html body .v2-price__card > p:last-child,
+html body .mth__body,
+html body .fu-more__text,
+html body .fu-cta__text,
+html body .tr-cta__text,
+html body .st-look__say,
+html body .st-close__coda,
+html body .ck-option,
+html body .ck-welcome__note,
+html body .ck-card__summary,
+html body .ck-card__evidence-text,
+html body .ck-cta__body,
+html body .ck-demo__text,
+html body .ck-rest__empty,
+html body .ck-pain__value {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+html body .day .day-body, html body .dtd .dtd-body, html body .tr .tr-body, html body .mg .mg-body,
+html body .fu .fu-body, html body .st .st-body, html body .tg .tg-body,
+html body .dtd .dtd-points li, html body .fu .fu-card__list li, html body .mg .mg-item__line,
+html body .tg-note__points li, html body .tg-note__steps li, html body .tg-q__points li, html body .tg-q__steps li {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* 輔助說明（註記、資料來源、提示、表單說明） */
+html body .v2-note,
+html body .cap__body,            /* 首頁緊湊卡片短句（六欄能力卡、五欄時間軸、圖文經營卡、方法要點）：卡片短句＝輔助說明層級 */
+html body .tl__text,
+html body .ocard__text p,
+html body .ocard__note,
+html body .mth__points p,
+html body .sec-status,
+html body .form__hint,
+html body .v2-feat__meta,
+html body .v2-privacy,
+html body .ck-lead .v2-privacy,
+html body .row__cover,
+html body .sec-aside,
+html body .day-source__note, html body .dtd-source__note, html body .tr-source__note,
+html body .mg-source__text, html body .fu-note__text,
+html body .v2-expert__src,
+html body .v2-expert__areas small,
+html body .home-hero__devcap,
+html body .tr-step__kicker,
+html body .fu-card__role,
+html body .scope__list li,
+html body .ck-welcome__facts,
+html body .ck-progress__label,
+html body .ck-q__hint,
+html body .ck-pain__hint, html body .ck-pain__ends,
+html body .ck-nav__hint,
+html body .ck-chain,
+html body .ck-lead__note,
+html body .ck-note__text,
+html body .ck-resume,
+html body .ck-disclaimer {
+  font-size: var(--fs-aux);
+  line-height: var(--lh-body);
+}
+
+/* 眉標／英文小標／編號：統一 13px（原 11–12px） */
+html body .v2-device,
+html body .v2-sec__eyebrow,
+html body .v2-trio__kicker,
+html body .v2-entry__kicker,
+html body .next-chapter__en,
+html body .tg-move__en,
+html body .tg-note__en,
+html body .tg-note__idx,
+html body .page-hero__meta,
+html body .row__index,
+html body .row__note,
+html body .band__note,
+html body .sec-hero__en {
+  font-size: var(--fs-meta);
+}
+/* 深色影片卡上的眉標：比照 .v2-sec--ink（原墨綠字在墨黑底僅 1.97:1） */
+html body .v2-video .v2-sec__eyebrow { color: #A9C7BC; }
+
+/* 按鈕與導覽 */
+html body .btn,
+html body .btn--sm,
+html body main .btn,
+html body .hero__actions .btn, html body .cta__actions .btn,
+html body .band__actions .btn,
+html body .form__foot .btn,
+html body .header__cta {
+  font-size: var(--fs-button);
+}
+html body .nav__link { font-size: var(--fs-nav); }
+
+/* ---------------------------------------------------------------------
+   三、中文換行
+   - 標題：平衡換行（避免最後一行只剩一個字）
+   - 段落：pretty（瀏覽器避免過短的最後一行）
+   - line-break: strict：標點不落在行首
+   - 長網址與技術識別碼可在任意處換行，不造成水平溢出
+   不使用全域 keep-all／nowrap。
+   --------------------------------------------------------------------- */
+html body main { text-wrap: pretty; line-break: strict; overflow-wrap: break-word; }
+html body main :is(h1, h2, h3, h4, legend, summary, .lead, [class*="__title"], [class*="__line"], [class*="__claim"],
+  [class*="__name"], [class*="__lead"], [class*="__coda"], [class*="__say"], [class*="__quote"]) { text-wrap: balance; }
+/* C23 ADDENDUM-04（UI-WEBSITE-GLOBAL-WRAPPING-001）：閱讀、任務、產品三種版型的導言（.lead、*__lead）屬於一般段落，
+   依欄寬自然流動（平衡換行會把兩行導言切成等長，右側留下大片空白，例如隱私權政策頁首）。
+   品牌章節頁（data-layout="brand"）的導言是設計好的窄欄短句，維持平衡換行（已登記的品牌排版例外 E-7）。 */
+html body :is(main, section)[data-layout]:not([data-layout="brand"]) :is(.lead, [class*="__lead"]) { text-wrap: pretty; }
+html body main :is(a[href^="http"], a[href^="mailto:"], code, .pp-id) { overflow-wrap: anywhere; }
+/* 卡片短句：瀏覽器的 pretty 不處理中文單字孤行，短句改用平衡換行（Chrome 只對 6 行以內生效）；
+   時間軸在多欄模式下欄寬約 80–110px，固定 <br> 會切出「到了，」這類碎行，改由平衡換行決定。 */
+html body main :is(.cap__body, .tl__text, .ocard__text p, .ocard__note, .mth__points p, .v2-feat__meta) { text-wrap: balance; }
+html body .tl__text br { display: none; }
+/* 作者已用 <br> 指定斷句的標題：瀏覽器不會重新平衡 <br> 之後的那一段，原本以 em 設定的寬度上限
+   （例如 11em、13em）只比整段短一兩個字，就會把句尾單字擠到下一行。這類標題取消寬度上限，由版面欄寬決定。 */
+html body main :is(h1, h2, h3, h4, [class*="__line"], [class*="__claim"], [class*="__lead"], [class*="__say"], [class*="__coda"]):has(> br) { max-width: none; }
+
+/* ---------------------------------------------------------------------
+   四、表單共用規格（三處表單：預約產品展示、/intro/ 諮詢、營運健檢後續聯絡）
+   --------------------------------------------------------------------- */
+html body .form__grid { row-gap: var(--s-5); }
+html body .field__label {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.5;
+  color: var(--c-text);
+  margin-bottom: var(--s-2);
+}
+html body .field__input,
+html body .field__select,
+html body .field__textarea {
+  font-size: var(--fs-input);
+  line-height: 1.5;
+  color: var(--c-text);
+  background-color: var(--c-paper-raised);
+  border: 1px solid var(--c-field-line);
+  border-radius: 10px;
+  padding: 0.75rem 0.875rem;
+  min-height: 48px;
+}
+html body .field__textarea { line-height: var(--lh-body); min-height: 7.5rem; }
+html body .field__select {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314171A' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+}
+html body .field__input:hover,
+html body .field__select:hover,
+html body .field__textarea:hover { border-color: var(--c-text-soft); }
+html body .field__input:focus-visible,
+html body .field__select:focus-visible,
+html body .field__textarea:focus-visible,
+html body .field__input:focus,
+html body .field__select:focus,
+html body .field__textarea:focus {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 1px;
+  border-color: var(--c-accent);
+}
+html body .field__input::placeholder,
+html body .field__textarea::placeholder { color: var(--c-text-mute); opacity: 1; }
+html body .field__input[aria-invalid="true"],
+html body .field__select[aria-invalid="true"],
+html body .field__textarea[aria-invalid="true"] { border-color: #9B2C2C; border-width: 2px; }
+html body .v2-consent,
+html body .ck-lead .v2-consent {
+  font-size: var(--fs-label);
+  line-height: 1.6;
+  color: var(--c-text);
+}
+html body .v2-privacy summary { font-size: var(--fs-label); }
+html body .form__foot { margin-top: var(--s-6); gap: var(--s-4); }
+html body .form__foot .btn { min-height: 48px; }
+html body .form__hint { max-width: 46ch; color: var(--c-text-soft); }
+/* 填寫表單時，浮動互動入口與手機固定 CTA 不遮擋欄位（離開欄位後恢復） */
+html body:has(main form :is(input, select, textarea):focus) :is(.float-stack, .float-entry, .float-launcher, .v2-mcta--bar) { visibility: hidden; }
+
+/* ---------------------------------------------------------------------
+   五、四種頁面版型
+   TYPE-A brand    品牌敘事：首頁與八章。保留既有留白與章節節奏，只套用文字層級。
+   TYPE-B product  產品資訊：/intro/、system.html。章節間距 --sp-section。
+   TYPE-C task     功能操作：clinic-checkup.html、contact.html 的表單區。標題緊貼內容、首屏可見操作入口。
+   TYPE-D read     長文閱讀：privacy.html、security.html。置中閱讀容器 920px、內文靠左。
+   --------------------------------------------------------------------- */
+
+/* 共用：段落與條列（:where 不提高特異度，只作用於未自訂間距的段落） */
+html body :where([data-layout="product"], [data-layout="task"], [data-layout="read"]) :where(p, ul, ol, dl) + :where(p, ul, ol, dl) { margin-top: var(--sp-para); }
+
+/* TYPE-B 產品資訊 */
+html body :is(main, section)[data-layout="product"] .v2-sec { padding-block: var(--sp-section); }
+html body :is(main, section)[data-layout="product"] .v2-sec__lead { margin-top: var(--sp-head); }
+html body :is(main, section)[data-layout="product"] .v2-sec__body { margin-top: var(--s-6); }
+html body :is(main, section)[data-layout="product"] .v2-feat__desc,
+html body :is(main, section)[data-layout="product"] .v2-trio__desc { color: var(--c-text-soft); }
+
+/* TYPE-C 功能操作 */
+html body :is(main, section)[data-layout="task"].ck { padding-top: calc(var(--header-h) + var(--sp-section)); padding-bottom: var(--sp-section); }
+html body :is(main, section)[data-layout="task"] .ck-welcome__title { margin-top: var(--s-4); max-width: none; }
+html body :is(main, section)[data-layout="task"] .ck-welcome__lead { margin-top: var(--s-4); max-width: 34em; }
+html body :is(main, section)[data-layout="task"] .ck-welcome__note { margin-top: var(--sp-para); max-width: 40em; }
+html body :is(main, section)[data-layout="task"] .ck-welcome__facts { margin-top: var(--s-5); padding-top: var(--s-4); }
+html body :is(main, section)[data-layout="task"] .ck-welcome__actions { margin-top: var(--s-6); }
+html body :is(main, section)[data-layout="task"] .ck-q { padding-top: var(--s-6); }
+html body :is(main, section)[data-layout="task"] .ck-q__title { margin-top: var(--s-3); max-width: 32em; }
+html body :is(main, section)[data-layout="task"] .ck-options { margin-top: var(--s-5); }
+html body :is(main, section)[data-layout="task"] .ck-result__title { margin-top: var(--s-4); max-width: none; }
+html body :is(main, section)[data-layout="task"] .ck-result__lead { margin-top: var(--s-4); max-width: 34em; }
+html body :is(main, section)[data-layout="task"] .ck-top,
+html body :is(main, section)[data-layout="task"] .ck-result__mode,
+html body :is(main, section)[data-layout="task"] .ck-systemic,
+html body :is(main, section)[data-layout="task"] .ck-lead { margin-top: var(--s-8); }
+html body :is(main, section)[data-layout="task"] .ck-rest,
+html body :is(main, section)[data-layout="task"] .ck-demo,
+html body :is(main, section)[data-layout="task"] .ck-cta { margin-top: var(--s-9); }
+html body :is(main, section)[data-layout="task"] .ck-cta { padding-top: var(--s-6); }
+html body :is(main, section)[data-layout="task"] .ck-disclaimer { margin-top: var(--s-8); }
+/* 預約產品展示的表單區（在 TYPE-A 章節頁中以 TYPE-C 呈現） */
+html body :is(main, section)[data-layout="task"].st-form { padding-block: var(--s-9); }
+html body :is(main, section)[data-layout="task"] .st-form__head { max-width: var(--w-form); }
+html body :is(main, section)[data-layout="task"] .st-form__title { margin-top: var(--s-3); }
+html body :is(main, section)[data-layout="task"] .st-form__note { margin-top: var(--sp-head); max-width: none; }
+html body :is(main, section)[data-layout="task"] .st-form__body { margin-top: var(--s-6); max-width: var(--w-form); }
+html body :is(main, section)[data-layout="task"] .form { margin-top: 0; }
+
+/* TYPE-D 長文閱讀 */
+html body :is(main, section)[data-layout="read"] .shell { max-width: calc(var(--w-read) + var(--grid-gutter) * 2); }
+html body :is(main, section)[data-layout="read"] .page-hero { padding-top: calc(var(--header-h) + var(--s-8)); padding-bottom: var(--s-6); }
+html body :is(main, section)[data-layout="read"] .page-hero__title { margin-top: var(--s-3); max-width: none; }
+html body :is(main, section)[data-layout="read"] .page-hero__lead { margin-top: var(--sp-head); max-width: none; }
+html body :is(main, section)[data-layout="read"] .section,
+html body :is(main, section)[data-layout="read"] .section--tight { padding-block: calc(var(--sp-section) / 2); }
+html body :is(main, section)[data-layout="read"] .page-hero + .section { border-top: 0; }
+html body :is(main, section)[data-layout="read"] .section + .section { border-top: 1px solid var(--c-line); }
+html body :is(main, section)[data-layout="read"] .sec-head { max-width: none; }
+html body :is(main, section)[data-layout="read"] .sec-head .eyebrow,
+html body :is(main, section)[data-layout="read"] .duo__head .eyebrow {
+  font-size: var(--fs-aux);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--c-accent);
+}
+html body :is(main, section)[data-layout="read"] .sec-head .eyebrow::before { width: 16px; }
+html body :is(main, section)[data-layout="read"] .sec-head .h2 { margin-top: var(--s-2); }
+html body :is(main, section)[data-layout="read"] .sec-head .body,
+html body :is(main, section)[data-layout="read"] .sec-head .sec-points { margin-top: var(--sp-head); }
+html body :is(main, section)[data-layout="read"] .body,
+html body :is(main, section)[data-layout="read"] .sec-points li { color: var(--c-text-soft); }
+html body :is(main, section)[data-layout="read"] .sec-points { padding-left: 1.25em; }
+html body :is(main, section)[data-layout="read"] .sec-points li { padding-left: 0.25em; }
+html body :is(main, section)[data-layout="read"] .sec-points li + li { margin-top: var(--s-3); }
+html body :is(main, section)[data-layout="read"] .sec-points li::marker { color: var(--c-accent); }
+html body :is(main, section)[data-layout="read"] .sec-points strong { color: var(--c-text); }
+html body :is(main, section)[data-layout="read"] .sec-links { margin-top: var(--s-5); gap: var(--s-3); }
+html body :is(main, section)[data-layout="read"] .details { margin-top: var(--s-5); }
+html body :is(main, section)[data-layout="read"] .details__row { padding-block: var(--s-3); gap: var(--s-1) var(--s-5); }
+html body :is(main, section)[data-layout="read"] .details__term {
+  flex: 0 0 11rem;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-text);
+  padding-top: 0;
+}
+html body :is(main, section)[data-layout="read"] .details__desc { flex: 1 1 18rem; color: var(--c-text-soft); }
+/* security.html 的列表與常見問題沿用 page.css 的 12 欄格線，只在閱讀容器內收斂 */
+html body :is(main, section)[data-layout="read"] .duo { row-gap: var(--s-5); }
+html body :is(main, section)[data-layout="read"] .rows { margin-top: var(--s-5); }
+html body :is(main, section)[data-layout="read"] .row,
+html body :is(main, section)[data-layout="read"] .qa { padding-block: var(--s-5); }
+
+/* 隱私權政策：Cookie 與瀏覽器儲存（一般訪客摘要表＋可展開的技術清冊） */
+html body .pp-table { width: 100%; margin-top: var(--s-5); border-collapse: collapse; font-size: var(--fs-body); line-height: 1.6; }
+html body .pp-table caption { text-align: left; font-size: var(--fs-aux); color: var(--c-text-mute); padding-bottom: var(--s-2); caption-side: top; }
+html body .pp-table th,
+html body .pp-table td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--c-line); }
+html body .pp-table thead th { font-size: var(--fs-aux); font-weight: 500; color: var(--c-text-mute); border-bottom-color: var(--c-text-mute); }
+html body .pp-table tbody th { font-weight: 500; color: var(--c-text); }
+html body .pp-table[data-pp-cookie-summary] thead th:nth-child(1) { width: 22%; }
+html body .pp-table[data-pp-cookie-summary] thead th:nth-child(2) { width: 36%; }
+html body .pp-table[data-pp-cookie-summary] thead th:nth-child(3) { width: 28%; }
+html body .pp-table[data-pp-cookie-summary] thead th:nth-child(4) { width: 14%; }
+html body .pp-table td { color: var(--c-text-soft); }
+html body .pp-table :is(th, td) small { display: block; font-weight: 400; margin-top: var(--s-1); font-size: var(--fs-aux); color: var(--c-text-mute); }
+html body .pp-tag { display: inline-block; padding: 0 0.5rem; border-radius: var(--r-pill); border: 1px solid currentColor; font-size: var(--fs-aux); line-height: 1.6; white-space: nowrap; }
+html body .pp-tag--need { color: var(--c-accent); }
+html body .pp-tag--base { color: var(--c-text-soft); }
+html body .pp-details { margin-top: var(--s-6); border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-paper-raised); }
+html body .pp-details > summary { cursor: pointer; padding: var(--s-4) var(--s-5); font-size: var(--fs-label); font-weight: 500; color: var(--c-text); text-wrap: pretty; }
+html body .pp-details > summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 12px; }
+html body .pp-details[open] > summary { border-bottom: 1px solid var(--c-line); }
+html body .pp-details__body { padding: var(--s-2) var(--s-5) var(--s-5); }
+html body .pp-details .pp-table { font-size: var(--fs-aux); }
+html body .pp-id { font-family: var(--ff-mono); font-size: 0.9em; color: var(--c-text); }
+@media (max-width: 767px) {
+  /* 手機：表格改為卡片清冊，不水平捲動、不裁切 */
+  html body .pp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html body .pp-table,
+  html body .pp-table tbody,
+  html body .pp-table tr,
+  html body .pp-table th,
+  html body .pp-table td { display: block; width: 100%; }
+  html body .pp-table caption { display: block; width: 100%; }
+  html body .pp-table tr { padding-block: var(--s-3); border-bottom: 1px solid var(--c-line); }
+  html body .pp-table th,
+  html body .pp-table td { padding: var(--s-1) 0; border: 0; }
+  html body .pp-table td::before { content: attr(data-label) "："; color: var(--c-text-mute); font-size: var(--fs-aux); }
+  html body .pp-details__body { padding-inline: var(--s-4); }
+  html body .pp-details > summary { padding-inline: var(--s-4); }
+}
+
+/* ---------------------------------------------------------------------
+   六、已登記的品牌例外（理由見 WEBSITE_TYPOGRAPHY_SPACING_STANDARD_V1.md §例外）
+   E-1 品牌陳述句：八章的開場句、轉折句、收尾句與首頁敘事句，介於 H1 與 H2 之間。
+   E-2 章節名大字：下一章預告的章節名（next-chapter__name）與手機選單章節名，沿用 C23 尺寸。
+   E-3 眉標：章節眉標、英文小標維持 13–14px 裝飾性標籤，不承載必要資訊。
+   --------------------------------------------------------------------- */
+html body .day-open__line, html body .day-thread__line, html body .day-close__line, html body .day-close__coda,
+html body .dtd-open__line, html body .dtd-close__line,
+html body .tr-close__line,
+html body .mg-open__say, html body .mg-end__line,
+html body .fu-more__quote,
+html body .st-keep__line, html body .st-close__line,
+html body .tg-brand__line, html body .tg-cta__line,
+html body .tg-move__name--sentence,
+html body .quote, html body .statement {
+  font-size: var(--fs-statement);
+  line-height: var(--lh-statement);
+}
+html body .next-chapter__name { font-size: clamp(2.75rem, 1.512rem + 3.024vw, 3.78rem); }
+html body .menu__link { font-size: clamp(1.75rem, 7.2vw, 2.25rem); }
+html body [data-nav="v2"] .menu__link { font-size: 2.025rem; }
+html body { --fs-chapter-name: clamp(3.25rem, 1.344rem + 4.704vw, 5.88rem); }
+
+/* ---------------------------------------------------------------------
+   七、共用頁尾排版（C23 FINAL-UAT-CLOSEOUT，UI-WEBSITE-FOOTER-FONTSIZE-001）
+   13 個原生頁面共用。只放大頁尾字級並提高次要文字對比；四欄配置、八章節介紹、整列可點擊、
+   行高倍數與欄位間距沿用 components.css／v2.css，不另加留白。
+   桌機與平板（≥768px）：品牌名稱 20／品牌說明 17／欄位標題 20 半粗體／章節名稱 19／章節介紹 17／探索與支援連結 18。
+   手機（<768px）依可用寬度略收：18／16／18／18／16／17。
+   次要文字由 --c-text-mute（4.98:1）改用 --c-text-soft（約 7.3:1）；欄位標題改用 --c-text。
+   --------------------------------------------------------------------- */
+html body .footer { --ft-brand: 1.25rem; --ft-blurb: 1.0625rem; --ft-title: 1.25rem; --ft-ch-name: 1.1875rem; --ft-ch-desc: 1.0625rem; --ft-link: 1.125rem; }
+@media (max-width: 767px) {
+  html body .footer { --ft-brand: 1.125rem; --ft-blurb: 1rem; --ft-title: 1.125rem; --ft-ch-name: 1.125rem; --ft-ch-desc: 1rem; --ft-link: 1.0625rem; }
+}
+html body .footer__brand-name { font-size: var(--ft-brand); }
+html body .footer__blurb { font-size: var(--ft-blurb); }
+html body .footer__col-title { font-size: var(--ft-title); font-weight: 600; color: var(--c-text); }
+html body .footer__list a { font-size: var(--ft-link); }
+html body .footer__ch-name { font-size: var(--ft-ch-name); }
+html body .footer__ch-desc { font-size: var(--ft-ch-desc); color: var(--c-text-soft); }
+html body .footer__chapters a:hover .footer__ch-desc { color: var(--c-text); }

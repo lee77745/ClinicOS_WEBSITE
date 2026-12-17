@@ -63,7 +63,7 @@ test.after(() => {
   mailer.__setTransport(null);
   if (server) server.close();
 });
-test.beforeEach(() => { lineCalls = []; sentMail = []; lineShouldFail = false; mailShouldFail = false; });
+test.beforeEach(() => { lineCalls = []; sentMail = []; lineShouldFail = false; mailShouldFail = false; app.__test.resetLeadCache(); });
 
 let ipSeed = 0;
 function nextIp() { ipSeed += 1; return `10.30.${Math.floor(ipSeed / 250)}.${(ipSeed % 250) + 1}`; }
@@ -104,7 +104,10 @@ function validBody(overrides) {
       clinicProfile: { branchCount: '2_3', doctorCount: '2_3', staffCount: '6_10', dailyCustomerCount: '31_60', currentSystemState: 'multiple_systems' },
     },
   };
-  return Object.assign(body, overrides || {});
+  const merged = Object.assign(body, overrides || {});
+  // CONTINUATION-12：個資告知同意為必要條件；測試資料預設已同意
+  if (merged.lead && typeof merged.lead === 'object' && !('consent' in merged.lead)) merged.lead = Object.assign({ consent: '已閱讀並同意' }, merged.lead);
+  return merged;
 }
 
 async function post(body) {

@@ -2,6 +2,20 @@
    ClinicOS — Chapter 06「未來」
 
    Page-scoped under .fu, plus the Website V2 navigation scoped to
+   ===================================================================== */
+
+/* C23 ADDENDUM-03 REV-02：還原 cf70f0d（2026-08-06）遺失的章節色彩變數（原值；mute 提高到 4.5:1 以上）。
+   遺失後「更多可能」區塊背景變透明，淺色字落在米色底上幾乎看不見。 */
+.fu {
+  --fu-ink: #1A3B32;
+  --fu-ink-soft: #3F534C;
+  --fu-body: #45514D;
+  --fu-mute: #5E6B66;
+  --fu-line: rgba(26, 59, 50, 0.14);
+  --fu-line-soft: rgba(26, 59, 50, 0.08);
+  --fu-gold: #B98D4E;
+  --fu-gold-text: #C0985E;   /* C23 ADDENDUM-04 OD-A3-03：深綠底上的一般尺寸金色「文字」（同色相、提高明度）4.60:1；大字、圖示與星形仍用 --fu-gold */
+}
 
 /* ---------------------------------------------------------------------
    Type
@@ -220,7 +234,7 @@
   display: flex;
   align-items: flex-start;
   gap: clamp(1.25rem, 1rem + 1.6vw, 2.25rem);
-  max-width: 34em;
+  max-width: 46em;   /* C23 ADDENDUM-04：原 34em 讓說明擠在左側並留下「加入。」單獨一行 */
 }
 .fu-more__star { width: clamp(52px, 4.6vw, 72px); height: clamp(52px, 4.6vw, 72px); flex: none; color: var(--fu-gold); }
 .fu-more__star svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; }
@@ -231,7 +245,7 @@
   line-height: 1.3;
   color: var(--c-text-invert);
 }
-.fu-more__note { margin-top: clamp(0.875rem, 0.7rem + 0.8vw, 1.25rem); color: var(--c-text-invert-soft); }
+.fu .fu-more__note { margin-top: clamp(0.875rem, 0.7rem + 0.8vw, 1.25rem); color: var(--c-text-invert-soft); } /* 與 .fu-body 同元素：提高特異度，深色底上維持淺色字 */
 
 .fu-more__grid {
   margin-top: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem);
@@ -252,13 +266,14 @@
   font-family: var(--ff-display);
   font-weight: 500;
   font-size: clamp(1.0625rem, 0.98rem + 0.42vw, 1.25rem);
-  color: var(--fu-gold);
+  color: var(--fu-gold-text);
 }
 .fu-more__text { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.9; color: var(--c-text-invert-soft); }
 
 .fu-more__quote {
-  margin-top: clamp(3rem, 2.2rem + 3.4vw, 5rem);
-  padding-top: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  /* C23 ADDENDUM-04：原 margin 5rem＋padding 3.5rem（桌機約 136px）在深綠區塊中留下過大的空白 */
+  margin-top: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  padding-top: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
   border-top: 1px solid rgba(247, 245, 242, 0.16);
   text-align: center;
   font-family: var(--ff-display);
@@ -269,17 +284,19 @@
 }
 .fu-more__quote em { font-style: normal; color: var(--fu-gold); }
 
-/* Roadmap disclosure — plain words, on the page, not in a tooltip */
-.fu-note { padding-block: clamp(2.5rem, 1.8rem + 2.6vw, 4rem); }
-.fu-note__text {
-  max-width: 36em;
-  font-size: var(--fs-meta);
-  line-height: 1.9;
-  color: var(--fu-mute);
-  padding-top: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
-  border-top: 1px solid var(--fu-line-soft);
+/* Roadmap disclosure — plain words, on the page, not in a tooltip.
+   C23 ADDENDUM-04：精簡說明區塊 — 全欄寬的淺框，標籤在左、三點說明在右（窄螢幕上下排列），上下留白縮小。 */
+.fu-note { padding-block: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
+.fu-note__box {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: clamp(1rem, 0.85rem + 0.6vw, 1.375rem) clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
+  border: 1px solid var(--fu-line-soft);
+  border-radius: 12px;
 }
-
+@media (min-width: 900px) { .fu-note__box { grid-template-columns: 9em minmax(0, 1fr); align-items: baseline; } }
+.fu-note__label { font-family: var(--ff-display); font-size: var(--fs-aux); font-weight: 500; color: var(--fu-ink); }
+.fu-note__list { margin: 0; padding-left: 1.1em; list-style: disc; display: grid; gap: 0.25rem; font-size: var(--fs-aux); line-height: 1.75; color: var(--fu-mute); }
 /* ---------------------------------------------------------------------
    CTA — same bar as chapter 04, pointing at the next chapter
    --------------------------------------------------------------------- */
@@ -288,7 +305,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;            /* C23 ADDENDUM-04：只剩品牌結語（下一章由 NEXT CHAPTER 導覽），置中 */
   gap: clamp(1.25rem, 1rem + 1.6vw, 2rem);
 }
 .fu-cta__word { display: flex; align-items: center; gap: clamp(0.875rem, 0.7rem + 0.8vw, 1.25rem); }

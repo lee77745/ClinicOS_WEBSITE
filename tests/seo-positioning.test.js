@@ -62,15 +62,18 @@ test('首頁 Title 以「診所管理系統」為主要定位', () => {
 test('首頁 Description 說明產品定位與涵蓋範圍', () => {
   const desc = meta(read('index.html'), 'name', 'description');
   assert.ok(desc.startsWith('ClinicOS 珂立雲診所管理系統'), desc);
-  for (const word of ['客戶管理', '療程管理', '營收分析', '庫存採購', '臨床影像管理']) {
+  // CONTINUATION-18 OD-15：正式版採購／進貨頁仍為示範資料，「庫存採購」改為「庫存管理」
+  for (const word of ['客戶管理', '療程管理', '營收分析', '庫存管理', '臨床影像管理']) {
     assert.ok(desc.includes(word), `首頁 Description 缺少「${word}」`);
   }
+  assert.ok(!desc.includes('庫存採購'), '首頁 Description 不得再宣稱庫存採購');
 });
 
 test('首頁內文有自然的產品定位說明，原有 H1 不變', () => {
   const html = read('index.html');
-  assert.ok(html.includes('ClinicOS 是協助診所整合日常作業與經營管理的診所管理系統，涵蓋客戶關係、療程管理、營收分析、庫存採購及臨床影像管理。'));
-  assert.match(html, /<h1 class="home-hero__title"[^>]*>讓診所營運，<br>更專注在<span class="home-hero__accent">重要的事<\/span>。<\/h1>/);
+  assert.ok(html.includes('ClinicOS 是協助診所整合日常作業與經營管理的診所管理系統，涵蓋客戶關係、療程管理、營收分析、庫存管理及臨床影像管理。'));
+  // CONTINUATION-05-V2 UAT-WEBSITE-001：字句不變，只用 v2-keep 讓每個片語不斷開（「事。」不單獨成行）
+  assert.match(html, /<h1 class="home-hero__title"[^>]*><span class="v2-keep">讓診所營運，<\/span><br><span class="v2-keep">更專注在<\/span><span class="v2-keep"><span class="home-hero__accent">重要的事<\/span>。<\/span><\/h1>/);
 });
 
 for (const [file, spec] of Object.entries(TARGETS)) {

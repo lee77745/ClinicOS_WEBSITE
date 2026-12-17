@@ -280,7 +280,7 @@
   color: var(--c-text-mute);
   padding-top: 0.25rem;
 }
-.details__desc { flex: 1 1 16rem; font-size: var(--fs-small); color: var(--c-text-soft); }
+.details__desc { flex: 1 1 16rem; margin: 0; font-size: var(--fs-small); color: var(--c-text-soft); } /* C22：<dd> 預設左邊距歸零（目前只有 privacy.html 使用） */
 
 
 /* =====================================================================

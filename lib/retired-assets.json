@@ -1,0 +1,7 @@
+{
+  "_note": "已撤回、不得對外提供的素材（OD-30／C21 OD-45）。server.js 對這些路徑一律回 404；scripts/release-gate.mjs G10／R6 檢查不得被追蹤、引用或出現在發布樹。路徑一律小寫、以 / 開頭。",
+  "paths": [
+    "/assets/img/v2/phone-employee-home-390.jpg",
+    "/assets/img/v2/zoom/phone-employee-home.jpg"
+  ]
+}

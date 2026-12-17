@@ -24,15 +24,18 @@
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/management.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,6 +75,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -98,7 +107,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html">預約產品導覽</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -121,12 +130,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品導覽</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="mg">
+<main id="main" data-layout="brand" class="mg">
 
 <!-- =================================================================
      Hero
@@ -149,7 +158,7 @@
                 srcset="assets/img/mg-rt-sales-800.avif 800w, assets/img/mg-rt-sales-1200.avif 1200w, assets/img/mg-rt-sales-1600.avif 1600w">
         <source type="image/webp" sizes="(min-width: 1000px) 62vw, calc(100vw - 40px)"
                 srcset="assets/img/mg-rt-sales-800.webp 800w, assets/img/mg-rt-sales-1200.webp 1200w, assets/img/mg-rt-sales-1600.webp 1600w">
-        <img src="assets/img/mg-rt-sales-1200.jpg" sizes="(min-width: 1000px) 62vw, calc(100vw - 40px)"
+        <img data-zoom-title="營收與業績" data-zoom-src="assets/img/mg-rt-sales-1600.jpg" src="assets/img/mg-rt-sales-1200.jpg" sizes="(min-width: 1000px) 62vw, calc(100vw - 40px)"
              srcset="assets/img/mg-rt-sales-800.jpg 800w, assets/img/mg-rt-sales-1200.jpg 1200w, assets/img/mg-rt-sales-1600.jpg 1600w"
              width="1600" height="1000" alt="ClinicOS 營收與業績：今日銷售金額與實收金額、銷售單數、退費金額，以及本月至今銷售金額。"
              decoding="async" fetchpriority="high">
@@ -178,7 +187,7 @@
                     srcset="assets/img/mg-rt-sales-800.avif 800w, assets/img/mg-rt-sales-1200.avif 1200w, assets/img/mg-rt-sales-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                     srcset="assets/img/mg-rt-sales-800.webp 800w, assets/img/mg-rt-sales-1200.webp 1200w, assets/img/mg-rt-sales-1600.webp 1600w">
-            <img src="assets/img/mg-rt-sales-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+            <img data-zoom-title="營收與業績" data-zoom-src="assets/img/mg-rt-sales-1600.jpg" src="assets/img/mg-rt-sales-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                  srcset="assets/img/mg-rt-sales-800.jpg 800w, assets/img/mg-rt-sales-1200.jpg 1200w, assets/img/mg-rt-sales-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 營收與業績：今日銷售金額與實收金額、銷售單數、退費金額，以及本月至今銷售金額。"
                  loading="lazy" decoding="async">
@@ -205,7 +214,7 @@
                     srcset="assets/img/mg-rt-customers-800.avif 800w, assets/img/mg-rt-customers-1200.avif 1200w, assets/img/mg-rt-customers-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                     srcset="assets/img/mg-rt-customers-800.webp 800w, assets/img/mg-rt-customers-1200.webp 1200w, assets/img/mg-rt-customers-1600.webp 1600w">
-            <img src="assets/img/mg-rt-customers-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+            <img data-zoom-title="負債療程查詢" data-zoom-src="assets/img/mg-rt-customers-1600.jpg" src="assets/img/mg-rt-customers-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                  srcset="assets/img/mg-rt-customers-800.jpg 800w, assets/img/mg-rt-customers-1200.jpg 1200w, assets/img/mg-rt-customers-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 負債療程查詢：客戶總數、剩餘療程總數、剩餘價值總額與平均剩餘療程，以及逐筆剩餘進度。"
                  loading="lazy" decoding="async">
@@ -224,7 +233,7 @@
                     srcset="assets/img/mg-rt-treatments-800.avif 800w, assets/img/mg-rt-treatments-1200.avif 1200w, assets/img/mg-rt-treatments-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                     srcset="assets/img/mg-rt-treatments-800.webp 800w, assets/img/mg-rt-treatments-1200.webp 1200w, assets/img/mg-rt-treatments-1600.webp 1600w">
-            <img src="assets/img/mg-rt-treatments-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+            <img data-zoom-title="耗療單查詢" data-zoom-src="assets/img/mg-rt-treatments-1600.jpg" src="assets/img/mg-rt-treatments-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                  srcset="assets/img/mg-rt-treatments-800.jpg 800w, assets/img/mg-rt-treatments-1200.jpg 1200w, assets/img/mg-rt-treatments-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 耗療單查詢：期間內的耗療單數、耗療總金額、退款金額與平均客單價，以及查詢條件。"
                  loading="lazy" decoding="async">
@@ -251,9 +260,9 @@
                     srcset="assets/img/mg-rt-inventory-800.avif 800w, assets/img/mg-rt-inventory-1200.avif 1200w, assets/img/mg-rt-inventory-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                     srcset="assets/img/mg-rt-inventory-800.webp 800w, assets/img/mg-rt-inventory-1200.webp 1200w, assets/img/mg-rt-inventory-1600.webp 1600w">
-            <img src="assets/img/mg-rt-inventory-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+            <img data-zoom-title="品項管理" data-zoom-src="assets/img/mg-rt-inventory-1600.jpg" src="assets/img/mg-rt-inventory-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                  srcset="assets/img/mg-rt-inventory-800.jpg 800w, assets/img/mg-rt-inventory-1200.jpg 1200w, assets/img/mg-rt-inventory-1600.jpg 1600w"
-                 width="1600" height="1000" alt="ClinicOS 庫存品項：品項總數與分類統計，以及含目前庫存、安全庫存與補貨點的品項清單。"
+                 width="1600" height="1000" alt="ClinicOS 庫存・品項管理：品項總數與分類統計，以及含目前庫存、安全庫存與補貨點的品項清單。"
                  loading="lazy" decoding="async">
           </picture>
         </div>
@@ -276,7 +285,7 @@
                     srcset="assets/img/mg-rt-finance-800.avif 800w, assets/img/mg-rt-finance-1200.avif 1200w, assets/img/mg-rt-finance-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                     srcset="assets/img/mg-rt-finance-800.webp 800w, assets/img/mg-rt-finance-1200.webp 1200w, assets/img/mg-rt-finance-1600.webp 1600w">
-            <img src="assets/img/mg-rt-finance-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+            <img data-zoom-title="日結帳報表" data-zoom-src="assets/img/mg-rt-finance-1600.jpg" src="assets/img/mg-rt-finance-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                  srcset="assets/img/mg-rt-finance-800.jpg 800w, assets/img/mg-rt-finance-1200.jpg 1200w, assets/img/mg-rt-finance-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 日結帳報表：當日經營摘要與現金、信用卡、轉帳、行動支付各自的金額與佔比。"
                  loading="lazy" decoding="async">
@@ -295,7 +304,7 @@
                     srcset="assets/img/mg-rt-analytics-800.avif 800w, assets/img/mg-rt-analytics-1200.avif 1200w, assets/img/mg-rt-analytics-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                     srcset="assets/img/mg-rt-analytics-800.webp 800w, assets/img/mg-rt-analytics-1200.webp 1200w, assets/img/mg-rt-analytics-1600.webp 1600w">
-            <img src="assets/img/mg-rt-analytics-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+            <img data-zoom-title="銷售單查詢" data-zoom-src="assets/img/mg-rt-analytics-1600.jpg" src="assets/img/mg-rt-analytics-1200.jpg" sizes="(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                  srcset="assets/img/mg-rt-analytics-800.jpg 800w, assets/img/mg-rt-analytics-1200.jpg 1200w, assets/img/mg-rt-analytics-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 銷售單查詢：指定月份的銷售筆數、金額、退款與平均客單價，以及逐筆付款方式明細。"
                  loading="lazy" decoding="async">
@@ -307,15 +316,49 @@
 </section>
 
 <!-- =================================================================
+     V2 · 從現場到經營（TASK-CLINICOS-WEBSITE-V2-MASTER-001 P1-06）
+     六項經營分析不變；補充三端的資料如何成為經營資訊。
+     ================================================================= -->
+<section class="v2-sec v2-sec--raised" id="continuity" aria-labelledby="continuity-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>From the floor to the numbers</p>
+      <h2 class="v2-sec__title" id="continuity-title" data-reveal data-reveal-step="1">報表上的數字，<br>是現場一筆一筆留下來的。</h2>
+      <p class="v2-sec__lead" data-reveal data-reveal-step="2">上面六個面向，資料不是月底才補進來的。它們來自每天在櫃檯、諮詢室、診間與療程床邊完成的作業，在哪一種介面完成，都寫進同一份資料。</p>
+    </header>
+    <ol class="v2-sec__body v2-flow">
+      <li class="v2-flow__step" data-reveal>
+        <span class="v2-flow__title">現場留下紀錄</span>
+        <span class="v2-flow__desc">預約、報到、銷售、耗療與簽名，在電腦或平板上當下完成；療程照片用手機拍下歸檔。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦版</span><span class="v2-device v2-device--tablet">平板版</span><span class="v2-device v2-device--mobile">手機版</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="1">
+        <span class="v2-flow__title">同一份資料，沒有轉檔</span>
+        <span class="v2-flow__desc">三種介面讀寫同一套系統，不是三套系統互相同步；不必在下班後把紙本或另一個檔案再輸入一次。</span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="2">
+        <span class="v2-flow__title">日結與經營分析</span>
+        <span class="v2-flow__desc">當天的收款、銷售與耗療進到日結；累積下來，就是銷售、客戶、療程、庫存、財務與經營的六個面向。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦版</span></span>
+      </li>
+    </ol>
+    <div class="v2-actions">
+      <a class="btn btn--primary" href="contact.html#start-form" data-cta="mg_continuity">預約免費產品展示</a>
+      <a class="btn btn--ghost" href="system.html">看三種介面怎麼串起來</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
      Ending
      ================================================================= -->
 <section class="mg-end mg-end--beige" aria-labelledby="end-title">
   <div class="shell mg-end__grid">
-    <h2 class="mg-end__line" id="end-title" data-reveal>數據不是為了記錄過去，<br>而是讓未來更值得期待。</h2>
+    <h2 class="mg-end__line" id="end-title" data-reveal>數據不是為了記錄過去，<br>而是讓未來更值得<span class="v2-keep">期待。</span></h2>
     <p class="mg-body mg-end__note" data-reveal data-reveal-step="1">
       ClinicOS 幫助你把每一天的營運數據，轉化為看得懂的營收分析與經營報表，讓經營不再憑感覺，而是有依據地成長。
     </p>
-    <a class="btn btn--primary" href="future.html" data-reveal data-reveal-step="2">下一章　未來的診所</a>
+    <!-- C23 ADDENDUM-04：原有「下一章　未來的診所」按鈕與下方 NEXT CHAPTER 重複導覽，已移除；下一章統一由 NEXT CHAPTER 導覽 -->
   </div>
 </section>
 
@@ -363,25 +406,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

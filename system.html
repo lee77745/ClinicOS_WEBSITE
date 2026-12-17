@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F2">
+
+<title>系統介紹｜電腦、平板、手機三種介面｜ClinicOS 珂立雲</title>
+<meta name="description" content="ClinicOS 珂立雲診所管理系統的三種介面：電腦版營運管理中心、平板版無紙化服務中心與手機版行動作業中心。依介面查看功能、使用角色與實際畫面。">
+<link rel="canonical" href="https://clinicos.com.tw/system.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="ClinicOS">
+<meta property="og:title" content="系統介紹｜電腦、平板、手機三種介面｜ClinicOS 珂立雲">
+<meta property="og:description" content="一套系統，三種介面。依介面查看 ClinicOS 的功能、使用角色與實際畫面。">
+<meta property="og:url" content="https://clinicos.com.tw/system.html">
+<meta property="og:image" content="https://clinicos.com.tw/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="系統介紹｜電腦、平板、手機三種介面｜ClinicOS 珂立雲">
+<meta name="twitter:description" content="一套系統，三種介面。依介面查看 ClinicOS 的功能、使用角色與實際畫面。">
+
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/chapter-system.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://clinicos.com.tw/system.html#webpage",
+      "url": "https://clinicos.com.tw/system.html",
+      "name": "系統介紹｜電腦、平板、手機三種介面｜ClinicOS 珂立雲",
+      "description": "ClinicOS 珂立雲診所管理系統的三種介面：電腦版營運管理中心、平板版無紙化服務中心與手機版行動作業中心。依介面查看功能、使用角色與實際畫面。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": { "@id": "https://clinicos.com.tw/#website" },
+      "about": { "@id": "https://clinicos.com.tw/system.html#software" },
+      "breadcrumb": { "@id": "https://clinicos.com.tw/system.html#breadcrumb" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://clinicos.com.tw/system.html#software",
+      "name": "ClinicOS 珂立雲",
+      "alternateName": "ClinicOS",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "診所管理系統",
+      "operatingSystem": "Web 瀏覽器",
+      "description": "ClinicOS 珂立雲診所管理系統：不同介面共用同一份資料與同一套權限，依工作場景各自設計，不是同一個網頁縮成不同尺寸。",
+      "url": "https://clinicos.com.tw/system.html",
+      "screenshot": "https://clinicos.com.tw/assets/img/day-rt-workbench-1200.jpg",
+      "inLanguage": "zh-Hant",
+      "publisher": { "@id": "https://clinicos.com.tw/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://clinicos.com.tw/system.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "緣起", "item": "https://clinicos.com.tw/" },
+        { "@type": "ListItem", "position": 2, "name": "系統介紹", "item": "https://clinicos.com.tw/system.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
+<!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
+<script src="assets/js/clarity.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="header" data-header data-nav="v2">
+  <div class="header__inner">
+    <a class="brandmark brandmark--lockup" href="index.html" aria-label="ClinicOS 珂立雲首頁">
+      <img class="brandmark__logo brandmark__logo--on-light" src="assets/brand/clinicos-logo-light.png" alt="ClinicOS 珂立雲醫療雲端管理系統" width="766" height="326" decoding="async">
+      <img class="brandmark__logo brandmark__logo--on-dark" src="assets/brand/clinicos-logo-dark.png" alt="" width="727" height="250" decoding="async" aria-hidden="true">
+    </a>
+
+    <nav class="nav" aria-label="主要導覽">
+      <a class="nav__link" href="index.html">緣起<span class="nav__reveal" aria-hidden="true"><span class="nav__en">ORIGIN</span><span class="nav__say">讓診所營運，更專注在重要的事。</span></span></a>
+      <a class="nav__link" href="day.html">一天<span class="nav__reveal" aria-hidden="true"><span class="nav__en">A DAY IN THE CLINIC</span><span class="nav__say">一天，從還沒開門的時候開始。</span></span></a>
+      <a class="nav__link" href="day-to-day.html">日常<span class="nav__reveal" aria-hidden="true"><span class="nav__en">DAILY OPERATIONS</span><span class="nav__say">每一天的工作，都有人接著。</span></span></a>
+      <a class="nav__link" href="trust.html">信任<span class="nav__reveal" aria-hidden="true"><span class="nav__en">TRUST</span><span class="nav__say">信任，來自每一天都沒有遺漏。</span></span></a>
+      <a class="nav__link" href="management.html">經營<span class="nav__reveal" aria-hidden="true"><span class="nav__en">MANAGEMENT</span><span class="nav__say">每一天的累積，才是真正的經營。</span></span></a>
+      <a class="nav__link" href="future.html">未來<span class="nav__reveal" aria-hidden="true"><span class="nav__en">FUTURE</span><span class="nav__say">每一個今天，都在決定未來。</span></span></a>
+      <a class="nav__link" href="contact.html">啟程<span class="nav__reveal" aria-hidden="true"><span class="nav__en">START</span><span class="nav__say">開始，比想像中更簡單。</span></span></a>
+      <a class="nav__link" href="together.html">同行<span class="nav__reveal" aria-hidden="true"><span class="nav__en">TOGETHER</span><span class="nav__say">陪伴每一間診所，走向下一個十年。</span></span></a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
+      <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="site-menu" aria-hidden="true" data-menu data-nav="v2">
+  <div class="menu__top">
+    <p class="menu__eyebrow">章節</p>
+    <nav class="menu__list" aria-label="行動版導覽">
+      <a class="menu__link" href="index.html"><span class="menu__index" aria-hidden="true">1</span><span class="menu__text">緣起<span class="menu__en">ORIGIN</span></span></a>
+      <a class="menu__link" href="day.html"><span class="menu__index" aria-hidden="true">2</span><span class="menu__text">一天<span class="menu__en">A DAY IN THE CLINIC</span></span></a>
+      <a class="menu__link" href="day-to-day.html"><span class="menu__index" aria-hidden="true">3</span><span class="menu__text">日常<span class="menu__en">DAILY OPERATIONS</span></span></a>
+      <a class="menu__link" href="trust.html"><span class="menu__index" aria-hidden="true">4</span><span class="menu__text">信任<span class="menu__en">TRUST</span></span></a>
+      <a class="menu__link" href="management.html"><span class="menu__index" aria-hidden="true">5</span><span class="menu__text">經營<span class="menu__en">MANAGEMENT</span></span></a>
+      <a class="menu__link" href="future.html"><span class="menu__index" aria-hidden="true">6</span><span class="menu__text">未來<span class="menu__en">FUTURE</span></span></a>
+      <a class="menu__link" href="contact.html"><span class="menu__index" aria-hidden="true">7</span><span class="menu__text">啟程<span class="menu__en">START</span></span></a>
+      <a class="menu__link" href="together.html"><span class="menu__index" aria-hidden="true">8</span><span class="menu__text">同行<span class="menu__en">TOGETHER</span></span></a>
+    </nav>
+  </div>
+  <div class="menu__foot">
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
+    <p class="menu__meta">Clinic Operating Platform</p>
+  </div>
+</div>
+
+<main id="main" data-layout="product">
+
+<!-- =================================================================
+     Hero
+     ================================================================= -->
+<section class="v2-hero" aria-labelledby="page-title">
+  <div class="shell v2-hero__grid">
+    <div>
+      <p class="v2-sec__eyebrow" data-reveal>系統介紹・SYSTEM</p>
+      <h1 class="v2-hero__title" id="page-title" data-reveal data-reveal-step="1">一套系統，<br>三種介面。</h1>
+      <p class="v2-hero__lead" data-reveal data-reveal-step="2">電腦版是營運管理中心，平板版是無紙化服務中心，手機版是行動作業中心。三種介面共用同一份資料與同一套權限，依工作場景各自設計，不是同一個網頁縮成三種尺寸。</p>
+      <div class="v2-actions" data-reveal data-reveal-step="3">
+        <a class="btn btn--primary" href="contact.html#start-form" data-cta="system_hero">預約免費產品展示</a>
+        <a class="btn btn--ghost" href="#interfaces">依介面看功能</a>
+      </div>
+    </div>
+    <div class="v2-hero__media" data-reveal data-reveal-step="1">
+      <div class="v2-frame v2-frame--desktop">
+        <picture>
+          <source type="image/webp" srcset="assets/img/day-rt-workbench-800.webp">
+          <img src="assets/img/day-rt-workbench-800.jpg" width="800" height="500" decoding="async" fetchpriority="high"
+               alt="ClinicOS 電腦版每日工作台（示範資料）。">
+        </picture>
+      </div>
+      <div class="v2-frame v2-frame--phone">
+        <picture>
+          <source type="image/webp" srcset="assets/img/v2/phone-switch-390.webp">
+          <img src="assets/img/v2/phone-switch-390.jpg" width="390" height="844" decoding="async"
+               alt="ClinicOS 手機工作台中的「切換介面」：自動辨識、電腦版、平板版、手機版。">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     三端切換
+     ================================================================= -->
+<section class="v2-sec v2-sec--raised" id="interfaces" aria-labelledby="interfaces-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow">Interfaces</p>
+      <h2 class="v2-sec__title" id="interfaces-title">選一種介面看看。</h2>
+    </header>
+
+    <div class="v2-tabs v2-mt" role="tablist" aria-label="選擇介面" data-v2-tabs>
+      <button class="v2-tab" type="button" role="tab" id="tab-desktop" data-device="desktop" aria-controls="panel-desktop" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>電腦版
+      </button>
+      <button class="v2-tab" type="button" role="tab" id="tab-tablet" data-device="tablet" aria-controls="panel-tablet" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg>平板版
+      </button>
+      <button class="v2-tab" type="button" role="tab" id="tab-mobile" data-device="mobile" aria-controls="panel-mobile" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>手機版
+      </button>
+    </div>
+
+    <!-- ============ DESKTOP ============ -->
+    <div class="v2-panel" role="tabpanel" id="panel-desktop" aria-labelledby="tab-desktop" tabindex="0">
+      <div class="v2-panel__intro">
+        <div>
+          <p class="v2-trio__kicker">DESKTOP｜電腦版</p>
+          <h3 class="v2-panel__title">營運管理中心</h3>
+          <p class="v2-panel__lead">提供完整的診所行政、財務、客戶、療程及經營管理功能。櫃檯、行政、主管與經營者，一天大部分的管理工作都在這裡完成。</p>
+        </div>
+        <div class="v2-frame v2-frame--flat" style="max-width:520px;justify-self:center">
+          <picture>
+            <source type="image/webp" srcset="assets/img/day-rt-workbench-800.webp 800w, assets/img/day-rt-workbench-1200.webp 1200w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)">
+            <img data-zoom-src="assets/img/day-rt-workbench-1600.jpg" src="assets/img/day-rt-workbench-800.jpg" srcset="assets/img/day-rt-workbench-800.jpg 800w, assets/img/day-rt-workbench-1200.jpg 1200w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)"
+                 width="1600" height="1000" loading="lazy" decoding="async" alt="ClinicOS 電腦版每日工作台：當日預約、銷售與耗療金額（示範資料）。">
+          </picture>
+        </div>
+      </div>
+
+      <div class="v2-feats">
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-crm-800.webp"><img data-zoom-src="assets/img/dtd-rt-crm-1600.jpg" src="assets/img/dtd-rt-crm-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS CRM 搜尋：客戶基本資料、銷售與消費、到店與回診等多組查詢條件（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">客戶關係管理</h4>
+          <p class="v2-feat__desc">客戶中心集中基本資料、消費、療程、預約與客情；CRM 搜尋依消費、到店與回診等條件找出該聯絡的人。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客坐下之前，先看上一次留下了什麼。<br><b>角色：</b>櫃檯、諮詢師、主管</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-booking-800.webp"><img data-zoom-src="assets/img/dtd-rt-booking-1600.jpg" src="assets/img/dtd-rt-booking-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 預約排程畫面（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">預約排程</h4>
+          <p class="v2-feat__desc">依時段、醫師與服務人員排定預約；改約、報到與取消都留在同一張預約上。</p>
+          <p class="v2-feat__meta"><b>情境：</b>一通電話改約，下午的順序跟著調整。<br><b>角色：</b>櫃檯</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-sales-800.webp"><img data-zoom-src="assets/img/dtd-rt-sales-1600.jpg" src="assets/img/dtd-rt-sales-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 銷售單畫面（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">銷售管理</h4>
+          <p class="v2-feat__desc">開立銷售單、多種收款方式、業績分配；每一筆收入都查得回去。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客走到櫃檯，金額不必再算一次。<br><b>角色：</b>櫃檯、諮詢師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-courses-800.webp"><img data-zoom-src="assets/img/dtd-rt-courses-1600.jpg" src="assets/img/dtd-rt-courses-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 療程與剩餘堂數畫面（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">療程管理</h4>
+          <p class="v2-feat__desc">買了幾堂、做了幾堂、還剩幾堂；耗療單扣在對應的療程上。</p>
+          <p class="v2-feat__meta"><b>情境：</b>療程結束，當下就扣在該扣的那一堂。<br><b>角色：</b>護理與療程人員、櫃檯</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-inventory-800.webp"><img data-zoom-src="assets/img/dtd-rt-inventory-1600.jpg" src="assets/img/dtd-rt-inventory-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 庫存畫面（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">庫存管理</h4>
+          <p class="v2-feat__desc">品項、領用與盤點；用掉的東西也有人管。</p>
+          <p class="v2-feat__meta"><b>情境：</b>補貨之前，先知道還剩多少、用在哪裡。<br><b>角色：</b>行政、主管</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-daybook-800.webp"><img data-zoom-src="assets/img/dtd-rt-daybook-1600.jpg" src="assets/img/dtd-rt-daybook-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 日結帳報表（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">財務管理</h4>
+          <p class="v2-feat__desc">日結帳、收款方式統計與關帳確認；今天收了多少、怎麼收的，一次對完。</p>
+          <p class="v2-feat__meta"><b>情境：</b>打烊前把今天對完，不帶回家。<br><b>角色：</b>櫃檯、行政、主管</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/mg-rt-analytics-800.webp"><img data-zoom-src="assets/img/mg-rt-analytics-1600.jpg" src="assets/img/mg-rt-analytics-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 銷售單查詢：指定月份的銷售筆數、金額、退款與平均客單價（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">經營分析</h4>
+          <p class="v2-feat__desc">銷售、客戶、療程、庫存、財務與經營六個面向的報表；例如依月份查詢銷售筆數、金額、退款與平均客單價。</p>
+          <p class="v2-feat__meta"><b>情境：</b>月底不必重新拼湊，打開就有依據。<br><b>角色：</b>主管、經營者</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/dtd-rt-media-800.webp"><img data-zoom-src="assets/img/dtd-rt-media-1600.jpg" src="assets/img/dtd-rt-media-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 臨床媒體中心總覽：拍攝 Session、上傳與同步狀態、啟用裝置數與快速入口（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">臨床影像中心</h4>
+          <p class="v2-feat__desc">拍攝 Session、上傳與同步狀態及裝置管理；手機拍下的臨床照片依顧客歸檔，在電腦上查閱。</p>
+          <p class="v2-feat__meta"><b>情境：</b>回診時，把上一次的照片拿出來一起看。<br><b>角色：</b>醫師、護理與療程人員、<span class="v2-keep">諮詢師</span></p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/desk-kpi.jpg" src="assets/img/v2/desk-kpi-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 電腦版員工績效目標：依月份列出每位員工的銷售目標與消耗目標，可編輯或停用（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">KPI 及績效管理</h4>
+          <p class="v2-feat__desc">設定診所與人員的目標，查看達成狀況。</p>
+          <p class="v2-feat__meta"><b>情境：</b>這個月離目標還差多少，誰需要支援。<br><b>角色：</b>主管、經營者</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/desk-bonus.jpg" src="assets/img/v2/desk-bonus-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 電腦版獎金計算中心：計算批次狀態、期間與總金額，以及每位員工的計算明細（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">獎金計算</h4>
+          <p class="v2-feat__desc">業績分配、醫師操作費與獎金規則設定。</p>
+          <p class="v2-feat__meta"><b>情境：</b>月底算業績與操作費，不必另開一張表。<br><b>角色：</b>主管、行政</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/desk-org.jpg" src="assets/img/v2/desk-org-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 電腦版權限群組設定：群組列表、適用範圍、狀態與使用人數，以及群組的功能權限設定（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">組織及權限管理</h4>
+          <p class="v2-feat__desc">員工、群組與權限設定；每個人只看到、只能改自己該負責的範圍。</p>
+          <p class="v2-feat__meta"><b>情境：</b>新人到職，開帳號、給權限，不必口頭交代。<br><b>角色：</b>主管、系統管理者</p>
+        </article>
+        <article class="v2-feat" data-feature-key="remote-sign">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/desk-esign.jpg" src="assets/img/v2/desk-esign-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 電腦版客戶中心同意書分頁：同意書清單、狀態與傳送簽署連結等操作（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">電子文件與遠端簽署</h4>
+          <p class="v2-feat__desc">建立同意書等文件，透過連結交給顧客簽署；新客戶資料填寫連結讓顧客自己填寫資料與健康告知書。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客還沒到診所，資料與文件已經填好。<br><b>角色：</b>櫃檯、諮詢師、顧客</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/desk-adjust.jpg" src="assets/img/v2/desk-adjust-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 電腦版異動作業：轉讓、退費、療程轉換、負債療程調整、異動紀錄與撤銷異動等入口（示範資料）。"></picture></div>
+          <h4 class="v2-feat__name">異動作業：退費・轉讓・轉換</h4>
+          <p class="v2-feat__desc">已售出療程的退費、轉讓給其他顧客與轉換為其他療程，帳務與紀錄一起更新。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客把剩下的堂數轉給家人。<br><b>角色：</b>櫃檯、主管</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ============ TABLET ============ -->
+    <div class="v2-panel" role="tabpanel" id="panel-tablet" aria-labelledby="tab-tablet" tabindex="0" hidden data-feature-key="tablet">
+      <div class="v2-panel__intro">
+        <div>
+          <p class="v2-trio__kicker">TABLET｜平板版</p>
+          <h3 class="v2-panel__title">無紙化服務中心</h3>
+          <p class="v2-panel__lead">專為診間、諮詢室、櫃檯及療程服務現場設計。顧客自己填寫、閱讀與簽名；員工當場完成銷售、耗療與紀錄，資料直接回到同一套系統。</p>        </div>
+        <div class="v2-frame v2-frame--flat" style="max-width:520px;justify-self:center">
+          <picture>
+            <source type="image/webp" srcset="assets/img/v2/tab-workbench-800.webp 800w, assets/img/v2/tab-workbench-1280.webp 1280w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)">
+            <img data-zoom-src="assets/img/v2/zoom/tab-workbench.jpg" src="assets/img/v2/tab-workbench-800.jpg" srcset="assets/img/v2/tab-workbench-800.jpg 800w, assets/img/v2/tab-workbench-1280.jpg 1280w" sizes="(min-width: 960px) 520px, calc(100vw - 40px)"
+                 width="1280" height="800" loading="lazy" decoding="async" alt="ClinicOS 平板工作台橫式：十項功能卡片（合成資料）。">
+          </picture>
+        </div>
+      </div>
+
+      <div class="v2-feats">
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/tab-intake-800.webp"><img data-zoom-src="assets/img/v2/zoom/tab-intake.jpg" src="assets/img/v2/tab-intake-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板顧客自助建檔：顧客填寫聯絡資料與健康聲明書（欄位內為示範提示文字）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T01 T02">顧客自助建檔與基本資料填寫</h4>
+          <p class="v2-feat__desc">員工把平板交給顧客填寫基本資料與健康聲明書；顧客填寫時，員工的工作階段先登出，員工以本人密碼返回後確認並建檔。</p>
+          <p class="v2-feat__meta"><b>情境：</b>初診顧客報到，不必再填紙本。<br><b>角色：</b>顧客、櫃檯</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/tab-health-800.webp"><img data-zoom-src="assets/img/v2/zoom/tab-health.jpg" src="assets/img/v2/tab-health-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板健康聲明書：女性適用題目、其他健康資訊、聲明與客戶簽名（未填寫的空白表單）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T03">健康聲明書</h4>
+          <p class="v2-feat__desc">在建檔流程中填寫健康聲明書並簽名，結果保存在顧客紀錄。</p>
+          <p class="v2-feat__meta"><b>情境：</b>初診接待，醫師看診前就看得到。<br><b>角色：</b>顧客、醫師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/tab-consent.jpg" src="assets/img/v2/tab-consent-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 平板電子同意書：交給顧客閱讀的同意書內容，含顧客資料與各段說明（示範文件、合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T04 T05">電子同意書與電子簽名</h4>
+          <p class="v2-feat__desc">顧客在平板上閱讀同意書並簽名；簽名可放大書寫，完成後文件歸到該顧客。</p>
+          <p class="v2-feat__meta"><b>情境：</b>療程前，在診間完成閱讀與簽署。<br><b>角色：</b>顧客、諮詢師、醫師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/tab-customer.jpg" src="assets/img/v2/tab-customer-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板客戶管理：搜尋虛構顧客後的客戶總覽，含累積消費、剩餘療程、下一次預約與治療紀錄等分頁（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T06">客戶中心</h4>
+          <p class="v2-feat__desc">搜尋顧客，查看客戶總覽、消費、療程、預約與影像；需要修改時開啟電腦版功能。</p>
+          <p class="v2-feat__meta"><b>情境：</b>諮詢時，手上就有顧客的完整紀錄。<br><b>角色：</b>諮詢師、醫師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/tab-booking-800.webp"><img data-zoom-src="assets/img/v2/zoom/tab-booking.jpg" src="assets/img/v2/tab-booking-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板今日預約：當日預約清單與預約詳細，可報到、修改或取消（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T07">預約管理</h4>
+          <p class="v2-feat__desc">今日預約清單、新增、修改、報到、取消，以及週與月總覽。</p>
+          <p class="v2-feat__meta"><b>情境：</b>櫃檯不在電腦前，也能幫顧客報到、約下次。<br><b>角色：</b>櫃檯、諮詢師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/tab-checkout-800.webp"><img data-zoom-src="assets/img/v2/zoom/tab-checkout.jpg" src="assets/img/v2/tab-checkout-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板銷售結帳：混合收款與銷售人員（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T08">銷售結帳</h4>
+          <p class="v2-feat__desc">平板開單、混合收款，顧客在電子銷售單上簽名；櫃檯確認收款後成立銷售單。</p>
+          <p class="v2-feat__meta"><b>情境：</b>諮詢結束，在諮詢室就完成開單與簽名。<br><b>角色：</b>諮詢師、櫃檯、顧客</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/tab-usage-800.webp"><img data-zoom-src="assets/img/v2/zoom/tab-usage.jpg" src="assets/img/v2/tab-usage-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板電子耗療單：確認消耗明細後交給客戶簽署（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T09">療程消耗</h4>
+          <p class="v2-feat__desc">療程完成後建立耗療單，顧客在電子耗療單上簽名後立即扣除。</p>
+          <p class="v2-feat__meta"><b>情境：</b>在療程床邊確認、簽名，不必再回櫃檯補單。<br><b>角色：</b>護理與療程人員、顧客</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/tab-transfer-800.webp"><img data-zoom-src="assets/img/v2/zoom/tab-transfer.jpg" src="assets/img/v2/tab-transfer-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板療程轉讓同意書：轉讓人確認內容後簽名（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T10">療程轉讓</h4>
+          <p class="v2-feat__desc">在平板上建立療程轉讓單並由顧客簽署；療程轉讓也可在電腦版的異動作業中完成。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客把剩下的堂數轉給家人，雙方確認後簽名。<br><b>角色：</b>櫃檯、顧客</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/tab-doctor-record.jpg" src="assets/img/v2/tab-doctor-record-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 平板醫師治療紀錄：版本與療程項目（合成資料，未送出）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T11">醫師治療紀錄</h4>
+          <p class="v2-feat__desc">醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。</p>
+          <p class="v2-feat__meta"><b>情境：</b>診療結束，醫師在診間完成治療紀錄。<br><b>角色：</b>醫師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/tab-body-chart.jpg" src="assets/img/v2/tab-body-chart-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 平板治療紀錄：在臉部模板上標註 3 個施作部位與療程（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T12">治療紀錄</h4>
+          <p class="v2-feat__desc">於平板記錄療程施作部位及治療內容，並可透過<span class="v2-keep">人體圖（娃娃圖）</span>進行部位標註，與電腦版共用治療紀錄。</p>
+          <p class="v2-feat__meta"><b>情境：</b>查閱歷次治療內容及施作部位，掌握顧客的療程歷程。<br><b>角色：</b>醫師、護理與療程人員</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/tab-documents.jpg" src="assets/img/v2/tab-documents-800.jpg" width="800" height="500" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 平板電子文件管理：電子同意書、銷售單、耗療單分頁，待簽署文件清單與交給客戶簽署（合成資料）。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T13">電子文件管理</h4>
+          <p class="v2-feat__desc">待簽署文件清單；從文件找顧客，或從顧客建立文件，再交給顧客簽署。</p>
+          <p class="v2-feat__meta"><b>情境：</b>今天還有哪些同意書沒簽，一眼就知道。<br><b>角色：</b>櫃檯、諮詢師</p>
+        </article>
+        <article class="v2-feat">
+          <div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/tab-media.jpg" src="assets/img/v2/tab-media-800.jpg" width="800" height="500" loading="lazy" decoding="async" alt="ClinicOS 平板影像中心（唯讀）：虛構顧客的術前術後照清單，可選兩張進行比較；照片為合成示意插畫，非真人。"></picture></div>
+          <h4 class="v2-feat__name" data-feature="T14">影像中心（唯讀）</h4>
+          <p class="v2-feat__desc">搜尋顧客後瀏覽照片與術前術後比較；平板上只能瀏覽，不能新增、修改或刪除影像。</p>
+          <p class="v2-feat__meta"><b>情境：</b>諮詢時，用大螢幕和顧客一起看前後差異。<br><b>角色：</b>諮詢師、醫師</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ============ MOBILE ============ -->
+    <div class="v2-panel" role="tabpanel" id="panel-mobile" aria-labelledby="tab-mobile" tabindex="0" hidden data-feature-key="mobile">
+      <div class="v2-panel__intro">
+        <div>
+          <p class="v2-trio__kicker">MOBILE｜手機版</p>
+          <h3 class="v2-panel__title">行動作業中心</h3>
+          <p class="v2-panel__lead">預約與報到、顧客查詢、自己的業績與客情、臨床拍攝、主管的營運數字，以及費用申請與簽核：不在電腦前的時間，也能接上手邊的工作。</p>
+          <p class="v2-panel__lead">手機版依工作角色分成幾個工作台，登入後只看到自己有權限的部分；它只放適合在手機上完成的工作，不是把電腦版的每一個功能都縮進手機。</p>
+        </div>
+        <div style="justify-self:center">
+          <div class="v2-frame v2-frame--phone" style="width:200px;border-radius:26px">
+            <picture>
+              <source type="image/webp" srcset="assets/img/v2/phone-switch-600.webp">
+              <img data-zoom-src="assets/img/v2/zoom/phone-switch.jpg" src="assets/img/v2/phone-switch-600.jpg" width="600" height="1298" loading="lazy" decoding="async" alt="ClinicOS 手機工作台：底部為工作台、新客預約、預約、舊客資料與更多，畫面中開啟「切換介面」選單。">
+            </picture>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手機版完整功能（CONTINUATION-06）：依內部 MOBILE_FEATURE_REGISTRY（M01–M22，ClinicOS 正式環境 ed032466）。
+           每張卡的 data-mfeature 對應清冊編號；尚未交付的截圖以「預覽占位素材」標示，正式發布前必須補齊（release-gate R1）。 -->
+      <h4 class="v2-mgroup__title">行動工作台</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M01">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><source type="image/webp" srcset="assets/img/v2/phone-switch-390.webp"><img data-zoom-src="assets/img/v2/zoom/phone-switch.jpg" src="assets/img/v2/phone-switch-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 手機工作台的「切換介面」選單：自動辨識、電腦版、平板版、手機版。"></picture></div></div>
+          <h5 class="v2-feat__name">行動工作台與切換介面</h5>
+          <p class="v2-feat__desc">登入後依權限列出可用的手機工作台；「更多」裡可以切換到電腦版、切換工作模式、查看登入安全或登出。</p>
+          <p class="v2-feat__meta"><b>情境：</b>同一支手機，櫃檯時看預約，下班前看自己的業績。<br><b>角色：</b>所有員工（依權限顯示）</p>
+        </article>
+      </div>
+
+      <h4 class="v2-mgroup__title">預約工作台</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M02">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-workbench.jpg" src="assets/img/v2/phone-workbench-390.jpg" width="390" height="844" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 行動工作台：今日預約 4 筆，列出時間、虛構顧客、示範療程與醫師、護理師，狀態為已預約（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">今日預約</h5>
+          <p class="v2-feat__desc">今天的預約概況與常用入口，一打開就知道今天誰會來。</p>
+          <p class="v2-feat__meta"><b>情境：</b>不在櫃檯電腦前，也掌握今天的預約。<br><b>角色：</b>櫃檯、諮詢師</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M03">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-new-guest.jpg" src="assets/img/v2/phone-new-guest-390.jpg" width="390" height="844" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 行動新客預約步驟 1／4：填入虛構新客姓名與手機，系統即時提示未找到相同手機的客戶，下一步選擇日期與時間（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">新客預約</h5>
+          <p class="v2-feat__desc">為還沒建檔的新客直接建立預約，不必先回電腦建資料。</p>
+          <p class="v2-feat__meta"><b>情境：</b>電話詢問的新客，當下就排好時段。<br><b>角色：</b>櫃檯、諮詢師</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M04">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-appt-detail.jpg" src="assets/img/v2/phone-appt-detail-390.jpg" width="390" height="844" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 行動預約明細：預約人、醫師、服務人員與預約狀態，下方有變更時間、修改預約、報到與取消預約按鈕（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">預約管理與報到</h5>
+          <p class="v2-feat__desc">預約清單、建立預約、查看明細（預約人／醫師／服務人員）；顧客到店可直接報到，也能取消預約。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客到了，在門口就完成報到。<br><b>角色：</b>櫃檯、諮詢師</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M05">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-customer-center.jpg" src="assets/img/v2/phone-customer-center-390.jpg" width="390" height="844" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 行動客戶中心：虛構顧客的儲值金、待消耗療程、累計消費摘要，以及銷售紀錄分頁（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">舊客資料・行動客戶中心</h5>
+          <p class="v2-feat__desc">搜尋顧客，查看預約、銷售、耗療、照片、剩餘療程與儲值紀錄。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客來電問「我還剩幾堂」，手機上就查得到。<br><b>角色：</b>櫃檯、諮詢師（依顧客資料權限）</p>
+        </article>
+      </div>
+
+      <h4 class="v2-mgroup__title">員工行動中心</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M06">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-employee-home-clean.jpg" src="assets/img/v2/phone-employee-home-clean-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 員工行動中心首頁：本月進度，含本月銷售與消耗的目標、達成率與尚差，以及操作費與 KPI 狀態（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">員工行動中心首頁</h5>
+          <p class="v2-feat__desc">今日摘要與值得關心的機會客戶；聯絡顧客後，隨手新增客情紀錄。</p>
+          <p class="v2-feat__meta"><b>情境：</b>午休時看看今天有哪些顧客值得聯絡。<br><b>角色：</b>諮詢師、療程人員等一線員工</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M07">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-performance.jpg" src="assets/img/v2/phone-performance-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 員工行動中心業績：本月銷售、目標、達成率與尚差金額，下方為銷售明細，顧客姓名已遮罩（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">我的業績</h5>
+          <p class="v2-feat__desc">本月與上月的銷售、消耗、操作費、銷售類別、療程組合與 KPI。</p>
+          <p class="v2-feat__meta"><b>情境：</b>月中看看自己的業績進度。<br><b>角色：</b>一線員工</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M08">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-my-customers.jpg" src="assets/img/v2/phone-my-customers-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 員工行動中心我的客戶：以「剩餘療程」篩選，列出虛構顧客的最後到店、剩餘療程與下次預約（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">我的客戶</h5>
+          <p class="v2-feat__desc">自己負責的顧客，可依久未回診、剩餘療程或機會客戶篩選；查看顧客詳情，並協助顧客預約。</p>
+          <p class="v2-feat__meta"><b>情境：</b>找出半年沒回診的顧客，直接幫他約時間。<br><b>角色：</b>一線員工（依顧客資料權限）</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M09">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-care-tasks.jpg" src="assets/img/v2/phone-care-tasks-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 員工行動中心客情：今日到期、已逾期、未來待辦的追蹤任務，每筆可新增客情、延後或取消（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">客情與追蹤任務</h5>
+          <p class="v2-feat__desc">今天到期、已逾期與之後的追蹤任務；完成、延後或取消，並記錄這次聯絡的客情。</p>
+          <p class="v2-feat__meta"><b>情境：</b>療程後的關懷電話，用手機完成並記錄。<br><b>角色：</b>一線員工</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M10">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-images.jpg" src="assets/img/v2/phone-images-390.jpg" width="390" height="844" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 員工行動中心影像紀錄：虛構顧客依日期列出術前、術後照片，點選兩張可進行比較；照片為合成示意插畫，非真人。"></picture></div></div>
+          <h5 class="v2-feat__name">影像紀錄與術前術後比較</h5>
+          <p class="v2-feat__desc">查看顧客的臨床照片紀錄；選兩張照片左右並排，同步縮放比較。</p>
+          <p class="v2-feat__meta"><b>情境：</b>回診時，和顧客一起確認療程前後的紀錄。<br><b>角色：</b>醫師、諮詢師、療程人員（依權限）</p>
+        </article>
+      </div>
+
+      <h4 class="v2-mgroup__title">臨床拍攝</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M11">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-capture.jpg" src="assets/img/v2/phone-capture-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 臨床拍攝（手機）：選定虛構顧客後，選擇本次拍攝用途與拍攝模板，準備開始拍攝（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">今日拍攝與建立拍攝</h5>
+          <p class="v2-feat__desc">今天的拍攝任務；搜尋顧客或從今日預約選人，選擇拍攝模板後開始拍攝。</p>
+          <p class="v2-feat__meta"><b>情境：</b>療程開始前，先選好顧客與要拍的項目。<br><b>角色：</b>醫師、護理與療程人員（需授權裝置）</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M12">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-capture-guide.jpg" src="assets/img/v2/phone-capture-guide-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 臨床拍攝（手機）：正面必拍角度的疊圖輔助線，可調整模板透明度與縮放；背景為相機測試圖樣，非真人（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">拍攝指引與重拍</h5>
+          <p class="v2-feat__desc">依拍攝清單、疊圖與前次影像的指引拍照，不滿意可以重拍，照片直接歸到這次拍攝。</p>
+          <p class="v2-feat__meta"><b>情境：</b>每次都用相同的角度拍，前後才比得起來。<br><b>角色：</b>醫師、護理與療程人員</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M13">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-upload-center.jpg" src="assets/img/v2/phone-upload-center-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 臨床拍攝上傳中心：待上傳、上傳中、已完成、失敗的張數，照片清單中有已上傳與待上傳的狀態；縮圖為測試圖樣，非真人（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">上傳中心</h5>
+          <p class="v2-feat__desc">依待上傳、上傳中、失敗與已完成查看照片上傳狀態，失敗的可以重試。</p>
+          <p class="v2-feat__meta"><b>情境：</b>下班前確認今天的照片都已上傳。<br><b>角色：</b>醫師、護理與療程人員</p>
+        </article>
+      </div>
+
+      <h4 class="v2-mgroup__title">管理者中心</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M14">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-manager-home.jpg" src="assets/img/v2/phone-manager-home-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 管理者中心首頁：今日營收、消耗、預約、新客，以及本月營收、目標、達成率與尚差（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">管理者中心首頁</h5>
+          <p class="v2-feat__desc">營運 KPI、月營收目標與達成情形，可以往下查看各項指標與待處理文件。</p>
+          <p class="v2-feat__meta"><b>情境：</b>不在診所，也知道今天的營運狀況。<br><b>角色：</b>主管、經營者</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M15">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-manager-ops.jpg" src="assets/img/v2/phone-manager-ops-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 管理者中心營運・營收：今日與本月營收、銷售單數、平均客單價，以及本月每日營收長條圖（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">營運數字</h5>
+          <p class="v2-feat__desc">營收、客戶、預約與資源四個面向；營收可依本月每日營收查看變化。</p>
+          <p class="v2-feat__meta"><b>情境：</b>這週的預約和營收，跟上週比起來如何。<br><b>角色：</b>主管、經營者</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M16">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-manager-team.jpg" src="assets/img/v2/phone-manager-team-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 管理者中心團隊：虛構員工的本月銷售、達成率、尚差、名下客戶與未完成客情（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">團隊</h5>
+          <p class="v2-feat__desc">團隊成員列表與每位員工的詳情。</p>
+          <p class="v2-feat__meta"><b>情境：</b>看看誰這個月需要支援。<br><b>角色：</b>主管、經營者</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M17">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-team-care.jpg" src="assets/img/v2/phone-team-care-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 管理者中心客情：全隊追蹤任務列出負責人與到期日，每筆可新增客情、延後、改派或取消（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">全隊客情</h5>
+          <p class="v2-feat__desc">整個團隊的客情與追蹤任務；可以改派、延後、完成或取消。</p>
+          <p class="v2-feat__meta"><b>情境：</b>員工請假時，把追蹤任務改派給其他人。<br><b>角色：</b>主管</p>
+        </article>
+      </div>
+
+      <h4 class="v2-mgroup__title">費用申請與簽核</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M18">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-expense.jpg" src="assets/img/v2/phone-expense-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 手機費用申請：未稅金額、稅額、含稅總額自動換算，附上合成示範憑證，可儲存草稿或送出申請（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">費用申請</h5>
+          <p class="v2-feat__desc">新增費用時填寫受款人與稅額，拍下憑證或加上附件；草稿可以修改或刪除，完成後送出並追蹤進度。</p>
+          <p class="v2-feat__meta"><b>情境：</b>外出採買後，當場拍下發票送出申請。<br><b>角色：</b>員工（需開通財務管理）</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M19">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-petty-cash.jpg" src="assets/img/v2/phone-petty-cash-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 手機零用金申請：依狀態篩選，列出待付款、已退回、申請中與草稿的示範申請，並提示有申請被退回（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">零用金申請</h5>
+          <p class="v2-feat__desc">申請零用金請款，依草稿、審核中、待撥付、已完成與已退回查看。</p>
+          <p class="v2-feat__meta"><b>情境：</b>小額支出先申請零用金，進度一目了然。<br><b>角色：</b>員工（需零用金申請權限）</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M20">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-approval.jpg" src="assets/img/v2/phone-approval-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 手機簽核中心：費用簽核明細、憑證、簽核歷程與簽核意見，可退回或通過（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">簽核中心</h5>
+          <p class="v2-feat__desc">查看待簽單據的明細與附件，核准或退回；也能查看自己已簽核與發起的流程。</p>
+          <p class="v2-feat__meta"><b>情境：</b>主管外出時，用手機核准費用申請。<br><b>角色：</b>主管（需手機簽核權限）</p>
+        </article>
+      </div>
+
+      <h4 class="v2-mgroup__title">顧客用自己的手機完成</h4>
+      <div class="v2-feats v2-feats--phone">
+        <article class="v2-feat" data-mfeature="M21" data-feature-key="remote-sign">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-intake.jpg" src="assets/img/v2/phone-intake-390.jpg" width="390" height="844" loading="lazy" decoding="async" alt="ClinicOS 新客戶資料填寫（顧客手機）：步驟 1 基本資料，已填入虛構姓名、性別、生日與身高體重；後續為健康告知書、確認與簽名（合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">新客戶資料填寫</h5>
+          <p class="v2-feat__desc">診所產生一次性的 QR Code 或連結，顧客用自己的手機填寫基本資料、健康告知書並簽名；診所可以查詢或撤銷邀請。</p>
+          <p class="v2-feat__meta"><b>情境：</b>初診顧客在候診時，用自己的手機填好資料。<br><b>角色：</b>顧客；櫃檯</p>
+        </article>
+        <article class="v2-feat" data-mfeature="M22" data-feature-key="remote-sign">
+          <div class="v2-shot v2-shot--phone"><div class="v2-frame v2-frame--flat"><picture><img data-zoom-src="assets/img/v2/zoom/phone-remote-sign.jpg" src="assets/img/v2/phone-remote-sign-390.jpg" width="390" height="844" loading="lazy" decoding="async" data-asset-use="preview-only" alt="ClinicOS 電子同意書遠端簽署（顧客手機）：閱讀同意書內容、勾選確認事項並簽名後完成簽署（示範文件、合成資料）。"></picture></div></div>
+          <h5 class="v2-feat__name">電子同意書遠端簽署</h5>
+          <p class="v2-feat__desc">診所產生一次性簽署連結，顧客用手機閱讀文件、確認事項、填寫欄位並簽名；連結可以查詢或撤銷。</p>
+          <p class="v2-feat__meta"><b>情境：</b>顧客在家先看完同意書並簽好。<br><b>角色：</b>顧客；櫃檯、諮詢師</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="v2-note">畫面說明：電腦版畫面擷取自 ClinicOS 展示環境（示範資料）；平板畫面使用合成資料（「B001 合成診所」、「合成診所 A」與「示範診所（虛構）」）。所有姓名、電話與金額皆為示範或合成資料。</p>
+  </div>
+</section>
+
+<!-- =================================================================
+     跨設備工作流程（P2-06）
+     ================================================================= -->
+<section class="v2-sec v2-sec--ink" id="flow" aria-labelledby="flow-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>Across devices</p>
+      <h2 class="v2-sec__title" id="flow-title" data-reveal data-reveal-step="1">一位顧客的一天，<br>經過三種介面。</h2>
+      <p class="v2-sec__lead" data-reveal data-reveal-step="2">每一步都寫進同一份資料，下一步打開就接得上。</p>
+    </header>
+    <ol class="v2-sec__body v2-flow v2-flow--six">
+      <li class="v2-flow__step" data-reveal>
+        <span class="v2-flow__title">電腦建立預約</span>
+        <span class="v2-flow__desc">櫃檯排好時段、醫師與服務人員。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="1">
+        <span class="v2-flow__title">平板顧客報到</span>
+        <span class="v2-flow__desc">顧客報到，在平板上自行建檔、填健康聲明。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="2">
+        <span class="v2-flow__title">平板電子簽署</span>
+        <span class="v2-flow__desc">閱讀同意書、確認銷售單並簽名。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal>
+        <span class="v2-flow__title">手機臨床拍照</span>
+        <span class="v2-flow__desc">療程中拍照，直接歸到這位顧客。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--mobile">手機</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="1">
+        <span class="v2-flow__title">平板療程紀錄</span>
+        <span class="v2-flow__desc">標註施作部位、治療紀錄、耗療簽名扣堂。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板</span></span>
+      </li>
+      <li class="v2-flow__step" data-reveal data-reveal-step="2">
+        <span class="v2-flow__title">電腦版營運分析</span>
+        <span class="v2-flow__desc">日結與報表裡，已經有今天的每一筆。</span>
+        <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦</span></span>
+      </li>
+    </ol>
+    <p class="v2-note" style="color:var(--c-text-invert-mute)">第 2、3、5 步也可由電腦版建立紀錄，或透過「新客戶資料填寫」與「電子同意書簽署」連結，由顧客用自己的手機完成。</p>
+  </div>
+</section>
+
+<!-- =================================================================
+     更多探索
+     ================================================================= -->
+<section class="v2-sec v2-sec--sunken" aria-labelledby="explore-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow">Explore more</p>
+      <h2 class="v2-sec__title" id="explore-title">換一種方式看 ClinicOS。</h2>
+    </header>
+    <div class="v2-sec__body v2-entries">
+      <a class="v2-entry" href="/clinic/">
+        <span class="v2-entry__kicker">互動式診所（電腦版功能深入導覽）</span>
+        <span class="v2-entry__title">走進六大空間</span>
+        <span class="v2-entry__desc">大廳、諮詢室、診間、療程室、護理站與辦公室，在每個空間裡找到對應的電腦版功能與操作步驟。</span>
+        <span class="v2-entry__go">探索互動式診所 →</span>
+      </a>
+      <a class="v2-entry" href="/game/?mode=three">
+        <span class="v2-entry__kicker">ClinicOS GAME・三端任務</span>
+        <span class="v2-entry__title">陪一位顧客走完一天</span>
+        <span class="v2-entry__desc">在遊戲裡切換電腦、平板、手機：報到建檔、電子簽署、臨床拍照、療程紀錄，最後回到電腦日結。所有資料皆為虛構。</span>
+        <span class="v2-entry__go">開始三端任務 →</span>
+      </a>
+      <a class="v2-entry" href="day-to-day.html#paperless">
+        <span class="v2-entry__kicker">平板無紙化</span>
+        <span class="v2-entry__title">少一點紙本，多一點時間</span>
+        <span class="v2-entry__desc">平板無紙化服務的完整功能與使用情境。</span>
+        <span class="v2-entry__go">看平板無紙化服務 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     CTA
+     ================================================================= -->
+<section class="cta" aria-labelledby="cta-title" style="background:var(--c-ink);color:var(--c-text-invert);padding-block:var(--section-y-tight)">
+  <div class="shell v2-sec__head v2-sec__head--center">
+    <h2 class="v2-sec__title" id="cta-title" style="color:var(--c-text-invert)">看看您診所的一天，<br>會用到哪幾種介面。</h2>
+    <p class="v2-sec__lead" style="color:var(--c-text-invert-soft)">約四十五分鐘，我們用示範資料，照您診所的流程走一遍。</p>
+    <div class="v2-actions">
+      <a class="btn btn--on-ink" href="contact.html#start-form" data-cta="system_bottom">預約免費產品展示</a>
+      <a class="btn btn--ghost-on-ink" href="https://lin.ee/sp5MbgH" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__top">
+      <div>
+        <a class="footer__logo" href="index.html" aria-label="ClinicOS 珂立雲首頁">
+          <img src="assets/brand/clinicos-logo-light.png" alt="ClinicOS 珂立雲醫療雲端管理系統" width="766" height="326" decoding="async">
+        </a>
+        <p class="footer__brand-name">珂立雲醫療雲端管理系統</p>
+        <p class="footer__blurb">讓診所管理，<br>更專注在重要的事。</p>
+      </div>
+
+      <div>
+        <p class="footer__col-title">章節</p>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">支援</p>
+        <ul class="footer__list">
+          <li><a href="together.html">常見問題</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
+          <li><a href="contact.html">聯絡顧問</a></li>
+          <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> ClinicOS 珂立雲醫療雲端管理系統</span>
+      <span>Clinic Operating Platform</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

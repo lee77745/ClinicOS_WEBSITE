@@ -40,7 +40,7 @@ test.after(() => {
   globalThis.fetch = realFetch;
   if (server) server.close();
 });
-test.beforeEach(() => { lineCalls = []; lineShouldFail = false; });
+test.beforeEach(() => { lineCalls = []; lineShouldFail = false; app.__test.resetLeadCache(); });
 
 let ipSeed = 0;
 function nextIp() {
@@ -67,7 +67,10 @@ function validBody(overrides) {
       clinicProfile: { branchCount: '2_3', doctorCount: '2_3', staffCount: '6_10', dailyCustomerCount: '31_60', currentSystemState: 'system_plus_tools' },
     },
   };
-  return Object.assign(body, overrides || {});
+  const merged = Object.assign(body, overrides || {});
+  // CONTINUATION-12：個資告知同意為必要條件；測試資料預設已同意（未同意的情況另有專門測試）
+  if (merged.lead && typeof merged.lead === 'object' && !('consent' in merged.lead)) merged.lead = Object.assign({ consent: '已閱讀並同意' }, merged.lead);
+  return merged;
 }
 
 async function post(body, raw) {
@@ -83,7 +86,10 @@ async function post(body, raw) {
 test('01 · 合法 Lead → 200，LINE 訊息含標籤文字而非 key', async () => {
   const res = await post(validBody());
   assert.equal(res.status, 200);
-  assert.deepEqual(res.body, { ok: true, message: '已收到您的訊息。' });
+  // CONTINUATION-12：成功回應多一個隨機 lead_id（防重複通知用；不含任何表單內容）
+  assert.equal(res.body.ok, true);
+  assert.equal(res.body.message, '已收到您的訊息。');
+  assert.match(res.body.lead_id, /^[0-9a-f-]{36}$/);
   assert.equal(lineCalls.length, 1);
   const text = lineCalls[0].body.messages[0].text;
   assert.match(text, /ClinicOS 官網營運健檢/);

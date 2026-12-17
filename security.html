@@ -24,15 +24,18 @@
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/security.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +94,7 @@
           "name": "ClinicOS 是否具備備份機制？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "有。Render 每日自動建立磁碟快照，依官方文件至少保留 7 天；臨床照片可設定自動上傳至 Google Drive。Google Drive 全系統自動異地備份目前仍在規劃中，尚未正式上線。"
+            "text": "有。Render 每日自動建立磁碟快照，依官方文件至少保留 7 天；臨床照片可設定自動上傳至 Google Drive。目前不提供 Google Drive 全系統自動異地備份。"
           }
         },
         {
@@ -125,6 +128,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -149,7 +158,7 @@
       <a class="nav__link" href="together.html">同行<span class="nav__reveal" aria-hidden="true"><span class="nav__en">TOGETHER</span><span class="nav__say">陪伴每一間診所，走向下一個十年。</span></span></a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html">預約產品展示</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -172,12 +181,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品展示</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="sec">
+<main id="main" data-layout="read" class="sec">
 
 <section class="page-hero" aria-labelledby="page-title">
   <div class="shell">
@@ -205,7 +214,7 @@
   <div class="shell">
     <div class="sec-head" data-reveal>
       <p class="eyebrow">02．國際安全認證與稽核</p>
-      <h2 class="h2" id="sec-cert-title">採用具備國際安全認證的雲端平台</h2>
+      <h2 class="h2" id="sec-cert-title">採用具備國際<span class="v2-keep">安全認證</span>的雲端平台</h2>
       <p class="body">ClinicOS 使用的 Render 平台已取得 ISO/IEC 27001 資訊安全管理認證，並接受 SOC 2 Type II 第三方稽核。</p>
       <p class="sec-note" data-sec-attribution>上述認證與稽核適用於 Render 平台，並非 ClinicOS 本身取得。</p>
       <div class="sec-links">
@@ -274,19 +283,11 @@
       </div>
       <div class="row row--plain" data-reveal data-backup="drive-full">
         <div class="row__term">
-          <p class="sec-status sec-status--planned">規劃中</p>
+          <p class="sec-status sec-status--planned">不提供</p>
           <h3 class="h3">Google Drive 全系統自動異地備份</h3>
         </div>
         <div class="row__body">
-          <p class="body">ClinicOS 規劃增加 Google Drive 全系統自動異地備份機制，預計涵蓋：</p>
-          <ul class="sec-points">
-            <li>全部診所及平台資料庫</li>
-            <li>臨床影像</li>
-            <li>電子文件</li>
-            <li>系統完整還原所需資料</li>
-          </ul>
-          <p class="body sec-follow">規劃採 7 天循環保留及自動清理機制。</p>
-          <p class="sec-aside">此功能尚未正式上線。</p>
+          <p class="body">ClinicOS 目前不提供 Google Drive 全系統自動異地備份；系統資料的備份以上方的 Render 每日磁碟快照為主，臨床照片可另外設定上傳至 Google Drive。</p>
         </div>
       </div>
     </div>
@@ -335,7 +336,7 @@
           <h3 class="h3 qa__q">ClinicOS 是否具備備份機制？</h3>
           <span class="qa__mark" aria-hidden="true"></span>
         </summary>
-        <div class="qa__answer"><p>有。Render 每日自動建立磁碟快照，依官方文件至少保留 7 天；臨床照片可設定自動上傳至 Google Drive。Google Drive 全系統自動異地備份目前仍在規劃中，尚未正式上線。</p></div>
+        <div class="qa__answer"><p>有。Render 每日自動建立磁碟快照，依官方文件至少保留 7 天；臨床照片可設定自動上傳至 Google Drive。目前不提供 Google Drive 全系統自動異地備份。</p></div>
       </details>
       <details class="qa--open" data-reveal>
         <summary class="qa__summary">
@@ -365,25 +366,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html" aria-current="page">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

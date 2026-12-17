@@ -24,15 +24,18 @@
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/start.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,6 +75,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -96,7 +105,7 @@
       <a class="nav__link" href="together.html">同行<span class="nav__reveal" aria-hidden="true"><span class="nav__en">TOGETHER</span><span class="nav__say">陪伴每一間診所，走向下一個十年。</span></span></a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html" aria-current="page">預約產品展示</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form" aria-current="page">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -119,12 +128,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品展示</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="st">
+<main id="main" data-layout="brand" class="st">
 
 <!-- =================================================================
      01 · Hero — the room before anyone arrives
@@ -169,7 +178,7 @@
   <div class="shell">
     <p class="eyebrow" data-reveal>回望</p>
     <p class="st-lead st-look__lead" id="look-title" data-reveal data-reveal-step="1">
-      這一路走過來，其實只講了一件事的六個面向。
+      這一路走過來，其實只講了一件事的<span class="v2-keep">六個面向。</span>
     </p>
 
     <div class="st-look__list">
@@ -254,10 +263,53 @@
 </section>
 
 <!-- =================================================================
-     05 · 表單 — the last step. Fields, names, ids and the submit flow
-     are exactly as they were; only the frame around them changed.
+     V2 · 展示時會看到什麼（TASK-CLINICOS-WEBSITE-V2-MASTER-001 P1-07）
      ================================================================= -->
-<section class="st-form" id="start-form" aria-labelledby="form-title">
+<section class="v2-sec v2-sec--raised" id="demo-guide" aria-labelledby="demo-guide-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>What you will see</p>
+      <h2 class="v2-sec__title" id="demo-guide-title" data-reveal data-reveal-step="1">四十五分鐘，<br>走過三種介面。</h2>
+      <p class="v2-sec__lead" data-reveal data-reveal-step="2">產品展示不是簡報。我們會用示範資料，照您診所的一天，依序打開會用到的介面。</p>
+    </header>
+    <!-- C23 ADDENDUM-04（UI-WEBSITE-CONTACT-DEVICE-LINK-001）：整張卡片是一個連結，直接開啟系統介紹對應裝置的分頁
+         （沿用 system.html 既有的 #desktop／#mobile／#tablet 分頁網址），同一分頁開啟，卡片內沒有其他互動元件。 -->
+    <ol class="v2-sec__body v2-flow" data-device-links>
+      <li class="v2-flow__step v2-flow__step--link" data-reveal>
+        <a class="v2-flow__link" href="system.html#desktop" data-device-link="desktop">
+          <span class="v2-flow__title">電腦：營運管理中心</span>
+          <span class="v2-flow__desc">預約、客戶中心、銷售與療程、日結與經營報表，從櫃檯一天的工作開始看。</span>
+          <span class="v2-flow__foot"><span class="v2-device v2-device--desktop">電腦版</span></span>
+          <span class="v2-flow__go">查看電腦版功能介紹<span aria-hidden="true"> →</span></span>
+        </a>
+      </li>
+      <li class="v2-flow__step v2-flow__step--link" data-reveal data-reveal-step="1">
+        <a class="v2-flow__link" href="system.html#mobile" data-device-link="mobile">
+          <span class="v2-flow__title">手機：行動作業中心</span>
+          <span class="v2-flow__desc">手機工作台、臨床拍照與影像紀錄，看照片怎麼直接歸到顧客與療程。</span>
+          <span class="v2-flow__foot"><span class="v2-device v2-device--mobile">手機版</span></span>
+          <span class="v2-flow__go">查看手機版功能介紹<span aria-hidden="true"> →</span></span>
+        </a>
+      </li>
+      <li class="v2-flow__step v2-flow__step--link" data-reveal data-reveal-step="2" data-feature-key="tablet">
+        <a class="v2-flow__link" href="system.html#tablet" data-device-link="tablet">
+          <span class="v2-flow__title">平板：無紙化服務中心</span>
+          <span class="v2-flow__desc">顧客自行建檔、健康聲明、電子同意書、銷售與耗療簽名的流程說明。</span>
+          <span class="v2-flow__foot"><span class="v2-device v2-device--tablet">平板版</span></span>
+          <span class="v2-flow__go">查看平板版功能介紹<span aria-hidden="true"> →</span></span>
+        </a>
+      </li>
+    </ol>
+    <p class="v2-note">想先自己看看？可以打開 <a class="link-quiet" href="system.html">系統介紹</a>，或玩一局 <a class="link-quiet" href="/game/">ClinicOS GAME</a>。</p>
+  </div>
+</section>
+
+<!-- =================================================================
+     05 · 表單 — the last step. Names, ids and the submit flow stay;
+     V2 (ADDENDUM-01) keeps only clinic / name / phone required and adds
+     the personal-data notice + consent checkbox.
+     ================================================================= -->
+<section class="st-form" id="start-form" data-layout="task" aria-labelledby="form-title">
   <div class="shell">
     <div class="st-form__head">
       <p class="eyebrow" data-reveal>最後一步</p>
@@ -270,15 +322,15 @@
     <div class="st-form__body">
       <!-- 表單送出由 site.js 接手，POST /api/contact，後端轉為官方 LINE 通知 -->
       <!-- data-clarity-mask：整個表單（含輸入值與文字）不回傳給 Clarity，個資不入 Session Recording -->
-      <form class="form" data-form novalidate aria-describedby="form-hint" data-clarity-mask="true">
+      <form class="form" data-form data-form-id="contact" novalidate aria-describedby="form-hint" data-clarity-mask="true">
         <div class="form__grid">
           <div class="field field--half">
             <label class="field__label" for="f-clinic">診所名稱 *</label>
             <input class="field__input" id="f-clinic" name="clinic" type="text" autocomplete="organization" maxlength="100" required>
           </div>
           <div class="field field--half">
-            <label class="field__label" for="f-specialty">科別 *</label>
-            <input class="field__input" id="f-specialty" name="specialty" type="text" placeholder="例如：醫美、皮膚科、牙科、家醫科" maxlength="100" required>
+            <label class="field__label" for="f-specialty">科別（選填）</label>
+            <input class="field__input" id="f-specialty" name="specialty" type="text" placeholder="例如：醫美、皮膚科、牙科、家醫科" maxlength="100">
           </div>
           <div class="field field--half">
             <label class="field__label" for="f-name">聯絡人 *</label>
@@ -299,8 +351,8 @@
             <input class="field__input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
           </div>
           <div class="field field--half">
-            <label class="field__label" for="f-email">Email *</label>
-            <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <label class="field__label" for="f-email">Email（選填）</label>
+            <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" maxlength="254">
           </div>
           <div class="field field--half">
             <label class="field__label" for="f-when">希望聯絡時段</label>
@@ -312,8 +364,30 @@
             </select>
           </div>
           <div class="field">
-            <label class="field__label" for="f-note">最想改善的一件事</label>
-            <textarea class="field__textarea" id="f-note" name="note" maxlength="2000" placeholder="例如：交接常常漏掉、月底才發現對不上的帳、準備開第二間"></textarea>
+            <label class="field__label" for="f-note">最想改善的一件事（選填）</label>
+            <textarea class="field__textarea" id="f-note" name="note" maxlength="2000" placeholder="例如：交接常常漏掉、月底才發現對不上的帳、想導入平板無紙化、準備開第二間"></textarea>
+          </div>
+          <div class="field">
+            <label class="v2-consent" for="f-consent">
+              <input id="f-consent" name="consent" type="checkbox" value="已閱讀並同意" required>
+              <span>我已閱讀下方「個人資料蒐集告知」，同意 ClinicOS 為安排產品展示與聯繫使用以上資料。*</span>
+            </label>
+            <details class="v2-privacy">
+              <summary>個人資料蒐集告知</summary>
+              <!-- 個資告知：三個表單頁內容相同 -->
+              <ul data-privacy-notice="c19">
+                <li><strong>一、個人資料蒐集者</strong>：本網站 ClinicOS 珂立雲由恩傳有限公司（統一編號：83037685）經營。</li>
+                <li><strong>二、蒐集目的</strong>：（1）回覆產品諮詢、安排產品展示及相關聯繫；（2）依據診所營運健檢結果，提供適當的產品介紹及服務建議；（3）進行網站使用分析及服務品質改善。</li>
+                <li><strong>三、蒐集之個人資料類別</strong>：依您使用的網站功能，可能蒐集診所名稱、聯絡人姓名、聯絡電話、電子郵件、LINE ID、診所科別與院所數、希望聯絡時段、診所營運健檢問卷答案、諮詢內容、經您同意網站分析後記錄之廣告來源分類及相關網站使用資訊。</li>
+                <li><strong>四、個人資料利用期間</strong>：自諮詢或服務聯繫結束之日起保存十二個月，期滿後依本公司個人資料管理制度辦理刪除或其他合法處置。尚在聯繫中的案件，不因首次蒐集已滿十二個月而刪除，本公司並定期檢視尚未結束的聯繫案件。依法令規定必須保存、處理爭議或有其他合法保存依據者，得於必要範圍內繼續保存，並另行記錄保存原因及期限。</li>
+                <li><strong>五、個人資料利用地區</strong>：本網站使用境內外資訊服務，包括 Render 雲端主機、Cloudflare 網路服務、LINE 通訊服務、Gmail 電子郵件服務、Microsoft Clarity 網站分析服務及 Google Analytics 網站分析服務。網站主機位於新加坡，相關資料可能因各服務提供者之系統架構，於其他國家或地區進行必要的處理及傳輸。</li>
+                <li><strong>六、個人資料利用對象及方式</strong>：您的個人資料僅供本公司及經授權之內部人員，於前述蒐集目的範圍內使用，並透過必要的資訊服務提供者進行傳輸及處理。您提交的表單資料將透過電子郵件及 LINE 通知相關內部人員，以利後續聯繫及服務安排。未經您的同意或其他合法依據，本公司不將您的個人資料用於未告知之目的。</li>
+                <li><strong>七、個人資料權利行使</strong>：依個人資料保護法相關規定，您得就個人資料行使下列權利：（1）查詢或請求閱覽；（2）請求製給複製本；（3）請求補充或更正；（4）請求停止蒐集、處理或利用；（5）請求刪除。您可透過以下方式與本公司聯繫，本公司將依相關法令規定及期限辦理：官方 LINE <a href="https://lin.ee/sp5MbgH" target="_blank" rel="noopener">https://lin.ee/sp5MbgH</a>；電子郵件 <a href="mailto:clinicos@clinicos.com.tw">clinicos@clinicos.com.tw</a>；聯絡電話 <a href="tel:+886222688833">02-2268-8833</a>。</li>
+                <li><strong>八、不提供個人資料之影響</strong>：您可自行決定是否提供個人資料。如未提供相關服務所需之必要資料，本公司可能無法完成產品展示安排、諮詢回覆或營運健檢相關服務。</li>
+                <li><strong>九、Cookie 與網站使用分析</strong>：本網站可能使用 Cookie、瀏覽器儲存技術、Microsoft Clarity 及 Google Analytics 網站分析服務，用於網站流量統計、了解頁面使用情形、改善網站功能及服務流程，以及進行不識別個人之轉換分析。本網站採取資料最小化及遮罩措施，避免將聯絡表單所填寫的內容傳送至網站分析服務。網站使用分析資料依各分析服務之實際保存設定及適用規範處理，與聯絡表單資料之保存期間分別管理。網站分析服務僅在您同意後啟用，您可隨時透過頁尾「Cookie 設定」接受或拒絕；本表單的個人資料告知同意與網站分析同意互相獨立，拒絕網站分析不影響表單送出。廣告來源紀錄僅在您同意網站分析後建立，最長保存 90 天，撤回時清除；撤回前已傳送給分析服務的資料不會因撤回而一併刪除。亦可透過瀏覽器設定管理 Cookie 及相關儲存功能。停用部分功能可能影響網站使用體驗。完整說明請參閱本網站<a href="/privacy.html">隱私權政策</a>。</li>
+                <li><strong>十、生效及修訂</strong>：本告知事項自官網 V2 正式發布日起生效。本公司得因法令、服務內容或資料處理方式變更而修訂，修訂內容將於本網站公告。</li>
+              </ul>
+            </details>
           </div>
         </div>
 
@@ -324,8 +398,8 @@
         </div>
 
         <div class="form__foot">
-          <button class="btn btn--primary" type="submit">送出</button>
-          <p class="form__hint" id="form-hint">標示 * 為必填。送出後我們會透過官方 LINE 收到您的訊息。</p>
+          <button class="btn btn--primary" type="submit">預約免費產品展示</button>
+          <p class="form__hint" id="form-hint">標示 * 為必填：診所名稱、聯絡人、聯絡電話。送出後，ClinicOS 團隊會由內部 Email 與官方 LINE 收到您的需求，再與您聯繫確認展示時間；系統不會另外寄信給您。</p>
         </div>
 
         <p class="form__hint" data-form-status role="status" tabindex="-1" hidden style="margin-top: var(--sp-6);"></p>
@@ -340,7 +414,7 @@
 <section class="st-close" aria-labelledby="close-title">
   <div class="shell">
     <h2 class="st-close__line" id="close-title" data-reveal>
-      重要的不是今天看了什麼，<br>是明天開始，會不會容易一點。
+      重要的不是今天看了什麼，<br>是明天開始，會不會<span class="v2-keep">容易一點。</span>
     </h2>
     <p class="st-close__coda" data-reveal data-reveal-step="1">
       真正重要的，也不是今天決定使用 ClinicOS，而是今天開始，重新整理您的診所。
@@ -378,25 +452,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

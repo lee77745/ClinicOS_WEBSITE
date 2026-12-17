@@ -1,0 +1,116 @@
+/* =====================================================================
+   ClinicOS 官網 — 版面密度與既有版面修正（CONTINUATION-23 UI-WEBSITE-VISUAL-DENSITY-001；ADDENDUM-03 REV-02 精簡）
+   只負責頁首比例、版面缺陷修正、按鈕與浮動入口的尺寸，以及品牌敘事頁的區塊留白。
+   字級、行高、文字色彩與頁面版型一律由 typography.css（CLINICOS WEBSITE TYPOGRAPHY & SPACING STANDARD V1.0）管理，
+   本檔除浮動入口元件的標籤（登記例外 E-4）外，不再宣告 font-size／line-height。不使用 zoom／transform: scale()。
+
+   第一部分（手動）：頁首、LOGO、/intro/ 兩個版面缺陷、按鈕、浮動入口。
+   第二部分（自動產生後篩選）：品牌敘事頁的區塊留白（大區塊留白 ×0.72），每條註明來源檔案與行號。
+   ===================================================================== */
+
+/* ---------- 頁首：88 → 68px（桌機）、72 → 60px（手機） ---------- */
+:root { --header-h: 60px; }
+@media (min-width: 900px) { :root { --header-h: 68px; } }
+html body .brandmark__logo { height: 46px; }
+html body .brandmark__logo--on-dark { height: 40px; }
+html body .header.is-stuck .brandmark__logo { height: 42px; }
+html body .header.is-stuck .brandmark__logo--on-dark { height: 34px; }
+@media (max-width: 640px) {
+  html body .brandmark__logo { height: 40px; }
+  html body .brandmark__logo--on-dark { height: 34px; }
+  html body .header.is-stuck .brandmark__logo { height: 38px; }
+  html body .header.is-stuck .brandmark__logo--on-dark { height: 32px; }
+}
+@media (max-width: 380px) {
+  html body .brandmark__logo { height: 36px; }
+  html body .brandmark__logo--on-dark { height: 30px; }
+}
+@media (min-width: 900px) {
+  html body .header__cta { min-height: 40px; padding-inline: 1.25rem; }
+}
+
+/* ---------- /intro/ 導入四步：標題不再壓在分隔線上；說明改為區塊 ---------- */
+/* 根因 1：<ol class="v2-sec__body v2-steps"> 中，後寫的 .v2-steps{margin:0} 把 .v2-sec__body 的上方間距歸零 */
+html body .v2-sec__body.v2-steps { margin-top: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); }
+/* 根因 2：說明是行內 <span>，行高被外層 <li> 撐開 → 改為區塊 */
+html body .v2-steps li { padding: 18px 18px 20px; }
+html body .v2-steps span { display: block; }
+html body .v2-steps b { margin-bottom: 6px; }
+@media (min-width: 760px) and (max-width: 1079px) { html body .v2-steps { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- /intro/ 顧問介紹：桌機改左右兩欄，版面不再只用半邊 ---------- */
+@media (min-width: 900px) {
+  html body .v2-expert--compact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); max-width: none; align-items: center; }
+  html body .v2-expert--compact .v2-expert__text > p:first-child { margin-top: 0; }
+}
+
+/* ---------- 按鈕：48 → 44px（觸控目標仍 ≥ 44px） ---------- */
+html body .btn { min-height: 44px; padding-inline: 1.625rem; }
+html body .btn--sm { min-height: 40px; }
+@media (max-width: 899px) { html body .btn--sm { min-height: 44px; } }
+
+/* ---------- 浮動互動入口：約縮小 18%（高度保留 44px 觸控） ---------- */
+html body .float-launcher { min-height: 44px; gap: 8px; padding: 5px 13px 5px 5px; font-size: 0.875rem; }
+html body .float-launcher .float-entry__icon { width: 30px; height: 30px; }
+html body .float-launcher .float-entry__icon svg { width: 16px; height: 16px; }
+html body .float-entry { min-height: 48px; padding: 7px 15px 7px 9px; }
+html body .float-entry__icon { width: 32px; height: 32px; }
+html body .float-entry__title { font-size: 0.875rem; }
+
+/* =====================================================================
+   第二部分：區塊留白（自動產生後經 ADDENDUM-03 REV-02 篩選：只保留 padding 與區塊間距變數；
+   字級與行高一律由 typography.css 管理。重新產生：node tools/r23-density-gen.cjs → tools/a3-density-split.cjs）
+   ===================================================================== */
+:root { --section-y: clamp(4.32rem, 2.304rem + 6.48vw, 9rem); --section-y-tight: clamp(2.88rem, 1.728rem + 3.96vw, 5.4rem); --section-y-vast: clamp(5.76rem, 2.88rem + 9.36vw, 12.24rem); /* tokens.css:9 */ }
+html body .next-chapter { padding-block: clamp(2.52rem, 1.728rem + 3.168vw, 4.32rem); /* chapter-system.css:277 */ }
+html:has(link[href*="assets/css/page.css"]) body .page-hero { padding-top: calc(var(--header-h) + clamp(2.52rem, 1.08rem + 5.76vw, 6.12rem)); padding-bottom: clamp(2.16rem, 1.08rem + 3.6vw, 4.68rem); /* page.css:11 */ }
+html:has(link[href*="assets/css/page.css"]) body .section { padding-block: clamp(2.34rem, 1.44rem + 2.592vw, 3.6rem); /* page.css:302 */ }
+html:has(link[href*="assets/css/page.css"]) body .section--vast { padding-block: clamp(2.88rem, 1.728rem + 3.168vw, 4.32rem); /* page.css:304 */ }
+html:has(link[href*="assets/css/page.css"]) body .section--quote-airy { padding-block: clamp(3.24rem, 1.872rem + 3.6vw, 5.04rem); /* page.css:305 */ }
+html:has(link[href*="assets/css/page.css"]) body .section--quote-close { padding-block: clamp(2.34rem, 1.44rem + 2.592vw, 3.6rem); /* page.css:306 */ }
+html:has(link[href*="assets/css/page.css"]) body .page-hero { padding-top: calc(var(--header-h) + clamp(2.16rem, 1.152rem + 3.168vw, 3.96rem)); /* page.css:310 */ }
+html:has(link[href*="assets/css/home.css"]) main { --gap-section: clamp(3.96rem, 2.16rem + 5.4vw, 6.48rem); --gap-block: clamp(1.98rem, 1.152rem + 2.448vw, 3.06rem); /* home.css:13 */ }
+html:has(link[href*="assets/css/home.css"]) body .cap { padding-block: clamp(3.24rem, 1.728rem + 4.32vw, 5.04rem); /* home.css:221 */ }
+html:has(link[href*="assets/css/home.css"]) body .flow { padding-block: clamp(2.88rem, 1.728rem + 3.312vw, 4.32rem); /* home.css:278 */ }
+html:has(link[href*="assets/css/home.css"]) body .out { padding-block: clamp(2.52rem, 1.512rem + 3.024vw, 3.6rem); /* home.css:422 */ }
+html:has(link[href*="assets/css/home.css"]) body .cta { padding-block: clamp(2.16rem, 1.296rem + 2.448vw, 3.6rem); /* home.css:499 */ }
+html:has(link[href*="assets/css/home.css"]) body .cta__grid { padding: clamp(2.34rem, 1.44rem + 2.304vw, 3.24rem) clamp(1.8rem, 1.008rem + 3.6vw, 4.68rem); /* home.css:501 */ }
+html:has(link[href*="assets/css/home.css"]) main { --gap-section: clamp(2.88rem, 1.584rem + 3.312vw, 4.32rem); /* home.css:572 */ }
+html:has(link[href*="assets/css/home.css"]) body .cap { padding-block: clamp(2.34rem, 1.44rem + 2.592vw, 3.6rem); /* home.css:695 */ }
+html:has(link[href*="assets/css/home.css"]) body .flow { padding-block: clamp(2.34rem, 1.44rem + 2.592vw, 3.6rem); /* home.css:696 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-hero { padding-top: calc(var(--header-h) + clamp(1.8rem, 1.008rem + 2.88vw, 3.6rem)); padding-bottom: clamp(2.88rem, 1.728rem + 3.6vw, 5.76rem); /* day.css:116 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-open { padding-block: clamp(3.24rem, 2.016rem + 4.32vw, 6.48rem); /* day.css:143 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-moments { padding-bottom: clamp(2.88rem, 1.728rem + 3.6vw, 5.76rem); /* day.css:165 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-thread { padding-block: clamp(3.6rem, 2.16rem + 5.04vw, 7.2rem); /* day.css:214 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-close { padding-block: clamp(4.32rem, 2.448rem + 6.48vw, 9.36rem); /* day.css:235 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-source { padding-bottom: clamp(2.16rem, 1.44rem + 2.16vw, 3.6rem); /* day.css:263 */ }
+html:has(link[href*="assets/css/day.css"]) body .day-cta { padding-block: clamp(3.24rem, 2.016rem + 4.32vw, 6.48rem); /* day.css:279 */ }
+html:has(link[href*="assets/css/day-to-day.css"]) body .dtd-hero { padding-top: calc(var(--header-h) + clamp(1.8rem, 1.008rem + 2.88vw, 3.6rem)); padding-bottom: clamp(2.88rem, 1.728rem + 3.6vw, 5.76rem); /* day-to-day.css:91 */ }
+html:has(link[href*="assets/css/day-to-day.css"]) body .dtd-open { padding-block: clamp(2.88rem, 1.872rem + 3.96vw, 6.12rem); /* day-to-day.css:116 */ }
+html:has(link[href*="assets/css/day-to-day.css"]) body .dtd-works { padding-bottom: clamp(2.88rem, 1.728rem + 3.6vw, 5.76rem); /* day-to-day.css:138 */ }
+html:has(link[href*="assets/css/day-to-day.css"]) body .dtd-close { padding-block: clamp(3.6rem, 2.16rem + 5.04vw, 7.2rem); /* day-to-day.css:188 */ }
+html:has(link[href*="assets/css/day-to-day.css"]) body .dtd-source { padding-block: clamp(2.16rem, 1.44rem + 2.16vw, 3.6rem); /* day-to-day.css:207 */ }
+html:has(link[href*="assets/css/day-to-day.css"]) body .dtd-cta { padding-block: clamp(3.24rem, 2.016rem + 4.32vw, 6.48rem); /* day-to-day.css:222 */ }
+html:has(link[href*="assets/css/trust.css"]) body .tr-hero { padding-bottom: clamp(2.16rem, 1.44rem + 2.88vw, 4.32rem); /* trust.css:66 */ }
+html:has(link[href*="assets/css/trust.css"]) body .tr-step { padding-block: clamp(1.8rem, 1.296rem + 2.448vw, 3.6rem); /* trust.css:103 */ }
+html:has(link[href*="assets/css/trust.css"]) body .tr-close { padding-block: clamp(3.24rem, 2.016rem + 4.32vw, 6.48rem); /* trust.css:208 */ }
+html:has(link[href*="assets/css/trust.css"]) body .tr-source { padding-bottom: clamp(2.16rem, 1.44rem + 2.16vw, 3.6rem); /* trust.css:231 */ }
+html:has(link[href*="assets/css/management.css"]) body .mg-hero { padding-bottom: clamp(2.16rem, 1.44rem + 2.88vw, 3.96rem); /* management.css:50 */ }
+html:has(link[href*="assets/css/management.css"]) body .mg-open { padding-block: clamp(1.44rem, 1.008rem + 1.728vw, 2.52rem) clamp(3.24rem, 2.16rem + 4.32vw, 6.48rem); /* management.css:98 */ }
+html:has(link[href*="assets/css/management.css"]) body .mg-pair { padding-block: clamp(2.88rem, 1.872rem + 3.6vw, 5.4rem); /* management.css:120 */ }
+html:has(link[href*="assets/css/management.css"]) body .mg-plate { padding-block: clamp(2.88rem, 1.872rem + 3.6vw, 5.4rem); /* management.css:138 */ }
+html:has(link[href*="assets/css/management.css"]) body .mg-end { padding-block: clamp(2.52rem, 1.728rem + 3.168vw, 4.32rem); /* management.css:161 */ }
+html:has(link[href*="assets/css/future.css"]) body .fu-hero { padding-bottom: clamp(2.16rem, 1.44rem + 2.88vw, 4.32rem); /* future.css:47 */ }
+html:has(link[href*="assets/css/future.css"]) body .fu-cards { padding-block: clamp(1.44rem, 1.008rem + 1.728vw, 2.52rem) clamp(2.88rem, 1.872rem + 3.6vw, 5.04rem); /* future.css:77 */ }
+html:has(link[href*="assets/css/future.css"]) body .fu-more { padding-block: clamp(2.52rem, 1.728rem + 3.168vw, 4.68rem); /* future.css:218 */ }
+html:has(link[href*="assets/css/future.css"]) body .fu-hero { padding-block: calc(var(--header-h) + clamp(2.88rem, 1.872rem + 4.32vw, 6.12rem)) clamp(3.24rem, 2.16rem + 4.32vw, 6.48rem); /* future.css:328 */ }
+html:has(link[href*="assets/css/start.css"]) body .st-hero { padding-top: calc(var(--header-h) + clamp(1.8rem, 1.008rem + 2.88vw, 3.6rem)); padding-bottom: clamp(2.88rem, 1.872rem + 3.6vw, 5.4rem); /* start.css:55 */ }
+html:has(link[href*="assets/css/start.css"]) body .st-look { padding-block: clamp(2.88rem, 1.872rem + 3.6vw, 5.76rem); /* start.css:84 */ }
+html:has(link[href*="assets/css/start.css"]) body .st-keep { padding-block: clamp(4.32rem, 2.448rem + 6.48vw, 9.36rem); /* start.css:115 */ }
+html:has(link[href*="assets/css/start.css"]) body .st-ways { padding-block: clamp(2.88rem, 1.872rem + 3.6vw, 5.76rem); /* start.css:136 */ }
+html:has(link[href*="assets/css/start.css"]) body .st-form { padding-block: clamp(2.88rem, 1.872rem + 3.6vw, 5.76rem); /* start.css:161 */ }
+html:has(link[href*="assets/css/start.css"]) body .st-close { padding-block: clamp(3.6rem, 2.16rem + 5.04vw, 6.48rem); /* start.css:182 */ }
+html:has(link[href*="assets/css/together.css"]) body .tg-hero { padding-top: calc(var(--header-h) + clamp(1.8rem, 1.152rem + 2.88vw, 3.6rem)); padding-bottom: clamp(4.32rem, 2.592rem + 6.48vw, 9.36rem); /* together.css:49 */ }
+html:has(link[href*="assets/css/together.css"]) body .tg-brand { padding-block: clamp(2.52rem, 1.584rem + 3.168vw, 5.04rem); /* together.css:250 */ }
+html:has(link[href*="assets/css/together.css"]) body .tg-cta { padding-top: clamp(2.52rem, 1.728rem + 3.24vw, 5.04rem); padding-bottom: clamp(4.32rem, 2.592rem + 6.48vw, 8.64rem); /* together.css:270 */ }
+html:has(link[href*="assets/css/clinic-checkup.css"]) body .ck { padding-top: calc(var(--header-h) + clamp(1.8rem, 0.72rem + 3.6vw, 3.96rem)); padding-bottom: clamp(2.88rem, 1.8rem + 4.32vw, 5.76rem); /* clinic-checkup.css:8 */ }

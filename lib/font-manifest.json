@@ -1,0 +1,894 @@
+{
+ "version": "v1",
+ "note": "C23 ADDENDUM-04 OD-A3-04：版本化字型的內容清冊。v1 目錄內的檔案不得覆寫；內容變更必須建立新版本目錄並重產清冊。來源 @fontsource/noto-serif-tc 5.3.2、@fontsource/inter 5.3.2（SIL OFL 1.1）。",
+ "files": {
+  "assets/fonts/v1/noto-serif-tc/OFL.txt": {
+   "bytes": 4314,
+   "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-0-400-normal.woff2": {
+   "bytes": 17152,
+   "sha256": "accf167aa6ed89b8b710ff8c1227c7a21e513f1febb9bfac50af2bc044250b9f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-0-500-normal.woff2": {
+   "bytes": 17332,
+   "sha256": "4cdb903457ea04312848e2d6c5dd1d6ee550a967df11235b9b246e6322aa9d23"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-1-400-normal.woff2": {
+   "bytes": 30916,
+   "sha256": "71cba6e97e63d40ae8e2ff1eed458635b9f19ff21f1b9eb990e8fdc5e4710778"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-1-500-normal.woff2": {
+   "bytes": 31108,
+   "sha256": "83a75de1df4d3c639585a500e06a40dd0b4b8a8a9cbd998ee84f59239dd9183e"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-10-400-normal.woff2": {
+   "bytes": 11588,
+   "sha256": "4e4db0b9b712462ccc07b32808dd8a9d07c469ff355c6e30753d6f5d65defa1f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-10-500-normal.woff2": {
+   "bytes": 11588,
+   "sha256": "12a3d088f09b37c1c910dfa9c31d6ca16db6bf9e189972869b566453174ca381"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-101-400-normal.woff2": {
+   "bytes": 1156,
+   "sha256": "3f8f033e12221ba6220a116bb5276bee9000e22d2d5684e33fe2b192d8d50711"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-101-500-normal.woff2": {
+   "bytes": 1164,
+   "sha256": "b538581766ea38178a1fdf0767016f4914389753018006dab0c21976454fa29a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-102-400-normal.woff2": {
+   "bytes": 1856,
+   "sha256": "17e541bef23618cb9dce702582bb56022f6d93a7434fe685a55439ada05a915c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-102-500-normal.woff2": {
+   "bytes": 1860,
+   "sha256": "30726969655a3b6bf381dd282be335a5f610b4249a34673738b9981d912f7dae"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-103-400-normal.woff2": {
+   "bytes": 5520,
+   "sha256": "79ea5bea4bc3cf2f5abe6368c7496163643caf6aedea241f5d3f06ad1c6c1f0b"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-103-500-normal.woff2": {
+   "bytes": 5532,
+   "sha256": "af23383a58d98356a16cad276901a751a460a7ba34da48e468970b1b9015411c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-104-400-normal.woff2": {
+   "bytes": 45416,
+   "sha256": "06ca5c9749809c464efd0f96fe556145f95bfa05323fabc24076c90db2fc8502"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-104-500-normal.woff2": {
+   "bytes": 45808,
+   "sha256": "521d1d9dae63c85b32cd9e7b1c36dd2c65a09b9b56751c1b446475618b894df3"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-105-400-normal.woff2": {
+   "bytes": 43928,
+   "sha256": "0a9402c2bc7e217f8c5516bc0aada7bc3d7632df3e534ecae4613063e6559dfa"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-105-500-normal.woff2": {
+   "bytes": 44216,
+   "sha256": "02fb17bc587185e6674fc3dc138af10b4a7045d2919bd1525f73f479c9113397"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-106-400-normal.woff2": {
+   "bytes": 44992,
+   "sha256": "574973fe226933900e361d4ced80a349aae12e3170ae62fd409333f05a530166"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-106-500-normal.woff2": {
+   "bytes": 45492,
+   "sha256": "3a272d1bb4f0e6cef0b20f40250a32e88846e6908387f7171e6177828c3ffb39"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-107-400-normal.woff2": {
+   "bytes": 49396,
+   "sha256": "2d0204134dc1c193201a7a7f78b7627057a7b862cdd875dadc47e33f96b74ef4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-107-500-normal.woff2": {
+   "bytes": 49744,
+   "sha256": "49d20b1388ba8cf85301e676859f295abd13c55fd3e3e55d72c01768fc588c8b"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-108-400-normal.woff2": {
+   "bytes": 47908,
+   "sha256": "d0d208f9ce6f1590761eefb3782d631f6d38b2038af6e093164e16c5ca9411d5"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-108-500-normal.woff2": {
+   "bytes": 48364,
+   "sha256": "33d54f80a70e9133e96aa52e722fe487900d7733538ac1ea9f332bacd7d6b81e"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-109-400-normal.woff2": {
+   "bytes": 46720,
+   "sha256": "d3f606ad701d5a2859ce47d86b8fe1fc0720d3978a3a933e7ba26817ba32a6d4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-109-500-normal.woff2": {
+   "bytes": 47072,
+   "sha256": "0c768b731cf57cf2a9f2ce4dce8122f757f074425f74d14b4d5edba72fa33e3a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-11-400-normal.woff2": {
+   "bytes": 10816,
+   "sha256": "ad0275f1898338e1d9edf9a732fd6fbd48d8601c9e8bb17992c9595b3b38fa1b"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-11-500-normal.woff2": {
+   "bytes": 10932,
+   "sha256": "84003a8129a81e468257940d4033af930320c4eced93954721b73ba546e5c5e0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-110-400-normal.woff2": {
+   "bytes": 50656,
+   "sha256": "be9347ed3fbcc44590d071b0d2562700233a348c2ff389bde481262d17c78e2c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-110-500-normal.woff2": {
+   "bytes": 51116,
+   "sha256": "a82756f14643dc26bcc34c22b19bd8122c300b910e221d7421f36a26485dfc4f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-111-400-normal.woff2": {
+   "bytes": 50756,
+   "sha256": "98ca233ad348497d387b3b67bb9499974b9aece7570380aea483cb0b0c23bb98"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-111-500-normal.woff2": {
+   "bytes": 51116,
+   "sha256": "e25ae260c68f498a68295f4baad09738e0a50c29f60c2ec74c661ee967cf45fc"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-112-400-normal.woff2": {
+   "bytes": 49872,
+   "sha256": "b3708fa3b3a8f25713d4e856d23b58de223cc902cf48fb6f3b88f67e023b9be4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-112-500-normal.woff2": {
+   "bytes": 50272,
+   "sha256": "a60185eb48a4c349abb07d3307363d92211db207b03ca18ead36b5caefa5d99a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-113-400-normal.woff2": {
+   "bytes": 49996,
+   "sha256": "82b342baba1c6639bf166eeca31cdd217ed41a3bb2c618045abf5cd689188487"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-113-500-normal.woff2": {
+   "bytes": 50428,
+   "sha256": "c5dcdec0c0026f3790363a469ba58fb4993bd55978a8bfd73b072a3c5e63f101"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-114-400-normal.woff2": {
+   "bytes": 54712,
+   "sha256": "2f10fadc16847b4a342eaabc79ae7dc7e475dbdbc40ca51dab394ab266772232"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-114-500-normal.woff2": {
+   "bytes": 55144,
+   "sha256": "1c3052465b12349c0342689046bffe275f99ae7d579882679b30509908973c80"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-115-400-normal.woff2": {
+   "bytes": 52244,
+   "sha256": "4000631b4c848dc7ebdf435e716ceb6fd96368e960fe05800500a1b171464cdb"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-115-500-normal.woff2": {
+   "bytes": 52720,
+   "sha256": "7e2e7a78130ff3b5e64ef5926d02c9edaf2b59808f4632d22c1ea3949814e6a6"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-116-400-normal.woff2": {
+   "bytes": 51068,
+   "sha256": "e60db2b010dd97ff5a4430a20513b6528962f3abacf186d62bdbf41da92bc7f7"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-116-500-normal.woff2": {
+   "bytes": 51572,
+   "sha256": "043acf5cd14e0ff15bdc5f973528346eaeed13e13e3d857f2bd2b1af370c7f8f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-117-400-normal.woff2": {
+   "bytes": 50204,
+   "sha256": "e7a8c08ea648cd6b58dad066db3c7d98aacb11cbe6b7748865f929f2e865b877"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-117-500-normal.woff2": {
+   "bytes": 50564,
+   "sha256": "ae96f52342016fd025cbf10aa0ed1da55093e2a5ca07d63932d4131bb58e7fd1"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-118-400-normal.woff2": {
+   "bytes": 59660,
+   "sha256": "e07c0bcd8618a658b31212e823298214bd5b02503768b0b0ff1399cdf72ae90a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-118-500-normal.woff2": {
+   "bytes": 60936,
+   "sha256": "73526f47429ba2cef07766e077d88c633486ea68aa54cfa202b661355b33e588"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-119-400-normal.woff2": {
+   "bytes": 51024,
+   "sha256": "536a6bd6ec1be7d80e7447bc7f730bd12fcd98b489ac74b0342bfd6706c7b436"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-119-500-normal.woff2": {
+   "bytes": 51376,
+   "sha256": "78006fd918fa5da6488171e71308f3ad70b3efcb148df57bc755029a71c2c61a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-12-400-normal.woff2": {
+   "bytes": 7552,
+   "sha256": "1e3013dc3e8e0534302ba9c9f0342ada063a7b26dfc6f188b71cfdfa4cc8c255"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-12-500-normal.woff2": {
+   "bytes": 7596,
+   "sha256": "548fd4e267e6a799f9c708aa219e840702a5ca35e665513cf23011c00757df57"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-120-400-normal.woff2": {
+   "bytes": 50064,
+   "sha256": "230acc3d32137f24c24c7119bcccf12b02176152f7d1a6944a37a5d7d9b6b6d7"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-120-500-normal.woff2": {
+   "bytes": 50412,
+   "sha256": "7db187dfeb4f1b4d7d547afb22ffb16378a77bbdb342677b98a363109acef10c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-121-400-normal.woff2": {
+   "bytes": 44796,
+   "sha256": "6bf0b8dfea2a4e5117ab9563ce44d36dce6582cf1a47d5b47670b88788d97a48"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-121-500-normal.woff2": {
+   "bytes": 45176,
+   "sha256": "2f50ca8dad7b2f1224c306ca6bf9a1ec7c0cf6fdf16567b04e4f00cd85f06a40"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-122-400-normal.woff2": {
+   "bytes": 42528,
+   "sha256": "352ca838b4c6ba8e2fdae84740ef0157f81c3255462a7240148ecc2d461c17e1"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-122-500-normal.woff2": {
+   "bytes": 42796,
+   "sha256": "07894313197a6cae494654da70519f7e5cc2e16df6e92a1dbd753c2e94243aa5"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-123-400-normal.woff2": {
+   "bytes": 26920,
+   "sha256": "5d6b4540db9458ef1e3c05ab3811b2bca72e7ec445bed8bb3edf14b87af67e38"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-123-500-normal.woff2": {
+   "bytes": 27036,
+   "sha256": "17c2ab8bafc36587f6efdf2966913400218daa01e4df7be1a4a9922c20437214"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-2-400-normal.woff2": {
+   "bytes": 17652,
+   "sha256": "a8264056bc0ad5da535f57e53a097a06967ddc721dd0afb03784c4c565b38029"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-2-500-normal.woff2": {
+   "bytes": 17848,
+   "sha256": "a80e5d941e9e120d17fbbecce6dd7a7e20516df70f49b2a63064f8b824be3ef3"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-23-400-normal.woff2": {
+   "bytes": 22736,
+   "sha256": "064e58ea5ef7855526112685984bff38bfe7975660b2c111b4af7411ae1e3402"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-23-500-normal.woff2": {
+   "bytes": 22968,
+   "sha256": "c5eaf2c7c92d93bc1139555ec32d55560ae3ba70ad4a3bc244545565b2e7228d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-24-400-normal.woff2": {
+   "bytes": 36348,
+   "sha256": "99981e2e53b0c77cc2aaa873d2ee55ffbe5c72907a3a9aa04a12357191578633"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-24-500-normal.woff2": {
+   "bytes": 36780,
+   "sha256": "e1d673bcdfb4b7c1163a7c45c97f0acd66587532e3449fa608404b62e06ee2ec"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-25-400-normal.woff2": {
+   "bytes": 31676,
+   "sha256": "02e9c64ab90759e7156019a4216ab59cd065020478de75bf48c22bc58b36b316"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-25-500-normal.woff2": {
+   "bytes": 31928,
+   "sha256": "3d96a49985958d44664ef7260915cd06007053e690a27742b7a5fe361c2c160d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-26-400-normal.woff2": {
+   "bytes": 32188,
+   "sha256": "e572983257535c195e25ce7a1554feca8ed9d83dd9bc65fae709ef04b83ab217"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-26-500-normal.woff2": {
+   "bytes": 32352,
+   "sha256": "d4c2c714bb8ea095ae5818b5bc6ba3d45c537214db58dd3e3c4a81b6d186927f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-27-400-normal.woff2": {
+   "bytes": 29916,
+   "sha256": "fe70d9df08100905ab0a6fed1ccd6a146212356f784dc2a9098a7ededc99f7b7"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-27-500-normal.woff2": {
+   "bytes": 30148,
+   "sha256": "c40ec02f47913f2857b1f5ec1650ed7bf714897909f79715362c3250a3448457"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-28-400-normal.woff2": {
+   "bytes": 27780,
+   "sha256": "82662c8b3f2547a327343100bfb030a55438ececacb58fe528be94acc4ffb5e1"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-28-500-normal.woff2": {
+   "bytes": 27868,
+   "sha256": "b3c40924649556ab112a8063d11c2343423c59748adb835aceb610aab6388801"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-29-400-normal.woff2": {
+   "bytes": 33272,
+   "sha256": "29e661e5c5d61aac18599e125d58a2272b3edd141b2772dd5f567fe563f351f0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-29-500-normal.woff2": {
+   "bytes": 33616,
+   "sha256": "488b7ab84f3e58794ee53f291cee7226c6a8d429d42ae9f2e0427f7da3926948"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-30-400-normal.woff2": {
+   "bytes": 17312,
+   "sha256": "480a017eb375f57a58b096dea8e06d518cfea5feb314623fc5af6d456c40bca9"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-30-500-normal.woff2": {
+   "bytes": 17472,
+   "sha256": "0f522073248dd772d6fbeae85f903239d2393d19acba657781d2f0ddd7e05459"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-31-400-normal.woff2": {
+   "bytes": 19268,
+   "sha256": "fbb89ad44e12ea6ca67e0a0fa8020242823cca25137d11205552e9d4a8abb292"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-31-500-normal.woff2": {
+   "bytes": 19572,
+   "sha256": "b46c07f68dea7c8ad18f9f08186105041f5f7ae189d36583dab1ab563f94af41"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-32-400-normal.woff2": {
+   "bytes": 38684,
+   "sha256": "812b5da31094f2b7cfc4ece2a1723a35e33f4b2f2a1a052a1b2df5c7dfeac098"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-32-500-normal.woff2": {
+   "bytes": 39232,
+   "sha256": "4464e285411442d3b4a6c5e3a0c887ca45a682033c82a733425cdc3c5cb70fae"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-33-400-normal.woff2": {
+   "bytes": 30940,
+   "sha256": "634a546a5a50e19a99793bd84e2ef450570c83eb859e7f60ee1b1695e10f7d34"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-33-500-normal.woff2": {
+   "bytes": 31432,
+   "sha256": "61237cb812a583d60e5d9cbbd05eb1837b19f6bfd5725b23b7c9c6ff3cb938cc"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-34-400-normal.woff2": {
+   "bytes": 30460,
+   "sha256": "12b38156b9bb319b59033b5e4eb870080d7e01f55af99a79800dfce983ef6126"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-34-500-normal.woff2": {
+   "bytes": 30740,
+   "sha256": "6a8c24d0f3b6b5a81d6c26a5791f482eb156b22b9c7b0aeebc1cdb855b287a86"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-35-400-normal.woff2": {
+   "bytes": 23504,
+   "sha256": "64a5b125c6e77ad7c6592a67dfbbeb5b766ccf77faed158be824256e83761987"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-35-500-normal.woff2": {
+   "bytes": 23800,
+   "sha256": "300632f850d1e10e940ef730662bd4324760a315ada8962d52baedf413f4d9fb"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-36-400-normal.woff2": {
+   "bytes": 32900,
+   "sha256": "9c38b1607876d7a023e9f9bf9817f0f1527d664a6fcd1741a87c728e08df7ea0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-36-500-normal.woff2": {
+   "bytes": 33404,
+   "sha256": "1e2276030729bbd12badc23307008a09aaae11325c861b778d482f8b76ca46b1"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-37-400-normal.woff2": {
+   "bytes": 22196,
+   "sha256": "896ba316df9d7383c31dc52ca5963bfc5c2393b24d4933a5c58df4399a23832b"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-37-500-normal.woff2": {
+   "bytes": 22348,
+   "sha256": "ce9eea4622f62c10af0b6581db238839da1df86eb9ee654fdf92d9df7862dc0a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-38-400-normal.woff2": {
+   "bytes": 14616,
+   "sha256": "8c33e10cc5345ee09d11d48c4f511cd012a0241fe11c45959f027fb7473206df"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-38-500-normal.woff2": {
+   "bytes": 14500,
+   "sha256": "655d4372001f0f17dac012c3adb6093cf77e37aa790335e6cc2342fc32a60d5f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-39-400-normal.woff2": {
+   "bytes": 30972,
+   "sha256": "5e2fa6f44592d1e3cbab1afd732b3fcb13a643371d79338590f87f102c023b08"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-39-500-normal.woff2": {
+   "bytes": 31196,
+   "sha256": "a55076565b28256cc65a17072add55a95e22f16f7b645cc33b9a25701168fa34"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-4-400-normal.woff2": {
+   "bytes": 6472,
+   "sha256": "1c5dbe7184d598ad7539458d6d927f6a0a4a59df50edce9a3a344d37ea1cde73"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-4-500-normal.woff2": {
+   "bytes": 6476,
+   "sha256": "5ddfcd21ed05c21ac4e3b398219736111814ef2a9ac0f4d391c78338061fdc69"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-40-400-normal.woff2": {
+   "bytes": 33096,
+   "sha256": "52252a287d1fcc35c0a3d17ccb4e0a8b9f1cb169cd4e0fcf9e9c77ab519b584d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-40-500-normal.woff2": {
+   "bytes": 33332,
+   "sha256": "a3ee90a39e2205e4043a074fe26f7ca3ec0874ee0a92d6a0b59c30cd020a8936"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-41-400-normal.woff2": {
+   "bytes": 36688,
+   "sha256": "df3fbc4662fe252bb8c317d185e3ecd83896bde6f714a38350139593e5ba01ae"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-41-500-normal.woff2": {
+   "bytes": 36992,
+   "sha256": "3680b40c4ca51dc80d214c69d24ad6db658b95f6db2ba09f93b034dbddca19cc"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-42-400-normal.woff2": {
+   "bytes": 30428,
+   "sha256": "0cfd13e5bf2c367d9fc5127b508ed5fbcb018b02528fcf5f4dd255dbe58c4bc8"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-42-500-normal.woff2": {
+   "bytes": 30752,
+   "sha256": "0aafabdccbe657add4a5b032b676974ea6901bebb7697e649b2f7b7f1cd731bb"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-43-400-normal.woff2": {
+   "bytes": 35636,
+   "sha256": "fd6224cf529f68763790af9c03c7427a8d9f1a629288e97e31af3a512d9aa9cb"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-43-500-normal.woff2": {
+   "bytes": 36032,
+   "sha256": "11f70a2ae8e300b868f81dde8bf8622c6c6ff74952aaae8e7816e0775db6a832"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-44-400-normal.woff2": {
+   "bytes": 27908,
+   "sha256": "49f255acf53fdd5a00680d42d374431ff76d49c255a49b29809f7e1cd17bb5a1"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-44-500-normal.woff2": {
+   "bytes": 28080,
+   "sha256": "f328180f1286f7b6217b82a9af06222c536e5da16721d307e690572b7ecf6f6c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-45-400-normal.woff2": {
+   "bytes": 20988,
+   "sha256": "457f5d7c9e0d2f5837b2804bef4cd295c05767fb6525e9a83c9d2379392cb188"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-45-500-normal.woff2": {
+   "bytes": 21108,
+   "sha256": "243e96c0187fc950f3b440cebebd46b0995a58f446955ec849f1d5f84608ef4f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-46-400-normal.woff2": {
+   "bytes": 31532,
+   "sha256": "b6389a1266647c58579d8bc24acf89f2aa492d68c750e10984b6b4ad0fbc8634"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-46-500-normal.woff2": {
+   "bytes": 31876,
+   "sha256": "e6ce4f6c08f5f8a25973e5164567918eb8ce11d4e3a17d6b0d317dd77d6df327"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-47-400-normal.woff2": {
+   "bytes": 26828,
+   "sha256": "bd28cfcf33486f0817f629c5ae47068b1f70e00448dfabfd43acb3d8bb6fe826"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-47-500-normal.woff2": {
+   "bytes": 27224,
+   "sha256": "3e04975ca71c186dbe850e4f94066fcc7a6008937779c43dea7e5d10d58f7e4a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-48-400-normal.woff2": {
+   "bytes": 15700,
+   "sha256": "3b871027ba90fc411d03a5f2c3a3aef505b871dca546b2aacaa4ef51a571ccce"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-48-500-normal.woff2": {
+   "bytes": 15892,
+   "sha256": "b66e4bf7c2adc6ec0b6605793c2c1d296045b156e3dc34652c4c555bd3828001"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-49-400-normal.woff2": {
+   "bytes": 40588,
+   "sha256": "41c07415d2830a490ac2868112ad7b7d1e99ed2888e6aba9cb3e92ed32861da5"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-49-500-normal.woff2": {
+   "bytes": 40988,
+   "sha256": "3ce0ab3699dbc23d47c4df7bd218e5db6eac857e17bddc49f7127a2d7bb3f82a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-50-400-normal.woff2": {
+   "bytes": 38188,
+   "sha256": "bda3fcecce59a908867365769e65904c1f6e515733fe1563ae6f9b808401fbe4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-50-500-normal.woff2": {
+   "bytes": 38564,
+   "sha256": "39f48e193f4ad84febc7ad8cddacf076d4ae0206c6beda455fa4a77be660034e"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-51-400-normal.woff2": {
+   "bytes": 29848,
+   "sha256": "46ac8a3d47aa294b1540063113c6935ae982874e13dbf0a90ca4593a67a961d5"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-51-500-normal.woff2": {
+   "bytes": 30180,
+   "sha256": "05121826ff0e3e058aa96c2a7b23c4c781827a5dcee39c4091c570b4a23403ce"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-52-400-normal.woff2": {
+   "bytes": 30184,
+   "sha256": "7f875891649ec5f0fcf4e9e494a70c82f818a40728dbfc5d96e838dac30d192f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-52-500-normal.woff2": {
+   "bytes": 30400,
+   "sha256": "0cd4f487d2feb647f0af53bee0dd8a401659b95f602cd3a1f0c73c7f716fda70"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-53-400-normal.woff2": {
+   "bytes": 29948,
+   "sha256": "e17c0bb4813a6eb2f8bde4fbb99e60a17aade63cfd3974b773085940d2258ff2"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-53-500-normal.woff2": {
+   "bytes": 30260,
+   "sha256": "595119462c22335c07617d4cdf243a38f05291c961c4ae989641b3a38b54025f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-54-400-normal.woff2": {
+   "bytes": 26372,
+   "sha256": "ee80899156044f2731d002eb616cdb79639855ff3aef7ccd35c7f6ca6dad2ad0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-54-500-normal.woff2": {
+   "bytes": 26628,
+   "sha256": "1fcd9b1c523c15f17b62a53028e4e6a289eb2ec343ccc85f25c57193651fec2b"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-55-400-normal.woff2": {
+   "bytes": 29944,
+   "sha256": "4f84b70f8144614a911aee519c00bb10a05e494d9515e4e6f9f9d9a20d61dafa"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-55-500-normal.woff2": {
+   "bytes": 29936,
+   "sha256": "5764fc4b03a2908b512c9e5d27d068b5c43556991282992b434b5a1d2c2d6564"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-56-400-normal.woff2": {
+   "bytes": 28928,
+   "sha256": "5aa1c713306db7c26656b7e5804d85f787faf84347360ebedf7451d363ee29c4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-56-500-normal.woff2": {
+   "bytes": 29052,
+   "sha256": "b47b2ba3dabef1bec9529137c39b0183aa23a2b97fb4cc61cf72e7ecfed8d6e9"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-57-400-normal.woff2": {
+   "bytes": 28480,
+   "sha256": "a174a492193107eeca3863569a05a1da7b3fd96cce4156c16e203c7d44c491ad"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-57-500-normal.woff2": {
+   "bytes": 28788,
+   "sha256": "2d14c04e11cc9f85813a1bc1294811d29d32434d5c55b602388cbdda369090d3"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-58-400-normal.woff2": {
+   "bytes": 28432,
+   "sha256": "99a186a488b7bcf0efe53c8814cecfb36ae4107ca43d7ce5fc01a2260470ea94"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-58-500-normal.woff2": {
+   "bytes": 28668,
+   "sha256": "73b09d6f01ddede494d503fe0a1bbe4d7d00489c573175f88d9c4fd6ed09cc36"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-59-400-normal.woff2": {
+   "bytes": 33800,
+   "sha256": "5682150b822dd9b001a2cd95d653b38119dcaf9a66abb2a0e276502003aada74"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-59-500-normal.woff2": {
+   "bytes": 34308,
+   "sha256": "218ae9bf7a71e2e928bcb43a9a0768da084e86f63204bbd1642a0fd7c01004bb"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-60-400-normal.woff2": {
+   "bytes": 35820,
+   "sha256": "b2841ffc147c71bc66e5d5ec93271609ddf4398fca74bc68ae0cb1326540c747"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-60-500-normal.woff2": {
+   "bytes": 36284,
+   "sha256": "f926b4a74739105d644e5e52cf534e42aca396cb86fea752aaa727512da3a489"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-61-400-normal.woff2": {
+   "bytes": 38144,
+   "sha256": "433eb120d98e21ed65b637249c048a6d88094c12e2838f640b22cad92555c726"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-61-500-normal.woff2": {
+   "bytes": 38588,
+   "sha256": "f85996eed7dcf802a215a79788069ed6d3b3da48ee915bae449191f0fd0dd963"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-62-400-normal.woff2": {
+   "bytes": 32300,
+   "sha256": "872b73883cf1fe691c706d241711a968e23d35b2ed2a40215a695177520c4fce"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-62-500-normal.woff2": {
+   "bytes": 32224,
+   "sha256": "3e87eadbd537080d9a2573201de8f78afeba20c15c74c98f601808b928ad9ac0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-63-400-normal.woff2": {
+   "bytes": 25284,
+   "sha256": "37f50d8d2f54f93cd203ecfa834db20ca57337289fb628fa8c82628b80f9ad92"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-63-500-normal.woff2": {
+   "bytes": 25524,
+   "sha256": "beb35e7a9f65ba14f11d4edb2b85da112b879e4267bb5bc54e2ebafb238eb17f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-64-400-normal.woff2": {
+   "bytes": 26512,
+   "sha256": "900d005f6c4f780f857b0c366f0ee415fd6c8b920d5be5980d57a8f18a5c3178"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-64-500-normal.woff2": {
+   "bytes": 26788,
+   "sha256": "7437668a011871c592179ab16470014f4376864f5ab11ac1cabcbc37ea1c6163"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-65-400-normal.woff2": {
+   "bytes": 37340,
+   "sha256": "3563bc3b95f331229eedb9a48b0e843955b0e14a6afe3c2f3701318105dfd8f0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-65-500-normal.woff2": {
+   "bytes": 37532,
+   "sha256": "e379f26c32f9a6c3e64c5730c87d0e6bc26193685d6211c5e430cedf3e80846d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-66-400-normal.woff2": {
+   "bytes": 30784,
+   "sha256": "d7dd06d3cac9fa8ad94daa86cd212bd918c09aa482b4be1f1bbf49946991a6ff"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-66-500-normal.woff2": {
+   "bytes": 30988,
+   "sha256": "2f9d735d25b47b64231f925e5fb0907024227700edd6df9aacffe5f02391604d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-67-400-normal.woff2": {
+   "bytes": 24716,
+   "sha256": "4f5d5f49d85196b755c908db69eb49d6f09d2a04be47bbc2c432657701012faf"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-67-500-normal.woff2": {
+   "bytes": 24908,
+   "sha256": "f6fe73c013181e76ad0ccf278e13e937c628fd0fe7aa86681143b97b0f5649a3"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-68-400-normal.woff2": {
+   "bytes": 22560,
+   "sha256": "fe3aaa245e5f6c31232c9345ec531d3a05556439d8689650f2ce1de03dae7e31"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-68-500-normal.woff2": {
+   "bytes": 22660,
+   "sha256": "da770a271bbadead134b45721f9e4233b9680ad52bc21ad73a55d0e4fc3e0951"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-69-400-normal.woff2": {
+   "bytes": 24668,
+   "sha256": "95f046342bab80b61f9eb5ecc47e1b31e41ed32ee422894b3422ad9041f683d2"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-69-500-normal.woff2": {
+   "bytes": 24924,
+   "sha256": "7bd93acef19a9a42d137b15920ea636b44da564fcda5996bacc40aedec45299c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-70-400-normal.woff2": {
+   "bytes": 34904,
+   "sha256": "771ee3a946e1664bbd006b755256fe7c26a8049524f3a1c700827d0ce8a781d6"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-70-500-normal.woff2": {
+   "bytes": 35264,
+   "sha256": "f9b0664d26d827f56698e4b9a0d64f002626464f701d3d3602a4eb480623ff67"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-71-400-normal.woff2": {
+   "bytes": 24092,
+   "sha256": "f8d7325344c90b6faab1290a86624b87bebc4f1830a22a7f4c66333d5cadd8cc"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-71-500-normal.woff2": {
+   "bytes": 24388,
+   "sha256": "4db790407eabf123dec8a593fe1f57be3b1325272ca2b64147e2bd18796b9f2f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-72-400-normal.woff2": {
+   "bytes": 23944,
+   "sha256": "282e2f0dd2366fa7b4c2dcb486966dc4bfd23a2d465148e3d5a7833a2fb14efa"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-72-500-normal.woff2": {
+   "bytes": 24320,
+   "sha256": "095ecf2b647a46e833fee79ba5277bb908439ed00f66c9dff1afea09a5e4aef0"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-73-400-normal.woff2": {
+   "bytes": 30600,
+   "sha256": "72c36430a8db0c9555d3d8dc15c2f1e88c53ab2986b0f535d1f72ae32e134b9c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-73-500-normal.woff2": {
+   "bytes": 30940,
+   "sha256": "0c8bb25a1417c5e4cf18356cdf9c1b3f25209398d68c083a9fb2db7363ffd0a3"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-74-400-normal.woff2": {
+   "bytes": 20448,
+   "sha256": "4d6f826e229e2bb1b9f9cbba70a3b8ea7a6fb366c72077265a06794c72bb8e05"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-74-500-normal.woff2": {
+   "bytes": 20700,
+   "sha256": "08417015fe3369f2be8bd9b229ac6e0f29b665b32df85f391a8768b05fb9c96d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-75-400-normal.woff2": {
+   "bytes": 25280,
+   "sha256": "63e0fee76b958e473b82be5fe9ed8e7071426f2ab2afe991456b5eef2c18ced1"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-75-500-normal.woff2": {
+   "bytes": 25540,
+   "sha256": "0785166a4d2e7587e72be9c84d051747fa792d4043133c750a89f29c5149effc"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-76-400-normal.woff2": {
+   "bytes": 27752,
+   "sha256": "b231b2e4a51c52383a0776b2bc66f35b636576dfdaedc79545ff7c3e5b36e295"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-76-500-normal.woff2": {
+   "bytes": 28072,
+   "sha256": "7a2c3157209c1bbff24f8ee834dc3c97d36db328a995a1a0e2b4fa6c3cfeee1d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-77-400-normal.woff2": {
+   "bytes": 20548,
+   "sha256": "d812e013388490447eb530324d28ebbe41abc0be39ceca2ff57296f63dddae2f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-77-500-normal.woff2": {
+   "bytes": 20640,
+   "sha256": "b0d7de1079c9ec9c022cd703d86574ac8d43de41890fe57216b2698db9f3946a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-78-400-normal.woff2": {
+   "bytes": 36100,
+   "sha256": "64894600ce7d5673c2e6b9538f3d24dc95bf64555698dca91518e11af44530f6"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-78-500-normal.woff2": {
+   "bytes": 36376,
+   "sha256": "3e17d4e40dfcd09b729b754b98db0d97521e92ecda4800a6cb1888d2873e77b4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-79-400-normal.woff2": {
+   "bytes": 24968,
+   "sha256": "4c8d411412e44eab58dd004853cf019a9d5968a5fea3e997f1eeacdf95e071aa"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-79-500-normal.woff2": {
+   "bytes": 25044,
+   "sha256": "9b4b17f5e80cb171403bf9aa62ddd7f3dab1798b9e6db84d4cd4b794bed31350"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-80-400-normal.woff2": {
+   "bytes": 29124,
+   "sha256": "ed53d9209fcf2c85a50ec345c3636dba289796ca37063b45e65ef7d9da7327d7"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-80-500-normal.woff2": {
+   "bytes": 29488,
+   "sha256": "c683b70ff44c5d9895fd0aeeb2005c46a516c750a2bd87c6765495869a2f12d8"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-81-400-normal.woff2": {
+   "bytes": 25196,
+   "sha256": "1f2d1347b4461f5e5215a33482a8f67243844971e95fbf496b6cf5fbeb6defc2"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-81-500-normal.woff2": {
+   "bytes": 25380,
+   "sha256": "1d997cf78df78c12968b700a648d530618ea53ce21e7cfebc699e6c2ea3a5cee"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-82-400-normal.woff2": {
+   "bytes": 30808,
+   "sha256": "ab87c5edee98e780b88c50c9808c9484bee2afe32b93a04326545113989f9449"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-82-500-normal.woff2": {
+   "bytes": 31076,
+   "sha256": "234da7d8ba6b22ec16bd1759a490c593bf07a76250879ed80d073871c9f23bd2"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-83-400-normal.woff2": {
+   "bytes": 20564,
+   "sha256": "d2956ba12973e4ce76bf495362c2ad95d43c802b1583c068d2cf0ae02bc0f58d"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-83-500-normal.woff2": {
+   "bytes": 20724,
+   "sha256": "32b911d3e68934956e8b59beaea8fdf90c0357525aea9242a11eba77a7a0b308"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-84-400-normal.woff2": {
+   "bytes": 18956,
+   "sha256": "7d904b777f2c4b1248b127d2b1743ea28c0bc50501950fdfa213b35909ca5bda"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-84-500-normal.woff2": {
+   "bytes": 19076,
+   "sha256": "fb8c5525a32db8c4a11fef0d3106e3bf5de81719ee76d86fd16be1d6bf3e235c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-85-400-normal.woff2": {
+   "bytes": 21960,
+   "sha256": "b061655f47a8504302bd15be9531e1a0ffc1f10b2d606e0549c98c4c215170f9"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-85-500-normal.woff2": {
+   "bytes": 22156,
+   "sha256": "03c1bdcb416cecd34999c9d6feb13841c93000bc1a29bf436f9be4369084e662"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-86-400-normal.woff2": {
+   "bytes": 30484,
+   "sha256": "81e0a6700044a4152d5d3b0e76c05b044384b15474442e71098b68e4651e92f4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-86-500-normal.woff2": {
+   "bytes": 30756,
+   "sha256": "7c658fe519521a67e477332948338b17d842dfe018ee02a6c07eced6c14e7dee"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-87-400-normal.woff2": {
+   "bytes": 20700,
+   "sha256": "a5cca6f32838dabec89084cf3fec27da34bf4410b2c129321ec72583c12f2592"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-87-500-normal.woff2": {
+   "bytes": 20808,
+   "sha256": "423f197e506a8385f12291e7211bd386f9eb223393ac7882b27869232ea5b4b2"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-88-400-normal.woff2": {
+   "bytes": 12708,
+   "sha256": "0706b7f218421e435d74087976a02cc81a7aba9c3948714660f7e48bb2235adb"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-88-500-normal.woff2": {
+   "bytes": 12736,
+   "sha256": "d112207c8a3d86978173b8a51606dbcb44f19e82a623229df7f433dbc4d47ecd"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-89-400-normal.woff2": {
+   "bytes": 27860,
+   "sha256": "7b5ef07c3107b550a26620381b0d7ab2705a112fb61de55c0859310b6fde9e7c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-89-500-normal.woff2": {
+   "bytes": 27980,
+   "sha256": "25b995eeda5c483d13cec6b57cba89b63166acd4cd31b076ef76ced7c710e9c8"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-90-400-normal.woff2": {
+   "bytes": 8316,
+   "sha256": "61c3d5ccc5fab344210171c9df14a3fa8be45088e2afadde267fe167e3bfc5e9"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-90-500-normal.woff2": {
+   "bytes": 8304,
+   "sha256": "0afc2e6ca7e3d7e93115105380225e59b2e740adcc7b72fbcd39d7068001198a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-91-400-normal.woff2": {
+   "bytes": 4016,
+   "sha256": "0f7863159414864c18ecdebbdc2f56503781a7a546cea633dcb6099983af6c16"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-91-500-normal.woff2": {
+   "bytes": 4036,
+   "sha256": "7f2fba868635a41a820ed68d0b7497b7cb442f28e0996a12949eea38e583b5f5"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-92-400-normal.woff2": {
+   "bytes": 6208,
+   "sha256": "55550adc0e9b431ef341818531c2663f5e45a85c77fbe9219cad4f3b012e020f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-92-500-normal.woff2": {
+   "bytes": 6272,
+   "sha256": "c3daa58843c2a4145a1c3014881a4da0b85b5c977090364c6c28e015c0476b90"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-93-400-normal.woff2": {
+   "bytes": 7812,
+   "sha256": "bdf093d61847cc15b36a89d4f6fae7d944b13f22cb70f5fcfa09dabd4fc7f6ac"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-93-500-normal.woff2": {
+   "bytes": 7836,
+   "sha256": "5e3c03f8659b24847517ad2ebf92db859a5abb99165c9a3ff9f437f6dd845b4c"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-94-400-normal.woff2": {
+   "bytes": 5628,
+   "sha256": "15d3962d89071c00b161f53a8bb585fa4cc8113ade12e69d8067b314e1d39c7f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-94-500-normal.woff2": {
+   "bytes": 5592,
+   "sha256": "e136e2853fce93cbe14065a58608eced2430a94aa992f64ea170e828dc5de5d9"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-95-400-normal.woff2": {
+   "bytes": 6052,
+   "sha256": "70d9ebcb407fb5af740f104434aea110325a1ec8c06d3953d507c7852bbd41fa"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-95-500-normal.woff2": {
+   "bytes": 6064,
+   "sha256": "39cf0002cd78632f2da35f1f5e9f4e2e3ccdee8acb5d8a4b4f44b2821f41320f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-96-400-normal.woff2": {
+   "bytes": 2584,
+   "sha256": "e9df7b38a076123e1d953a5e2f47db6cb23748e40dc7ffcb08e9eebea3244601"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-96-500-normal.woff2": {
+   "bytes": 2556,
+   "sha256": "8fd4d73ddd795f12832fae32894dd160c171e88664bf25e86fffc59d8372890f"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-cyrillic-400-normal.woff2": {
+   "bytes": 8008,
+   "sha256": "24f68fede2b21eb4126e78f356648b064889d9ef26b4342b5feabb4178568018"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-cyrillic-500-normal.woff2": {
+   "bytes": 8020,
+   "sha256": "60f914a668191cf006ef64d9522dfe3dd0cda6125ea104b58e44190b7e81cf3a"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-latin-400-normal.woff2": {
+   "bytes": 18672,
+   "sha256": "5a7774e3875af343b215d4d9e3af94d21d358c0164c9d60d8c936716a397f6ab"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-latin-500-normal.woff2": {
+   "bytes": 18764,
+   "sha256": "ed32b7a648e929bb6d217c52e4620adef14087b6223887103dfdf4a68a83edc5"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-latin-ext-400-normal.woff2": {
+   "bytes": 5728,
+   "sha256": "af98e21ea5ad61e55accbdd236fa7e51073a81097b10a3b0e179c5a2f2582fa4"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-latin-ext-500-normal.woff2": {
+   "bytes": 5724,
+   "sha256": "5b27e56dbd076c74284a5376b96d80a9abec610ab9a6ac5d50d04b5ab6148ce9"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-vietnamese-400-normal.woff2": {
+   "bytes": 5960,
+   "sha256": "8569f71a3a0d93e371a2f1589a8a017f73d8d6961343dcd9a72e73c417478aaa"
+  },
+  "assets/fonts/v1/noto-serif-tc/noto-serif-tc-vietnamese-500-normal.woff2": {
+   "bytes": 5848,
+   "sha256": "978197cdfa0dac0d4c0389e5d6f8b90131511be5519bc2983fcaa6923f36e9f9"
+  },
+  "assets/fonts/v1/inter/OFL.txt": {
+   "bytes": 4477,
+   "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+  },
+  "assets/fonts/v1/inter/inter-latin-400-normal.woff2": {
+   "bytes": 23664,
+   "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+  },
+  "assets/fonts/v1/inter/inter-latin-500-normal.woff2": {
+   "bytes": 24272,
+   "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+  },
+  "assets/fonts/v1/inter/inter-latin-ext-400-normal.woff2": {
+   "bytes": 35000,
+   "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+  },
+  "assets/fonts/v1/inter/inter-latin-ext-500-normal.woff2": {
+   "bytes": 36024,
+   "sha256": "2c6fbc42d315528beb06c1096df45487bf4186c4b78b8111d12c9c951f8acca2"
+  }
+ }
+}

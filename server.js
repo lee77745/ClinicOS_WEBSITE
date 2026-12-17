@@ -2,7 +2,8 @@
    ClinicOS 官網 — 最小 Node 服務
    同一個 Render Web Service 同時提供：
      1. 靜態網站（專案根目錄）
-     2. POST /api/contact        — Contact 表單 → LINE Push Message
+     2. POST /api/contact        — Contact 表單 → LINE Push Message ＋ Email（內部收件人；任一成功即成功）
+     2b. POST /api/clinic-checkup/lead — 營運健檢 → LINE 摘要 ＋ Email 完整報告（同上）
      3. POST /api/line/webhook   — LINE Webhook（簽章驗證 + 取得 target ID）
 
    原則：少依賴、無資料庫、不記錄表單內容、不外洩 Token／Secret。
@@ -12,6 +13,7 @@
 require('dotenv').config();
 
 const crypto = require('crypto');
+const path = require('path');
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 
@@ -36,20 +38,29 @@ const RESPONSES = Object.freeze({
   server:      { ok: false, message: '伺服器暫時無法處理，請稍後再試。' },
 });
 
-/* 表單欄位定義 —— 與 contact.html 的 name 屬性一一對應（8 欄） */
+/* 表單欄位定義 —— 與 contact.html／intro/ 表單的 name 屬性一一對應。
+   V2（ADDENDUM-01 廣告轉換）：必填只留「診所名稱、聯絡人、聯絡電話」；
+   科別與 Email 改為選填（Email 有填才檢查格式）。
+   source = 廣告來源（訪客同意網站分析後才有；受控的 utm_source／utm_medium／utm_campaign 與到達頁），
+            伺服器再以 lib/attribution-policy.js 整理一次，只放進內部通知（LINE 與 Email），不送任何分析平台。
+   consent = 個資蒐集告知的勾選結果（前端必勾），只作為紀錄。 */
 const CONTACT_FIELDS = Object.freeze([
   { name: 'clinic',    label: '診所名稱',         required: true,  max: 100 },
-  { name: 'specialty', label: '科別',             required: true,  max: 100 },
+  { name: 'specialty', label: '科別',             required: false, max: 100 },
   { name: 'name',      label: '聯絡人',           required: true,  max: 50 },
   { name: 'scale',     label: '院所數',           required: false, max: 20 },
   { name: 'phone',     label: '聯絡電話',         required: true,  max: 30 },
-  { name: 'email',     label: 'Email',            required: true,  max: 254 },
+  { name: 'email',     label: 'Email',            required: false, max: 254 },
   { name: 'when',      label: '希望聯絡時段',     required: false, max: 20 },
   { name: 'note',      label: '最想改善的一件事', required: false, max: 2000, multiline: true },
+  { name: 'source',    label: '來源',             required: false, max: 400 },
+  { name: 'consent',   label: '個資告知',         required: false, max: 20 },
 ]);
 
 const HONEYPOT_FIELD = 'website';
 const EMPTY_PLACEHOLDER = '未填寫';
+/* CONTINUATION-12：個資告知同意勾選的值（前端 checkbox value）。後端獨立驗證，不只靠前端阻擋 */
+const CONSENT_VALUE = '已閱讀並同意';
 
 /* 控制字元：單行欄位連換行一併移除；多行欄位保留 \n */
 const CONTROL_SINGLE_LINE = /[\u0000-\u001F\u007F\u2028\u2029]/g;
@@ -60,6 +71,33 @@ const PHONE_PATTERN = /^[+()\-.\s\d#]{7,30}$/;
 
 /* 不對外提供的專案檔案 */
 const BLOCKED_PATH = /^\/(?:node_modules|tests|scripts|lib)(?:\/|$)|^\/(?:package(?:-lock)?\.json|server\.js)$/i;
+
+/* 已撤回、不得對外提供的素材（OD-30／C21 OD-45）。檔案保留在本機，網站一律回 404。
+   只列精確路徑（小寫），不封鎖整個目錄；清單與 release-gate 共用 lib/retired-assets.json。 */
+const RETIRED_ASSETS = new Set(require('./lib/retired-assets.json').paths.map((p) => p.toLowerCase()));
+
+/* 表單廣告來源的伺服器端最小化（C23 ADDENDUM-04，OD-A3-07） */
+const ATTRIBUTION = require('./lib/attribution-policy.js');
+
+/**
+ * 以靜態伺服器實際讀檔的方式解讀請求路徑，再拿來比對封鎖清單：
+ * URL 解碼、反斜線、重複斜線、. 與 ..，並去掉 Windows 會忽略的結尾點與空白。
+ * 回傳小寫路徑；無法安全解讀（解碼失敗、NUL、冒號）回傳 null，由呼叫端直接回 404。
+ */
+function normalizeRequestPath(rawPath) {
+  let p;
+  try { p = decodeURIComponent(String(rawPath || '')); } catch (e) { return null; }
+  if (p.includes('\0') || p.includes(':')) return null;
+  p = path.posix.normalize('/' + p.replace(/\\/g, '/'));
+  p = p.split('/').map((seg) => seg.replace(/[. ]+$/, '')).join('/');
+  return p.toLowerCase();
+}
+
+function isBlockedRequestPath(rawPath) {
+  const normalized = normalizeRequestPath(rawPath);
+  if (normalized === null) return true;
+  return BLOCKED_PATH.test(rawPath) || BLOCKED_PATH.test(normalized) || RETIRED_ASSETS.has(normalized);
+}
 
 /* ---------------------------------------------------------------------
    工具
@@ -102,9 +140,13 @@ function validateContact(body) {
     data[field.name] = value;
   }
 
-  if (!EMAIL_PATTERN.test(data.email)) return { ok: false };
+  if (data.email && !EMAIL_PATTERN.test(data.email)) return { ok: false };
   if (!PHONE_PATTERN.test(data.phone)) return { ok: false };
   if ((data.phone.match(/\d/g) || []).length < 7) return { ok: false };
+  if (data.consent !== CONSENT_VALUE) return { ok: false };   // 未同意個資告知：後端拒絕
+
+  /* C23 ADDENDUM-04（OD-A3-07）：廣告來源只留受控內容（不拒絕表單；原始 UTM、utm_term／utm_content、網址、自由文字一律丟棄） */
+  data.source = ATTRIBUTION.normalizeSource(data.source);
 
   return { ok: true, data };
 }
@@ -124,7 +166,7 @@ function formatTaipeiTime(date) {
   return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second} (UTC+8)`;
 }
 
-/** 依 contact.html 實際 8 欄組出 LINE 通知文字 */
+/** 依 CONTACT_FIELDS 組出 LINE 通知文字 */
 function buildContactMessage(data, requestId, now) {
   const lines = ['【ClinicOS 官網新諮詢】'];
 
@@ -247,6 +289,13 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Render 位於反向代理之後，取得真實來源 IP
 
+/* C23 ADDENDUM-05（OD-A4-01）：明確宣告 Referrer-Policy，不依賴各瀏覽器預設。
+   對外站（分析服務、LINE 等外部連結）只送出本站網域，不送路徑與查詢參數；站內換頁仍保留路徑（網址已由 url-guard.js 清理）。 */
+app.use((req, res, next) => {
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
 /* --- LINE Webhook ---------------------------------------------------
    必須先於任何 JSON parser 掛載，並保留 raw body 供簽章驗證。       */
 app.post(
@@ -285,6 +334,60 @@ const contactLimiter = rateLimit({
   handler: (req, res) => res.status(429).json(RESPONSES.rateLimited),
 });
 
+/* --- Lead idempotency (R3-08) -----------------------------------------
+   每次有效提交由前端帶一個 submission_id（隨機值，重試時沿用）。
+   伺服器確認 LINE 送出成功後才發 lead_id，前端只在拿到新的 lead_id 時記一次 lead_submit。
+   - 同一個 submission_id：重試、連點、併發請求只送一次 LINE，回傳同一個 lead_id（duplicate:true）。
+   - 內容完全相同的再次送出（例如成功後重新整理又送一次）：LEAD_FINGERPRINT_TTL_MS 內視為同一筆。
+     指紋是表單內容的 SHA-256，只存在記憶體，不記錄、不回傳、不送任何分析平台。
+   - 送出失敗不留紀錄，使用者重試時會再嘗試。
+   - 只存在單一程序的記憶體：重新部署或重啟後清空（不新增資料庫、不使用外部服務）。 */
+const LEAD_ID_TTL_MS = 24 * 60 * 60 * 1000;
+const LEAD_FINGERPRINT_TTL_MS = 10 * 60 * 1000;
+const LEAD_CACHE_MAX = 2000;
+const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
+const leadBySubmission = new Map();   // submission_id → { at, promise }
+const leadByFingerprint = new Map();  // sha256(content) → { at, leadId }
+
+function pruneLeadCache(map, ttl, now) {
+  for (const [key, entry] of map) {
+    if (now - entry.at > ttl || map.size > LEAD_CACHE_MAX) map.delete(key);
+    else break;                       // Map keeps insertion order: the rest is newer
+  }
+}
+
+function leadFingerprint(data) {
+  const parts = CONTACT_FIELDS.filter((f) => f.name !== 'source').map((f) => data[f.name] || '');
+  return crypto.createHash('sha256').update(parts.join('\u0001')).digest('hex');
+}
+
+/**
+ * CONTINUATION-12：同一筆（同 submission_id 或內容相同）只通知一次（預約展示與營運健檢共用）。
+ * task() 送出通知並回傳 lead_id（任一通道成功）或 ''（全部失敗）。
+ * 回傳 { leadId, duplicate }；失敗不留紀錄，讓使用者可以重試。
+ */
+async function runLeadOnce(maps, submissionId, fingerprint, now, task) {
+  pruneLeadCache(maps.bySubmission, LEAD_ID_TTL_MS, now);
+  pruneLeadCache(maps.byFingerprint, LEAD_FINGERPRINT_TTL_MS, now);
+  const earlier = (submissionId && maps.bySubmission.get(submissionId)) || maps.byFingerprint.get(fingerprint);
+  if (earlier) {
+    const earlierLeadId = await earlier.promise;
+    if (earlierLeadId) return { leadId: earlierLeadId, duplicate: true };
+    // 先前那次失敗：往下重試
+  }
+  const entry = { at: now, promise: task() };
+  if (submissionId) maps.bySubmission.set(submissionId, entry);
+  maps.byFingerprint.set(fingerprint, entry);
+  const leadId = await entry.promise;
+  if (!leadId) {
+    if (submissionId && maps.bySubmission.get(submissionId) === entry) maps.bySubmission.delete(submissionId);
+    if (maps.byFingerprint.get(fingerprint) === entry) maps.byFingerprint.delete(fingerprint);
+  }
+  return { leadId, duplicate: false };
+}
+const CONTACT_LEAD_MAPS = { bySubmission: leadBySubmission, byFingerprint: leadByFingerprint };
+const CHECKUP_LEAD_MAPS = { bySubmission: new Map(), byFingerprint: new Map() };
+
 app.post(
   '/api/contact',
   contactLimiter,
@@ -309,13 +412,28 @@ app.post(
       return res.status(400).json(RESPONSES.invalid);
     }
 
-    const message = buildContactMessage(result.data, requestId, new Date());
-    const sent = await pushToLine(message, requestId);
+    const submissionId = typeof body.submission_id === 'string' && SUBMISSION_ID_PATTERN.test(body.submission_id)
+      ? body.submission_id : '';
 
-    if (!sent) return res.status(502).json(RESPONSES.upstream);
+    /* CONTINUATION-12-ADDENDUM-01：LINE 通知與 Email 完整資料兩條通道平行送給內部接收對象（不寄給填表者）；
+       任一成功即成功，兩者都失敗才回錯誤。同一筆只通知一次（重試、連點不重送）。 */
+    const { leadId, duplicate } = await runLeadOnce(CONTACT_LEAD_MAPS, submissionId, leadFingerprint(result.data), Date.now(), async () => {
+      const sentAt = new Date();
+      const [lineOk, emailResult] = await Promise.all([
+        pushToLine(buildContactMessage(result.data, requestId, sentAt), requestId),
+        CHECKUP_MAILER.sendContactNotice(result.data, CONTACT_FIELDS, requestId, formatTaipeiTime(sentAt)),
+      ]);
+      const emailOk = !!(emailResult && emailResult.ok);
+      console.log(`[contact] ${requestId} lineOk=${lineOk} emailOk=${emailOk}${emailOk ? '' : ` emailReason=${emailResult && emailResult.reason}`}`);
+      return lineOk || emailOk ? crypto.randomUUID() : '';
+    });
 
-    console.log(`[contact] ${requestId} 已送出 LINE 通知`);
-    return res.status(200).json(RESPONSES.success);
+    if (!leadId) return res.status(502).json(RESPONSES.upstream);
+    if (duplicate) {
+      console.log(`[contact] ${requestId} 重複提交，未再通知`);
+      return res.status(200).json({ ...RESPONSES.success, lead_id: leadId, duplicate: true });
+    }
+    return res.status(200).json({ ...RESPONSES.success, lead_id: leadId });
   }
 );
 
@@ -381,6 +499,7 @@ function validateCheckupLead(body) {
   if (!PHONE_PATTERN.test(data.lead.phone)) return { ok: false };
   if ((data.lead.phone.match(/\d/g) || []).length < 7) return { ok: false };
   if (data.lead.email && !EMAIL_PATTERN.test(data.lead.email)) return { ok: false };
+  if (lead.consent !== CONSENT_VALUE) return { ok: false };   // CONTINUATION-12：未同意個資告知，後端拒絕
 
   if (!Array.isArray(summary.topPainPoints) || summary.topPainPoints.length > CHECKUP_TOP_MAX) return { ok: false };
   for (const item of summary.topPainPoints) {
@@ -524,31 +643,39 @@ app.post(
       return res.status(400).json(RESPONSES.invalid);
     }
 
-    const now = new Date();
+    const submissionId = typeof body.submission_id === 'string' && SUBMISSION_ID_PATTERN.test(body.submission_id)
+      ? body.submission_id : '';
+    const fingerprint = crypto.createHash('sha256').update(JSON.stringify(result.data)).digest('hex');
 
-    /* LINE 摘要與 Email 完整報告是兩條獨立通道，平行送出。
-       只有兩邊都失敗才算整體失敗；一邊成功就不該讓另一邊的短暫故障蓋掉。 */
-    const lineTask = pushToLine(buildCheckupMessage(result.data, requestId, now), requestId);
-    const emailTask = result.data.answers
-      ? CHECKUP_MAILER.sendCheckupReport(
-        CHECKUP_REPORT.buildReportData({ answers: result.data.answers, lead: result.data.lead, requestId, now }),
-        requestId
-      )
-      : Promise.resolve({ ok: false, reason: 'no_answers' });
+    /* LINE 摘要與 Email 完整報告是兩條獨立通道，平行送給內部接收對象（不寄給填表者）。
+       只有兩邊都失敗才算整體失敗；一邊成功就不該讓另一邊的短暫故障蓋掉。
+       CONTINUATION-12：同一筆只通知一次（重試、連點不重寄）。 */
+    const { leadId, duplicate } = await runLeadOnce(CHECKUP_LEAD_MAPS, submissionId, fingerprint, Date.now(), async () => {
+      const now = new Date();
+      const lineTask = pushToLine(buildCheckupMessage(result.data, requestId, now), requestId);
+      const emailTask = result.data.answers
+        ? CHECKUP_MAILER.sendCheckupReport(
+          CHECKUP_REPORT.buildReportData({ answers: result.data.answers, lead: result.data.lead, requestId, now }),
+          requestId
+        )
+        : Promise.resolve({ ok: false, reason: 'no_answers' });
 
-    const [lineOk, emailResult] = await Promise.all([lineTask, emailTask]);
-    const emailOk = !!(emailResult && emailResult.ok);
+      const [lineOk, emailResult] = await Promise.all([lineTask, emailTask]);
+      const emailOk = !!(emailResult && emailResult.ok);
+      console.log(`[checkup] ${requestId} lineOk=${lineOk} emailOk=${emailOk}${emailOk ? '' : ` emailReason=${emailResult && emailResult.reason}`}`);
+      return lineOk || emailOk ? crypto.randomUUID() : '';
+    });
 
-    console.log(`[checkup] ${requestId} lineOk=${lineOk} emailOk=${emailOk}${emailOk ? '' : ` emailReason=${emailResult && emailResult.reason}`}`);
-
-    if (!lineOk && !emailOk) return res.status(502).json(RESPONSES.upstream);
-    return res.status(200).json(RESPONSES.success);
+    if (!leadId) return res.status(502).json(RESPONSES.upstream);
+    if (duplicate) console.log(`[checkup] ${requestId} 重複提交，未再通知`);
+    return res.status(200).json({ ...RESPONSES.success, lead_id: leadId, ...(duplicate ? { duplicate: true } : {}) });
   }
 );
 
 /* --- 靜態網站 -------------------------------------------------------- */
 app.use((req, res, next) => {
-  if (BLOCKED_PATH.test(req.path)) return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
+  /* C21：先解讀成實際檔案路徑再比對（擋下 %70ackage.json 這類編碼繞過），並擋撤回素材 */
+  if (isBlockedRequestPath(req.path)) return res.status(404).type('text/plain; charset=utf-8').send('Not Found');
   next();
 });
 
@@ -560,6 +687,7 @@ const RETIRED_PAGES = new Map([
   ['/method', '/together.html'],
   ['/why-clinicos', '/'],
   ['/products', '/day-to-day.html'],
+  ['/solutions', '/system.html'], // CONTINUATION-13 OD-SEO-07：角色與功能導向，由系統介紹承接
 ]);
 
 app.use((req, res, next) => {
@@ -571,10 +699,17 @@ app.use((req, res, next) => {
   return res.redirect(301, q === -1 ? target : target + req.originalUrl.slice(q));
 });
 
+/* C23 ADDENDUM-04（OD-A3-04）：只有「版本目錄內的 woff2 字型」（assets/fonts/v<數字>/…，內容固定、清冊 lib/font-manifest.json）
+   使用一年長期快取；HTML、CSS、JavaScript、隱私權政策、API 與其他檔案維持原本的預設（每次重新驗證）。 */
+const VERSIONED_FONT = /[\\/]assets[\\/]fonts[\\/]v\d+[\\/][a-z0-9-]+[\\/][a-z0-9-]+\.woff2$/i;
+
 app.use(express.static(ROOT, {
   dotfiles: 'ignore',   // 避免 .env 等檔案被靜態伺服器讀出
   index: 'index.html',  // 首頁回傳 index.html
   extensions: ['html'],
+  setHeaders(res, filePath) {
+    if (VERSIONED_FONT.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  },
 }));
 
 app.use('/api', (req, res) => res.status(404).json({ ok: false, message: '找不到此 API。' }));
@@ -607,6 +742,8 @@ if (require.main === module) {
 
 module.exports = app;
 module.exports.__test = {
+  resetLeadCache: () => { leadBySubmission.clear(); leadByFingerprint.clear(); CHECKUP_LEAD_MAPS.bySubmission.clear(); CHECKUP_LEAD_MAPS.byFingerprint.clear(); },
+  CONSENT_VALUE,
   CONTACT_FIELDS,
   buildCheckupMessage,
   validateCheckupLead,
@@ -616,4 +753,7 @@ module.exports.__test = {
   describeWebhookSources,
   formatTaipeiTime,
   validateContact,
+  isBlockedRequestPath,
+  normalizeRequestPath,
+  RETIRED_ASSETS,
 };

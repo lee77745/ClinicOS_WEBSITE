@@ -12,6 +12,13 @@
      data-clarity-mask="true"，整個容器連文字都不回傳。
    - 全站沒有任何 data-clarity-unmask。
    - Custom event 只送事件名稱，不送任何個資（見 site.js / checkup-app.js）。
+
+   C23 ADDENDUM-05：另須網址已清理（url-guard.js）且 referrer 安全，見 start() 前說明。
+
+   C23 事前同意：只有「正式網域」且「訪客已同意網站分析」（consent.js）才載入。
+   同意前不載入、不建立 window.clarity（所以網站其他程式的 Clarity 呼叫不會被排隊補送）。
+   載入後以官方 Consent API v2 傳遞同意狀態：analytics_Storage granted、ad_Storage denied；
+   撤回時改為兩者皆 denied（consent.js 隨後清除本站 Cookie 並重新載入頁面）。
    ===================================================================== */
 (function () {
   'use strict';
@@ -29,10 +36,46 @@
   var host = String(window.location.hostname || '').toLowerCase();
   if (ALLOWED_HOSTS.indexOf(host) === -1) return;
 
-  /* Microsoft Clarity 官方 tracking code */
-  (function (c, l, a, r, i, t, y) {
-    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-  })(window, document, 'clarity', 'script', PROJECT_ID);
+  var started = false;
+  function consentGranted() {
+    try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted'); } catch (e) { return false; }
+  }
+  /* C23 ADDENDUM-05（OD-A4-01）：Clarity 會自行記錄目前網址與 document.referrer，無法像 GA4 一樣指定替代值，所以：
+     - 目前網址必須已由 url-guard.js 清理完成（safe()）；清理失敗或沒有 url-guard.js → 不載入。
+     - document.referrer：空白、本站（已清理的網址）或外站「只有網域」（Referrer-Policy 預設行為）才載入；
+       外站來源帶有路徑、查詢參數或 #hash 時，本頁不載入 Clarity（本站無法改寫既有 referrer），下一頁照常。 */
+  function urlSafe() {
+    try { return !!(window.ClinicOSUrlGuard && window.ClinicOSUrlGuard.safe()); } catch (e) { return false; }
+  }
+  function referrerSafe() {
+    var ref = String(document.referrer || '');
+    if (!ref) return true;
+    var u;
+    try { u = new URL(ref); } catch (e) { return false; }
+    if (ALLOWED_HOSTS.indexOf(u.hostname.toLowerCase()) !== -1) {
+      try { return window.ClinicOSUrlGuard.cleanHref(ref) === ref; } catch (e) { return false; }
+    }
+    return u.pathname === '/' && !u.search && !u.hash && !u.username && !u.password;
+  }
+  function start() {
+    // 頁面重複引用本檔時（window.clarity 已存在）不再插入第二份追蹤碼
+    if (started || typeof window.clarity === 'function' || !consentGranted() || !urlSafe() || !referrerSafe()) return;
+    started = true;
+    /* Microsoft Clarity 官方 tracking code */
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', PROJECT_ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+  function stop() {
+    if (!started || typeof window.clarity !== 'function') return;
+    try { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); } catch (e) { /* ignore */ }
+  }
+
+  start();
+  if (window.ClinicOSConsent) {
+    window.ClinicOSConsent.onChange(function (value) { if (value === 'granted') start(); else stop(); });
+  }
 })();

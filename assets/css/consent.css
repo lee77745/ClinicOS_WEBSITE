@@ -1,0 +1,77 @@
+/* =====================================================================
+   ClinicOS 官網 — Cookie 同意元件（CONTINUATION-23；由 assets/js/consent.js 插入）
+   沿用官網色彩與字型；不遮蔽整頁、不阻擋操作。「接受」與「拒絕」使用同一種按鈕樣式（相同視覺權重）。
+   ===================================================================== */
+.consent {
+  position: fixed;
+  left: clamp(12px, 2vw, 28px);
+  right: clamp(12px, 2vw, 28px);
+  bottom: calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-bottom));
+  z-index: 95;
+  max-width: 30rem;
+  padding: 18px 20px 16px;
+  background: var(--c-paper-raised, #fff);
+  color: var(--c-text, #14171A);
+  border: 1px solid var(--c-line, rgba(20, 23, 26, 0.12));
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -12px rgba(20, 23, 26, 0.28);
+  font-family: var(--ff-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.consent[hidden] { display: none; }
+.consent__title { font-family: var(--ff-display); font-size: 1.125rem; font-weight: 500; line-height: 1.4; outline: none; }
+.consent__title:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.consent__text { margin-top: 6px; color: var(--c-text-soft); }
+.consent__status { margin-top: 8px; font-size: 0.875rem; color: var(--c-accent-deep); }
+.consent__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; }
+.consent__btn {
+  flex: 1 1 9rem;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--c-accent-deep, #1A3B32);
+  border-radius: var(--r-pill, 999px);
+  background: var(--c-paper-raised, #fff);
+  color: var(--c-accent-deep, #1A3B32);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.consent__btn:hover { background: var(--c-accent-wash, #E7EDE9); }
+.consent__btn:focus-visible, .consent__link:focus-visible, .consent__check:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.consent__link {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--c-text-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.consent__prefs { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--c-line-soft, rgba(20, 23, 26, 0.07)); }
+.consent__prefs[hidden] { display: none; }
+.consent__row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--c-line-soft, rgba(20, 23, 26, 0.07)); }
+.consent__name { font-weight: 500; }
+.consent__desc { margin-top: 2px; font-size: 0.875rem; color: var(--c-text-soft); }
+.consent__always { flex: none; font-size: 0.8125rem; color: var(--c-accent-deep); white-space: nowrap; padding-top: 2px; }
+.consent__check { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--c-accent-deep, #1A3B32); cursor: pointer; }
+.consent__prefs .consent__btn { margin-top: 12px; width: 100%; }
+
+/* 手機：底部整寬卡片；橫幅開啟時暫時收起浮動入口、底部 CTA 與章節翻頁列，避免重疊 */
+@media (max-width: 899px) {
+  .consent { max-width: none; max-height: 80vh; overflow-y: auto; }
+  body.has-consent .float-stack,
+  body.has-consent .float-entry,
+  body.has-consent .float-launcher,
+  body.has-consent .v2-mcta,
+  body.has-consent .mobile-chapter-pager { visibility: hidden; }
+}
+/* 手機選單開啟時，選單優先 */
+body.is-locked .consent { display: none; }
+@media print { .consent { display: none; } }

@@ -81,7 +81,9 @@
      one rule — never eight. Pages may differ only in the words, in the
      authored <br>, in the ink they inherit, and in where their own
      column makes a line fall. Nothing else. */
-  --fs-hero: clamp(2.5rem, 1.55rem + 4.2vw, 5rem);                    /* 40 → 80px */
+  /* CONTINUATION-14 UI-WEBSITE-HERO-TYPOGRAPHY-001: the home H1 (sized 32 → 56px in UAT-WEBSITE-001)
+     is the baseline, so the shared token now carries that size and all eight chapters match it. */
+  --fs-hero: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);                     /* 32 → 56px */
   --fw-hero: 400;
   --lh-hero: 1.24;
   --ls-hero: 0.005em;
@@ -173,6 +175,17 @@ html .mg-source__text, html .fu-note__text {
 }
 /* the hairline underline is replaced by the pill below */
 [data-nav="v2"] .nav__link::after { display: none; }
+/* CONTINUATION-05-V2 (1024×768 check): since the header CTA became 「預約免費產品展示」, the eight
+   two-character labels were squeezed into vertical stacks between 900 and ~1100px. Labels never wrap;
+   in that range only the spacing tightens (the CTA wording is unchanged). */
+[data-nav="v2"] .nav__link { white-space: nowrap; }
+[data-nav="v2"] .header__cta { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1180px) {
+  [data-nav="v2"] .header__inner { gap: var(--sp-4); }
+  [data-nav="v2"] .nav { gap: 0.25rem; }
+  [data-nav="v2"] .nav__link { padding-inline: 0.55rem; letter-spacing: 0.04em; }
+  [data-nav="v2"] .header__cta { padding-inline: var(--sp-4); letter-spacing: 0.02em; }
+}
 
 /* Current chapter: a filled pill, readable at a glance rather than a
    one-pixel rule. */

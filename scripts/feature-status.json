@@ -1,0 +1,49 @@
+{
+  "_comment": "官網功能發布狀態的唯一來源（TASK-CLINICOS-WEBSITE-V2-MASTER-001 R2-03）。只反映 ClinicOS 正式環境的實際狀態，僅供內部與發布檢查使用（scripts/ 不對外提供）。CONTINUATION-05-V2 UAT-WEBSITE-003：公開頁面不再顯示任何發布狀態，頁面只以 data-feature-key／data-feature 標出介紹的功能；正式發布時 release-gate R3 會擋下仍在介紹非 live 功能的內容。不得為了移除公開標籤而把尚未正式上線的功能改成 live。labels 只供內部文件使用。",
+  "basis": "ClinicOS 正式環境 d3f0a0e4（2026-12-16 依中央 WEB-ELIG-01 git 唯讀證據重新核對；狀態值不變：沒有任何項目取得正式版實際驗證，依 Owner 規則不解除限制）",
+  "updated": "2026-12-16",
+  "history": [
+    { "date": "2026-12-10", "basis": "ed032466", "note": "初版核對（R2-03）" },
+    { "date": "2026-12-16", "basis": "d3f0a0e4", "evidence": "E:/Build/TASK-CLINICOS-WEBSITE-V2-MASTER-001/ELIGIBILITY_EVIDENCE_FROM_2.md（git 唯讀；48 列「是否實際驗證」都是否）", "note": "CONTINUATION-17：desktop、mobile、remote-sign 沿用 live；desktop.bonus 沿用 part（正式版仍有英文欄位 Calculation Lines／Confirm）；tablet 維持 uat＝EVIDENCE_PENDING（程式已在正式版、沒有功能開關，但新群組與新診所預設關閉、需權限設定，且沒有正式版畫面或 O-10 實機證據）；tablet.transfer 維持 dev（證據列為待確認）" },
+    { "date": "2026-12-16", "basis": "d3f0a0e4", "note": "CONTINUATION-18 OD-15／OD-16：只修正文案宣稱（庫存採購→庫存管理；T11 移除醫師簽名），狀態值不變" }
+  ],
+  "labels": {
+    "live": { "short": "已上線", "long": "已上線" },
+    "part": { "short": "部分上線", "long": "部分上線" },
+    "uat":  { "short": "驗收中", "long": "驗收中・尚未正式上線" },
+    "dev":  { "short": "開發中", "long": "開發中・尚未正式上線" }
+  },
+  "features": {
+    "desktop":         { "status": "live", "name": "桌機版（營運管理中心）" },
+    "desktop.bonus":   { "status": "part", "name": "桌機版・獎金計算" },
+    "mobile":          { "status": "live", "name": "手機版（行動作業中心）" },
+    "remote-sign":     { "status": "live", "name": "新客戶資料填寫連結・電子同意書遠端簽署" },
+    "tablet":          { "status": "uat",  "name": "平板版（無紙化服務中心）" },
+    "tablet.transfer": { "status": "dev",  "name": "平板版・療程轉讓" }
+  },
+  "game": {
+    "_comment": "GAME 在獨立 repo 內有自己的內部狀態檔（src/threeEnds/releaseStatus.ts；執行時期不載入，公開畫面不顯示）。遊戲不得連網讀取本檔。狀態改變時須同步修改該檔並重新發布 GAME。",
+    "missionsFile": "ClinicOS_GAME/src/threeEnds/releaseStatus.ts",
+    "map": { "tablet": "P01–P06, P08", "tablet.transfer": "P07", "mobile": "M01–M04", "desktop": "D-*" }
+  },
+  "tablet14": {
+    "_comment": "R3-03 平板功能統一清冊（Owner OD-R3-04：統一為 14 項）。來源 = 第一、二輪盤點的實際功能聯集（日常頁 13 項 + 影像中心（唯讀））；平板工作台本身是入口，不計入。頁面可合併展示，但名稱必須用 name，狀態必須用 statusKey。matrix = PAPERLESS 能力矩陣編號（第一輪 P0 盤點）。",
+    "entry": "平板版登入 → 平板工作台 → 功能卡（依角色權限顯示）",
+    "items": [
+      { "id": "T01", "name": "顧客自助建檔", "statusKey": "tablet", "matrix": "#2", "roles": "顧客、櫃檯", "desc": "員工把平板交給顧客自行建檔；顧客填寫時員工工作階段先登出，員工以本人密碼返回後確認並建檔。", "system": "顧客自助建檔與基本資料填寫", "game": "P01", "threeD": "lobby", "screenshot": "tab-intake-800", "ad": "preview_only" },
+      { "id": "T02", "name": "基本資料填寫", "statusKey": "tablet", "matrix": "#2", "roles": "顧客", "desc": "姓名、聯絡方式等基本資料由顧客本人填寫（自助建檔流程中的一步）。", "system": "顧客自助建檔與基本資料填寫", "game": "P01", "threeD": "lobby", "screenshot": "tab-intake-800", "ad": "preview_only" },
+      { "id": "T03", "name": "健康聲明書", "statusKey": "tablet", "matrix": "#3", "roles": "顧客、醫師", "desc": "在建檔流程中填寫健康聲明書並簽名，結果保存在顧客紀錄。", "system": "健康聲明書", "game": "P02", "threeD": "lobby", "screenshot": "tab-health-800", "ad": "preview_only" },
+      { "id": "T04", "name": "電子同意書", "statusKey": "tablet", "matrix": "#10–#13", "roles": "顧客、諮詢師、醫師", "desc": "顧客在平板上閱讀同意書並簽署，文件歸到該顧客。", "system": "電子同意書與電子簽名", "game": "P04", "threeD": "consult", "screenshot": null, "ad": "preview_only" },
+      { "id": "T05", "name": "電子簽名", "statusKey": "tablet", "matrix": "#7、#8、#10–#13", "roles": "顧客、醫師", "desc": "銷售單、耗療單與同意書在平板上簽名，可放大書寫，送出後留存紀錄。", "system": "電子同意書與電子簽名", "game": "P03、P04、P06", "threeD": "consult、treatment", "screenshot": null, "ad": "preview_only" },
+      { "id": "T06", "name": "客戶中心", "statusKey": "tablet", "matrix": "#4", "roles": "諮詢師、醫師", "desc": "搜尋顧客，查看客戶總覽、消費、療程、預約與影像；修改時開啟桌機版功能。", "system": "客戶中心", "game": null, "threeD": "consult", "screenshot": "tab-customer-800", "ad": "preview_only" },
+      { "id": "T07", "name": "預約管理", "statusKey": "tablet", "matrix": "#5", "roles": "櫃檯、諮詢師", "desc": "今日預約清單、新增、修改、報到、取消，以及週與月總覽。", "system": "預約管理", "game": null, "threeD": "lobby", "screenshot": "tab-booking-800", "ad": "preview_only" },
+      { "id": "T08", "name": "銷售結帳", "statusKey": "tablet", "matrix": "#7", "roles": "諮詢師、櫃檯、顧客", "desc": "平板開單、混合收款，顧客在電子銷售單上簽名；櫃檯確認收款後成立銷售單。", "system": "銷售結帳", "game": "P03", "threeD": "consult", "screenshot": "tab-checkout-800", "ad": "preview_only" },
+      { "id": "T09", "name": "療程消耗", "statusKey": "tablet", "matrix": "#8", "roles": "護理與療程人員、顧客", "desc": "療程完成後建立耗療單，顧客簽名後立即扣除剩餘堂數。", "system": "療程消耗", "game": "P06", "threeD": "treatment", "screenshot": "tab-usage-800", "ad": "preview_only" },
+      { "id": "T10", "name": "療程轉讓", "statusKey": "tablet.transfer", "matrix": "#9", "roles": "櫃檯、顧客", "desc": "平板上建立療程轉讓單並由顧客簽署；平板版開發中，目前在桌機版異動作業完成。", "system": "療程轉讓", "game": "P07", "threeD": null, "screenshot": "tab-transfer-800", "ad": "not_allowed" },
+      { "id": "T11", "name": "醫師治療紀錄", "statusKey": "tablet", "matrix": "#14", "roles": "醫師", "desc": "醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。（CONTINUATION-18 OD-16：醫師電子簽署 T11b 在正式版尚未啟用，不宣稱；截圖 tab-doctor-record 顯示醫師簽署區，改為預覽限定）", "system": "醫師治療紀錄", "game": "P05", "threeD": "doctor", "screenshot": "tab-doctor-record-800", "ad": "preview_only" },
+      { "id": "T12", "name": "治療紀錄", "formerName": "人體部位標註（C23 FINAL-UAT-CLOSEOUT 依 Owner 確認更名）", "statusKey": "tablet", "matrix": "#16", "roles": "醫師、護理與療程人員", "desc": "於平板記錄療程施作部位及治療內容，並可透過人體圖（娃娃圖）進行部位標註，與電腦版共用治療紀錄。", "system": "治療紀錄", "game": "P05", "threeD": "doctor", "screenshot": "tab-body-chart-800", "ad": "preview_only" },
+      { "id": "T13", "name": "電子文件管理", "statusKey": "tablet", "matrix": "#10", "roles": "櫃檯、諮詢師", "desc": "待簽署文件清單；從文件找顧客，或從顧客建立文件，再交給顧客簽署。", "system": "電子文件管理", "game": "P08", "threeD": null, "screenshot": null, "ad": "preview_only" },
+      { "id": "T14", "name": "影像中心（唯讀）", "statusKey": "tablet", "matrix": "#15", "roles": "諮詢師、醫師", "desc": "搜尋顧客後瀏覽照片與術前術後比較；平板上只能瀏覽，不能新增、修改或刪除影像。", "system": "影像中心（唯讀）", "game": null, "threeD": "consult", "screenshot": "tab-media-800", "ad": "preview_only" }
+    ]
+  }
+}

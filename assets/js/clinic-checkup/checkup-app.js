@@ -64,14 +64,12 @@
   var payload = null;
   var completeSent = false;   // 同一份 assessment 只送一次 complete；重新測一次才會重置
 
-  /* ---------- Analytics：只在既有 dataLayer / gtag 存在時推送，不自帶 SDK ---------- */
+  /* ---------- Analytics：只經 ga4.js 事件白名單（C21），不自帶 SDK、不直接推 dataLayer ----------
+     健檢資料最小化：只送開始、步驟完成（S1…）、完成、送出成功等事件，
+     不送答案、分數、結果分類、銷售階段或時程。 */
   function track(name, params) {
     try {
-      if (Array.isArray(window.dataLayer)) {
-        window.dataLayer.push(Object.assign({ event: name }, params || {}));
-      } else if (typeof window.gtag === 'function') {
-        window.gtag('event', name, params || {});
-      }
+      if (window.ClinicOSAnalytics) window.ClinicOSAnalytics.event(name, params || {});
     } catch (e) { /* analytics 永遠不能影響作答 */ }
   }
 
@@ -451,12 +449,7 @@
   function finish() {
     setPhase('result');
     renderResult();
-    track('clinic_checkup_complete', {
-      top1: payload.topPainPoints[0] ? payload.topPainPoints[0].key : '',
-      result_mode: payload.resultMode,
-      sales_stage: payload.sales.stage,
-      sales_timeline: payload.sales.implementationTimeline,
-    });
+    track('clinic_checkup_complete');   // C21 資料最小化：不帶結果、分類或銷售資料
     /* 只有「答完最後一題進到結果頁」會走到這裡；重新整理結果頁是走還原流程，不會重送。 */
     if (!completeSent) {
       completeSent = true;
@@ -509,6 +502,7 @@
       email: get('email'),
       lineId: get('lineId'),
       website: get('website'),
+      consent: f.elements.consent && f.elements.consent.checked ? f.elements.consent.value : '',   // 未勾選不送值
     };
   }
 
@@ -519,11 +513,19 @@
       return { field: 'phone', text: '電話請填可以聯繫的號碼。' };
     }
     if (v.email && !EMAIL_PATTERN.test(v.email)) return { field: 'email', text: 'Email 格式看起來不太對。' };
+    if (!v.consent) return { field: 'consent', text: '請先閱讀並勾選個人資料蒐集告知。' };   // CONTINUATION-12：未同意不送出
     return null;
   }
 
   if (el.leadForm) {
     var busy = false;
+    var leadSubmissionId = '';
+    var newLeadSubmissionId = function () {
+      try { if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID(); } catch (err) { /* fall back */ }
+      var s = 'ck';
+      for (var i = 0; i < 4; i += 1) s += '-' + Math.random().toString(36).slice(2, 10);
+      return s;
+    };
     var submitBtn = el.leadForm.querySelector('[type="submit"]');
     var submitLabel = submitBtn ? submitBtn.textContent : '送出';
     var setBusy = function (on) {
@@ -547,14 +549,16 @@
       }
       setBusy(true);
       showLeadStatus(['正在送出…'], false, false);
-      submit.submitLead(payload, v, v.website).then(function (r) {
+      if (!leadSubmissionId) leadSubmissionId = newLeadSubmissionId();   // 失敗重試沿用同一個：伺服器不會重複通知
+      submit.submitLead(payload, v, v.website, leadSubmissionId).then(function (r) {
         setBusy(false);
         if (r.ok) {
-          track('clinic_checkup_lead_submit', { sales_stage: payload.sales.stage, sales_timeline: payload.sales.implementationTimeline });
+          leadSubmissionId = '';
+          track('clinic_checkup_lead_submit');   // C21：不帶銷售階段與時程
           clarityEvent('clinicCheckupLeadSubmit');   // 只在後端回 200 成功後；不送任何聯絡資料
           Array.prototype.forEach.call(el.leadForm.elements, function (c) { c.disabled = true; });
-          showLeadStatus(['已收到，謝謝。', '我們會依照你的健檢結果先準備，再透過你留下的聯絡方式與你約時間。'], false, false);
-        } else {
+          showLeadStatus(['您的營運健檢資料已成功送出，ClinicOS 團隊將依您提供的聯絡資訊與您聯繫。'], false, false);
+        } else {                                       // 失敗：保留已填資料，可直接重試
           showLeadStatus(['訊息暫時無法送出。', '請稍後再試，或直接透過官方 LINE 與我們聯繫。'], true, true);
         }
       });

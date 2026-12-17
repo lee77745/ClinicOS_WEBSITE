@@ -44,7 +44,7 @@
 }
 .sec-links a { overflow-wrap: anywhere; }
 
-/* Status label — 已啟用 / 可設定 / 規劃中. Text first; colour only supports it. */
+/* Status label — 已啟用 / 可設定 / 不提供. Text first; colour only supports it. */
 .sec-status {
   display: inline-block;
   margin-bottom: var(--sp-2);

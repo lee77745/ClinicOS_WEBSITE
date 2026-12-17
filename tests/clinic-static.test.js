@@ -129,7 +129,10 @@ test('舊 /interactive/ 已移除；不存在的資源回 404，既有阻擋規�
 
 test('「日常」頁入口指向 /clinic/；公開頁面不再連到 /interactive/', async () => {
   const day = await (await get('/day-to-day.html')).text();
-  assert.equal((day.match(/href="\/clinic\/"/g) || []).length, 1, '日常頁應有一個 /clinic/ 入口');
+  // V2-MASTER-001：頁尾新增全站「探索」欄（系統介紹／GAME／互動式診所），所以只數頁尾之前的內文入口
+  const dayBody = day.slice(0, day.indexOf('<footer'));
+  assert.equal((dayBody.match(/href="\/clinic\/"/g) || []).length, 1, '日常頁內文應有一個 /clinic/ 入口');
+  assert.ok(day.slice(day.indexOf('<footer')).includes('<li><a href="/clinic/">互動式診所</a></li>'), '頁尾探索欄有互動式診所');
   assert.match(day, /走進互動式診所，看看 ClinicOS 在每個空間能做什麼/);
   for (const f of fs.readdirSync(ROOT).filter((n) => n.endsWith('.html'))) {
     assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /\/interactive\//, f);

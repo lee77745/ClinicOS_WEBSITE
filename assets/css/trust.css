@@ -2,6 +2,19 @@
    ClinicOS — Chapter 04「信任」
 
    Page-scoped under .tr, plus the Website V2 navigation scoped to
+   ===================================================================== */
+
+/* C23 ADDENDUM-03 REV-02：還原 cf70f0d（2026-08-06）遺失的章節色彩變數（原值；mute 提高到 4.5:1 以上）。
+   遺失後結尾 CTA 區塊背景變透明，白字落在米色底上幾乎看不見。
+   時間軸的版面變數（--tr-rail、--tr-dot、--tr-band）同時遺失，但還原會改變已驗收的時間軸版面，列為 Owner 決策，不在此還原。 */
+.tr {
+  --tr-ink: #1A3B32;
+  --tr-ink-soft: #3F534C;
+  --tr-body: #45514D;
+  --tr-mute: #5E6B66;
+  --tr-line: rgba(26, 59, 50, 0.14);
+  --tr-line-soft: rgba(26, 59, 50, 0.08);
+}
 
 /* ---------------------------------------------------------------------
    Type

@@ -24,15 +24,18 @@
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/trust.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,6 +75,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -98,7 +107,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html">預約產品導覽</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -121,12 +130,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品導覽</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="tr">
+<main id="main" data-layout="brand" class="tr">
 
 <!-- =================================================================
      Hero
@@ -135,9 +144,9 @@
   <div class="shell tr-hero__grid">
     <div class="tr-hero__copy">
       <p class="eyebrow" data-reveal>CHAPTER 04．信任</p>
-      <h1 class="tr-hero__claim" id="page-title" data-reveal data-reveal-step="1">信任，<br>來自每一天都沒有遺漏。</h1>
+      <h1 class="tr-hero__claim" id="page-title" data-reveal data-reveal-step="1">信任，<br>來自每一天都沒有<span class="v2-keep">遺漏。</span></h1>
       <p class="tr-body tr-hero__lead" data-reveal data-reveal-step="2">
-        從第一次踏進診所，到多年後再次預約。ClinicOS 以客戶關係管理（CRM）陪伴的，不只是一次療程，而是一段長久的關係。
+        從第一次踏進診所，到多年後再次預約。ClinicOS 以客戶關係管理（CRM）陪伴的，不只是一次療程，而是一段<span class="v2-keep">長久的關係。</span>
       </p>
     </div>
 
@@ -188,7 +197,7 @@
                     srcset="assets/img/tr-rt-booking-800.avif 800w, assets/img/tr-rt-booking-1200.avif 1200w, assets/img/tr-rt-booking-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-booking-800.webp 800w, assets/img/tr-rt-booking-1200.webp 1200w, assets/img/tr-rt-booking-1600.webp 1600w">
-            <img src="assets/img/tr-rt-booking-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
+            <img data-zoom-title="建立預約" data-zoom-src="assets/img/tr-rt-booking-1600.jpg" src="assets/img/tr-rt-booking-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-booking-800.jpg 800w, assets/img/tr-rt-booking-1200.jpg 1200w, assets/img/tr-rt-booking-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 建立預約：搜尋客戶、選擇日期時段與服務人員，並顯示該時段已約人數。"
                  loading="lazy" decoding="async">
@@ -212,7 +221,7 @@
                     srcset="assets/img/tr-rt-c360-800.avif 800w, assets/img/tr-rt-c360-1200.avif 1200w, assets/img/tr-rt-c360-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-c360-800.webp 800w, assets/img/tr-rt-c360-1200.webp 1200w, assets/img/tr-rt-c360-1600.webp 1600w">
-            <img src="assets/img/tr-rt-c360-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
+            <img data-zoom-title="客戶中心" data-zoom-src="assets/img/tr-rt-c360-1600.jpg" src="assets/img/tr-rt-c360-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-c360-800.jpg 800w, assets/img/tr-rt-c360-1200.jpg 1200w, assets/img/tr-rt-c360-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 客戶中心：累積消費、剩餘療程、下一次預約，以及最近消費、最近療程、最近客情與客戶標籤。"
                  loading="lazy" decoding="async">
@@ -246,9 +255,9 @@
                     srcset="assets/img/tr-rt-purchase-800.avif 800w, assets/img/tr-rt-purchase-1200.avif 1200w, assets/img/tr-rt-purchase-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-purchase-800.webp 800w, assets/img/tr-rt-purchase-1200.webp 1200w, assets/img/tr-rt-purchase-1600.webp 1600w">
-            <img src="assets/img/tr-rt-purchase-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
+            <img data-zoom-title="客戶中心・交易" data-zoom-src="assets/img/tr-rt-purchase-1600.jpg" src="assets/img/tr-rt-purchase-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-purchase-800.jpg 800w, assets/img/tr-rt-purchase-1200.jpg 1200w, assets/img/tr-rt-purchase-1600.jpg 1600w"
-                 width="1600" height="1000" alt="ClinicOS 客戶交易分頁：該客戶的銷售紀錄，含日期、單號、品項、付款方式與金額。"
+                 width="1600" height="1000" alt="ClinicOS 客戶中心・交易分頁：該客戶的銷售紀錄，含日期、單號、品項、付款方式與金額。"
                  loading="lazy" decoding="async">
           </picture>
         </div>
@@ -270,9 +279,9 @@
                     srcset="assets/img/tr-rt-history-800.avif 800w, assets/img/tr-rt-history-1200.avif 1200w, assets/img/tr-rt-history-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-history-800.webp 800w, assets/img/tr-rt-history-1200.webp 1200w, assets/img/tr-rt-history-1600.webp 1600w">
-            <img src="assets/img/tr-rt-history-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
+            <img data-zoom-title="客戶中心・療程歷史" data-zoom-src="assets/img/tr-rt-history-1600.jpg" src="assets/img/tr-rt-history-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-history-800.jpg 800w, assets/img/tr-rt-history-1200.jpg 1200w, assets/img/tr-rt-history-1600.jpg 1600w"
-                 width="1600" height="1000" alt="ClinicOS 客戶療程歷史：每一次施作的日期、療程、類型、數量、金額與狀態。"
+                 width="1600" height="1000" alt="ClinicOS 客戶中心・療程歷史：每一次施作的日期、療程、類型、數量、金額與狀態。"
                  loading="lazy" decoding="async">
           </picture>
         </div>
@@ -313,9 +322,9 @@
                     srcset="assets/img/tr-rt-care-800.avif 800w, assets/img/tr-rt-care-1200.avif 1200w, assets/img/tr-rt-care-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 900px) 36vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-care-800.webp 800w, assets/img/tr-rt-care-1200.webp 1200w, assets/img/tr-rt-care-1600.webp 1600w">
-            <img src="assets/img/tr-rt-care-1200.jpg" sizes="(min-width: 900px) 36vw, calc(100vw - 90px)"
+            <img data-zoom-title="客戶中心・客情" data-zoom-src="assets/img/tr-rt-care-1600.jpg" src="assets/img/tr-rt-care-1200.jpg" sizes="(min-width: 900px) 36vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-care-800.jpg 800w, assets/img/tr-rt-care-1200.jpg 1200w, assets/img/tr-rt-care-1600.jpg 1600w"
-                 width="1600" height="1000" alt="ClinicOS 客情分頁：LINE 與電話等聯絡方式、重要提醒、客戶偏好與今日待追蹤。"
+                 width="1600" height="1000" alt="ClinicOS 客戶中心・客情分頁：LINE 與電話等聯絡方式、重要提醒、客戶偏好與今日待追蹤。"
                  loading="lazy" decoding="async">
           </picture>
         </div>
@@ -342,9 +351,9 @@
                     srcset="assets/img/tr-rt-return-800.avif 800w, assets/img/tr-rt-return-1200.avif 1200w, assets/img/tr-rt-return-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-return-800.webp 800w, assets/img/tr-rt-return-1200.webp 1200w, assets/img/tr-rt-return-1600.webp 1600w">
-            <img src="assets/img/tr-rt-return-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
+            <img data-zoom-title="客戶中心・預約" data-zoom-src="assets/img/tr-rt-return-1600.jpg" src="assets/img/tr-rt-return-1200.jpg" sizes="(min-width: 1440px) 720px, (min-width: 900px) 52vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-return-800.jpg 800w, assets/img/tr-rt-return-1200.jpg 1200w, assets/img/tr-rt-return-1600.jpg 1600w"
-                 width="1600" height="1000" alt="ClinicOS 客戶預約分頁：未來預約清單，含日期、時間、預約項目、服務人員與狀態。"
+                 width="1600" height="1000" alt="ClinicOS 客戶中心・預約分頁：未來預約清單，含日期、時間、預約項目、服務人員與狀態。"
                  loading="lazy" decoding="async">
           </picture>
         </div>
@@ -385,7 +394,7 @@
                     srcset="assets/img/tr-rt-referral-800.avif 800w, assets/img/tr-rt-referral-1200.avif 1200w, assets/img/tr-rt-referral-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 900px) 36vw, calc(100vw - 90px)"
                     srcset="assets/img/tr-rt-referral-800.webp 800w, assets/img/tr-rt-referral-1200.webp 1200w, assets/img/tr-rt-referral-1600.webp 1600w">
-            <img src="assets/img/tr-rt-referral-1200.jpg" sizes="(min-width: 900px) 36vw, calc(100vw - 90px)"
+            <img data-zoom-title="推薦網絡" data-zoom-src="assets/img/tr-rt-referral-1600.jpg" src="assets/img/tr-rt-referral-1200.jpg" sizes="(min-width: 900px) 36vw, calc(100vw - 90px)"
                  srcset="assets/img/tr-rt-referral-800.jpg 800w, assets/img/tr-rt-referral-1200.jpg 1200w, assets/img/tr-rt-referral-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 推薦網絡：直接與間接推薦人數、推薦成交金額，以及推薦關係的網絡結構。"
                  loading="lazy" decoding="async">
@@ -405,6 +414,78 @@
 <!-- =================================================================
      收束
      ================================================================= -->
+<!-- V2 · 信任的五個基礎（TASK-CLINICOS-WEBSITE-V2-MASTER-001 P1-05）
+     不宣稱法律效力、資安認證或法規符合性。 -->
+<section class="v2-sec v2-sec--raised" id="records" aria-labelledby="records-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>Records that stay</p>
+      <h2 class="v2-sec__title" id="records-title" data-reveal data-reveal-step="1">信任，<br>也來自紀錄留得下來。</h2>
+      <p class="v2-sec__lead" data-reveal data-reveal-step="2">顧客願意回來，是因為每一次都被接得住。接得住的前提，是每一筆資料、每一份文件、每一張照片，都留在該留的位置。</p>
+    </header>
+    <div class="v2-sec__body v2-feats">
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name">顧客資料，完整保存</h3>
+        <p class="v2-feat__desc">基本資料、消費、療程、預約與客情紀錄集中在同一位顧客底下，換了接待的人，也不必重新問一次。</p>
+        <div class="v2-feat__foot"><span class="v2-device v2-device--desktop">電腦版</span></div>
+      </article>
+      <article class="v2-feat" data-reveal data-reveal-step="1" data-feature-key="remote-sign">
+        <h3 class="v2-feat__name">電子文件與簽署紀錄</h3>
+        <p class="v2-feat__desc">同意書等電子文件由顧客簽署後，文件與簽署紀錄集中保存於顧客資料中，方便後續查閱與管理。</p>
+      </article>
+      <article class="v2-feat" data-reveal data-reveal-step="2">
+        <h3 class="v2-feat__name">療程紀錄，前後接得上</h3>
+        <p class="v2-feat__desc">買了幾堂、做了幾堂、還剩幾堂，每一次耗療都扣在對應的療程上，下一次服務接著上一次。</p>
+        <div class="v2-feat__foot"><span class="v2-device v2-device--desktop">電腦版</span></div>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name">臨床影像，歸在對的地方</h3>
+        <p class="v2-feat__desc">手機拍下的療程照片直接歸到顧客與療程，術前術後可以並排比較，不必從相簿裡一張張找。</p>
+        <div class="v2-feat__foot"><span class="v2-device v2-device--mobile">手機版</span></div>
+      </article>
+      <article class="v2-feat" data-reveal data-reveal-step="1">
+        <h3 class="v2-feat__name">權限管理與資料保護</h3>
+        <p class="v2-feat__desc">依群組設定每個人能看、能改的範圍；三種介面使用同一套權限。資料保護的做法與限制，請見頁尾的「資訊安全與資料保護」。</p>
+      </article>
+    </div>
+    <p class="v2-note">電子文件與電子簽名的法律效力，依相關法規及診所實際作業方式而定；ClinicOS 提供文件與簽署紀錄的保存，不代為認定其法律效力。</p>
+  </div>
+</section>
+
+<!-- V2 R2-01 · 專業介紹：內容只取自 Stephen Lee 個人網站公開資訊（/about 專業理念、四大專業領域；2026-12-10 核對）。
+     不寫年資、客戶數、證照或成效；無本人照片。 -->
+<section class="v2-sec" id="expert" data-expert="trust" aria-labelledby="expert-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>The person behind</p>
+      <h2 class="v2-sec__title" id="expert-title" data-reveal data-reveal-step="1">信任，<br><span class="v2-keep">也來自知道</span><span class="v2-keep">是誰在設計它。</span></h2>
+    </header>
+    <div class="v2-sec__body v2-expert">
+      <div data-reveal>
+        <div class="v2-expert__card">
+          <span class="v2-expert__mark" aria-hidden="true">SL</span>
+          <div>
+            <p class="v2-expert__name">Stephen Lee</p>
+            <p class="v2-expert__role">診所經營管理・制度設計・<span class="v2-keep">數位轉型顧問</span></p>
+          </div>
+        </div>
+        <blockquote class="v2-expert__quote v2-mt"><span class="v2-keep">從診所經營實務出發，</span><span class="v2-keep">讓管理制度真正落地。</span></blockquote>
+      </div>
+      <div class="v2-expert__text" data-reveal data-reveal-step="1">
+        <p>Stephen Lee 的顧問工作，是先看懂診所實際怎麼運作，再把規則、流程與權責整理成團隊日常做得到的版本；需要系統支援時，也一併規劃資料與功能規格。顧問服務也涵蓋診所創業與設立規劃，從開業前的決策盤點到開業後的經營管理。ClinicOS，就是把這些實務中反覆遇到的管理需求，整理成系統。</p>
+        <ul class="v2-expert__areas" aria-label="四大專業領域">
+          <li>診所經營與財務分析<small>營收、成本、損益、現金流、預算、KPI</small></li>
+          <li>人事、薪酬與績效制度<small>招募、出勤、薪酬、獎金、績效、醫師分潤</small></li>
+          <li>經營治理與管理流程<small>合夥權責、決策、內控、稽核、退費</small></li>
+          <li>診所數位轉型與系統規劃<small>需求分析、系統規格、資料結構、測試驗收</small></li>
+        </ul>
+        <a class="v2-expert__link" href="https://stephen.clinicos.com.tw/about" target="_blank" rel="noopener" data-expert-link="trust">到 Stephen Lee 個人網站，看專業領域與實務案例<span aria-hidden="true"> ↗</span><span class="v2-visually-hidden">（另開新分頁）</span></a>
+        <p class="v2-expert__src">以上內容取自 Stephen Lee 個人網站的公開資訊。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="tr-close bg-sage" aria-labelledby="close-title">
   <div class="shell">
     <div class="tr-close__grid">
@@ -489,25 +570,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

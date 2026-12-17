@@ -1,0 +1,18 @@
+{
+  "_note": "正式發布人工證據清冊（release-gate R2／R7／R8 讀取）。只記狀態與引用代號，不放密碼、後台截圖、客戶資料或內部路徑。只有 Owner 能把項目改成 PASS 或 NOT_APPLICABLE，且必須填 date（YYYY-MM-DD）、approvedBy（Owner）、ref（證據代號）、appliesTo（適用版本；bind 項目須等於 `node scripts/release-gate.mjs fingerprints` 顯示的指紋）。其他狀態（OWNER_PENDING、EVIDENCE_PENDING、NOT_RUN、FAIL）一律擋下正式發布。",
+  "items": [
+    { "id": "R2-UAT-VISUAL", "gate": "R2", "title": "Owner 視覺驗收：三張表單個資告知與同意欄位", "bind": "notice", "status": "OWNER_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R2-GA4-ADMIN", "gate": "R2", "title": "GA4 後台設定證據（歷程變更網頁瀏覽、表單互動、使用者提供資料收集、Google 信號、資料保留）", "status": "EVIDENCE_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R2-CLARITY-ADMIN", "gate": "R2", "title": "Clarity 後台遮罩模式與錄影抽查證據", "status": "EVIDENCE_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R2-NOTIFY-TARGET", "gate": "R2", "title": "表單通知對象確認（僅限內部人員）", "status": "OWNER_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R2-NOTIFY-RECEIPT", "gate": "R2", "title": "正式環境通知實際收件測試（合成資料）", "status": "NOT_RUN", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R2-RETENTION-PRACTICE", "gate": "R2", "title": "表單資料十二個月保存制度落實證據", "status": "EVIDENCE_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R7-OWNER-APPROVAL", "gate": "R7", "title": "全站隱私權政策最終版本 Owner 核准", "bind": "privacy", "status": "OWNER_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R7-EFFECTIVE-DATE", "gate": "R7", "title": "全站隱私權政策正式生效日期確認", "status": "OWNER_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R8-PROVIDER", "gate": "R8", "title": "GA4／Clarity 同意整合的正式環境證據（同意前無請求、撤回後停止；服務商後台同意設定；ADDENDUM-05：網址清理後服務商實際收到的頁面網址與 referrer 不含原始參數、GA4 加強型評估「依瀏覽器記錄變更網頁」設定）", "bind": "consent", "status": "EVIDENCE_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R8-LEGAL", "gate": "R8", "title": "Cookie 同意的法律適用性確認（Cookie ID 個資性質、個資法、GDPR／ePrivacy、撤回與保存、告知充分性）", "status": "EVIDENCE_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R8-OWNER", "gate": "R8", "title": "Owner 最終核准 Cookie 同意制度（含同意保存期間）", "bind": "consent", "status": "OWNER_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null },
+    { "id": "R9-UAT-C23", "gate": "R9", "title": "Owner 視覺比例、全域排版標準 V1（ADDENDUM-03 REV-02 七項缺失）與 Cookie 元件驗收（C23）", "bind": "visual", "status": "PASS", "date": "2026-12-18", "approvedBy": "Owner", "ref": "C24-MASTER §0/§5: CF-UAT-01 PASS, CF-UAT-02 PASS, C23_OWNER_VISUAL_UAT PASS, C23_DESIGN_FREEZE APPROVED（範圍僅視覺；不含服務商、實機、法律、通知送達、正式發布）", "appliesTo": "655EB31BA69E913A" },
+    { "id": "R9-HOTFIX-INTEGRATION", "gate": "R9", "title": "正式安全 Hotfix 已發布並驗證，且整合至候選版本後安全回歸通過", "status": "EVIDENCE_PENDING", "date": null, "approvedBy": null, "ref": null, "appliesTo": null }
+  ]
+}

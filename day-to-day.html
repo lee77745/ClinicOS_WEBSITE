@@ -24,15 +24,18 @@
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Serif+TC:wght@200;300;400;500&display=swap">
+<!-- 網站字型自行託管（C23；不再連線 Google Fonts） -->
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/chapter-system.css">
 <link rel="stylesheet" href="assets/css/page.css">
 <link rel="stylesheet" href="assets/css/day-to-day.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/density.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/consent.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,6 +75,12 @@
   ]
 }
 </script>
+<!-- Cookie 事前同意：必須在 GA4 與 Clarity 之前載入（C23） -->
+<script src="assets/js/consent.js"></script>
+<!-- 網址資料保護：必須在 GA4 與 Clarity 之前清理網址（C23 ADDENDUM-05，OD-A4-01） -->
+<script src="assets/js/url-guard.js"></script>
+<!-- Google Analytics 4 — 只在正式網域載入，見 assets/js/ga4.js（C21） -->
+<script src="assets/js/ga4.js"></script>
 <!-- Microsoft Clarity — 只在正式網域載入，見 assets/js/clarity.js -->
 <script src="assets/js/clarity.js"></script>
 </head>
@@ -98,7 +107,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm header__cta" href="contact.html">預約產品導覽</a>
+      <a class="btn btn--ghost btn--sm header__cta" href="contact.html#start-form">預約免費產品展示</a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
         <span></span><span></span>
       </button>
@@ -121,12 +130,12 @@
     </nav>
   </div>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="contact.html">預約產品導覽</a>
+    <a class="btn btn--primary" href="contact.html#start-form">預約免費產品展示</a>
     <p class="menu__meta">Clinic Operating Platform</p>
   </div>
 </div>
 
-<main id="main" class="dtd">
+<main id="main" data-layout="brand" class="dtd">
 
 <!-- =================================================================
      Hero
@@ -136,7 +145,7 @@
     <div class="dtd-hero__copy">
       <p class="eyebrow" data-reveal>CHAPTER 03．日常</p>
       <h1 class="dtd-h1 dtd-hero__title" id="page-title" data-reveal data-reveal-step="1">每一天的工作，<br>都有人接著。</h1>
-      <p class="dtd-lead dtd-hero__lead" data-reveal data-reveal-step="2">診所的日常不是七個功能，是七件一直在發生的事。這一頁，一件一件看。</p>
+      <p class="dtd-lead dtd-hero__lead" data-reveal data-reveal-step="2">診所的日常不是七個功能，是七件一直在發生的事。這一頁，<span class="v2-keep">一件一件看。</span></p>
     </div>
 
     <figure class="dtd-hero__figure" data-reveal data-reveal-step="1">
@@ -200,7 +209,7 @@
                     srcset="assets/img/dtd-rt-booking-800.avif 800w, assets/img/dtd-rt-booking-1200.avif 1200w, assets/img/dtd-rt-booking-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-booking-800.webp 800w, assets/img/dtd-rt-booking-1200.webp 1200w, assets/img/dtd-rt-booking-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-booking-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="今日預約總表" data-zoom-src="assets/img/dtd-rt-booking-1600.jpg" src="assets/img/dtd-rt-booking-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-booking-800.jpg 800w, assets/img/dtd-rt-booking-1200.jpg 1200w, assets/img/dtd-rt-booking-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 今日預約總表：依時段排列的當日預約，含病歷號、姓名、療程與服務人員，並分為需要醫師與不需要醫師兩欄。"
                  loading="lazy" decoding="async">
@@ -229,7 +238,7 @@
                     srcset="assets/img/dtd-rt-crm-800.avif 800w, assets/img/dtd-rt-crm-1200.avif 1200w, assets/img/dtd-rt-crm-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-crm-800.webp 800w, assets/img/dtd-rt-crm-1200.webp 1200w, assets/img/dtd-rt-crm-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-crm-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="CRM 搜尋引擎" data-zoom-src="assets/img/dtd-rt-crm-1600.jpg" src="assets/img/dtd-rt-crm-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-crm-800.jpg 800w, assets/img/dtd-rt-crm-1200.jpg 1200w, assets/img/dtd-rt-crm-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS CRM 搜尋引擎：客戶基本資料、銷售與消費、到店與回診等多組查詢條件。"
                  loading="lazy" decoding="async">
@@ -258,7 +267,7 @@
                     srcset="assets/img/dtd-rt-courses-800.avif 800w, assets/img/dtd-rt-courses-1200.avif 1200w, assets/img/dtd-rt-courses-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-courses-800.webp 800w, assets/img/dtd-rt-courses-1200.webp 1200w, assets/img/dtd-rt-courses-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-courses-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="客戶中心・剩餘療程" data-zoom-src="assets/img/dtd-rt-courses-1600.jpg" src="assets/img/dtd-rt-courses-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-courses-800.jpg 800w, assets/img/dtd-rt-courses-1200.jpg 1200w, assets/img/dtd-rt-courses-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 客戶中心療程頁：剩餘療程清單，含購買堂數、已耗堂數、剩餘堂數與負債療程價值。"
                  loading="lazy" decoding="async">
@@ -287,7 +296,7 @@
                     srcset="assets/img/dtd-rt-media-800.avif 800w, assets/img/dtd-rt-media-1200.avif 1200w, assets/img/dtd-rt-media-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-media-800.webp 800w, assets/img/dtd-rt-media-1200.webp 1200w, assets/img/dtd-rt-media-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-media-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="臨床媒體中心・平台總覽" data-zoom-src="assets/img/dtd-rt-media-1600.jpg" src="assets/img/dtd-rt-media-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-media-800.jpg 800w, assets/img/dtd-rt-media-1200.jpg 1200w, assets/img/dtd-rt-media-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 臨床媒體中心平台總覽：拍攝 Session、上傳與同步狀態、啟用裝置數與快速入口。"
                  loading="lazy" decoding="async">
@@ -316,7 +325,7 @@
                     srcset="assets/img/dtd-rt-sales-800.avif 800w, assets/img/dtd-rt-sales-1200.avif 1200w, assets/img/dtd-rt-sales-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-sales-800.webp 800w, assets/img/dtd-rt-sales-1200.webp 1200w, assets/img/dtd-rt-sales-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-sales-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="銷售單查詢" data-zoom-src="assets/img/dtd-rt-sales-1600.jpg" src="assets/img/dtd-rt-sales-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-sales-800.jpg 800w, assets/img/dtd-rt-sales-1200.jpg 1200w, assets/img/dtd-rt-sales-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 銷售單查詢：期間內的銷售筆數、金額、退款與平均客單價，以及逐筆銷售明細。"
                  loading="lazy" decoding="async">
@@ -345,7 +354,7 @@
                     srcset="assets/img/dtd-rt-inventory-800.avif 800w, assets/img/dtd-rt-inventory-1200.avif 1200w, assets/img/dtd-rt-inventory-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-inventory-800.webp 800w, assets/img/dtd-rt-inventory-1200.webp 1200w, assets/img/dtd-rt-inventory-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-inventory-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="品項管理" data-zoom-src="assets/img/dtd-rt-inventory-1600.jpg" src="assets/img/dtd-rt-inventory-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-inventory-800.jpg 800w, assets/img/dtd-rt-inventory-1200.jpg 1200w, assets/img/dtd-rt-inventory-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 庫存品項管理：品項總數與分類統計，以及含目前庫存、安全庫存與補貨點的品項清單。"
                  loading="lazy" decoding="async">
@@ -374,7 +383,7 @@
                     srcset="assets/img/dtd-rt-daybook-800.avif 800w, assets/img/dtd-rt-daybook-1200.avif 1200w, assets/img/dtd-rt-daybook-1600.avif 1600w">
             <source type="image/webp" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                     srcset="assets/img/dtd-rt-daybook-800.webp 800w, assets/img/dtd-rt-daybook-1200.webp 1200w, assets/img/dtd-rt-daybook-1600.webp 1600w">
-            <img src="assets/img/dtd-rt-daybook-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+            <img data-zoom-title="日結帳報表" data-zoom-src="assets/img/dtd-rt-daybook-1600.jpg" src="assets/img/dtd-rt-daybook-1200.jpg" sizes="(min-width: 1440px) 770px, (min-width: 900px) 55vw, calc(100vw - 40px)"
                  srcset="assets/img/dtd-rt-daybook-800.jpg 800w, assets/img/dtd-rt-daybook-1200.jpg 1200w, assets/img/dtd-rt-daybook-1600.jpg 1600w"
                  width="1600" height="1000" alt="ClinicOS 日結帳報表：當日經營摘要與各種收款方式的金額與佔比。"
                  loading="lazy" decoding="async">
@@ -401,6 +410,129 @@
 </section>
 
 <!-- =================================================================
+     V2 · 三大專屬介面（TASK-CLINICOS-WEBSITE-V2-MASTER-001 P1-04）
+     ================================================================= -->
+<section class="v2-sec v2-sec--raised" id="interfaces" aria-labelledby="interfaces-title">
+  <div class="shell">
+    <header class="v2-sec__head">
+      <p class="v2-sec__eyebrow" data-reveal>Three interfaces</p>
+      <h2 class="v2-sec__title" id="interfaces-title" data-reveal data-reveal-step="1">七件事，<br>在三個地方完成。</h2>
+      <p class="v2-sec__lead" data-reveal data-reveal-step="2">櫃檯、診間、療程床邊與不在電腦前的時間，各有一種專屬的介面。三種介面共享同一份資料，做完的事不必再搬一次。</p>
+    </header>
+    <div class="v2-sec__body v2-feats">
+      <article class="v2-feat" data-reveal>
+        <span class="v2-tags"><span class="v2-device v2-device--desktop">DESKTOP｜電腦版</span></span>
+        <h3 class="v2-feat__name">營運管理中心</h3>
+        <p class="v2-feat__desc">預約、客戶、銷售、療程、庫存、財務日結與經營分析，完整的行政與管理功能都在這裡。</p>
+        <p class="v2-feat__meta"><b>常用的人：</b>櫃檯、行政、主管、經營者</p>
+      </article>
+      <article class="v2-feat" data-reveal data-reveal-step="1">
+        <span class="v2-tags"><span class="v2-device v2-device--tablet">TABLET｜平板版</span></span>
+        <h3 class="v2-feat__name">無紙化服務中心</h3>
+        <p class="v2-feat__desc">在諮詢室、診間與療程現場，讓顧客自己填寫、閱讀與簽名，讓員工當場完成銷售、耗療與紀錄。</p>
+        <p class="v2-feat__meta"><b>常用的人：</b>櫃檯、諮詢師、醫師、護理與療程人員、顧客</p>
+      </article>
+      <article class="v2-feat" data-reveal data-reveal-step="2">
+        <span class="v2-tags"><span class="v2-device v2-device--mobile">MOBILE｜手機版</span></span>
+        <h3 class="v2-feat__name">行動作業中心</h3>
+        <p class="v2-feat__desc">手機工作台查詢今日預約與顧客資料，臨床拍照直接歸檔，影像紀錄與術前術後比較隨手可看。</p>
+        <p class="v2-feat__meta"><b>常用的人：</b>療程人員、醫師、主管</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     V2 · 平板無紙化服務專區（P1-04）
+     功能名稱依內部功能清冊（data-feature = 平板 14 項編號）。
+     ================================================================= -->
+<section class="v2-sec" id="paperless" aria-labelledby="paperless-title" data-feature-key="tablet">
+  <div class="shell">
+    <div class="v2-split">
+      <header class="v2-sec__head">
+        <p class="v2-sec__eyebrow" data-reveal>Paperless · Tablet</p>
+        <h2 class="v2-sec__title" id="paperless-title" data-reveal data-reveal-step="1">讓診所的每一天，<br>少一點紙本，<br>多一點時間。</h2>
+        <p class="v2-sec__lead" data-reveal data-reveal-step="2">紙本表單要列印、要填、要核對、要掃描、要歸檔，還常常找不到。平板版把這些步驟收進同一個畫面：顧客填完、簽完，資料就已經在顧客的紀錄裡。</p>
+      </header>
+      <div class="v2-split__media" data-reveal data-reveal-step="1">
+        <div class="v2-frame v2-frame--portrait v2-frame--flat" style="width:230px">
+          <picture>
+            <source type="image/webp" srcset="assets/img/v2/tab-workbench-portrait-480.webp">
+            <img data-zoom-src="assets/img/v2/zoom/tab-workbench-portrait.jpg" src="assets/img/v2/tab-workbench-portrait-480.jpg" width="480" height="768" loading="lazy" decoding="async"
+                 alt="ClinicOS 平板工作台直式畫面：十項功能卡片（合成資料）。">
+          </picture>
+        </div>
+      </div>
+    </div>
+
+    <div class="v2-sec__body v2-feats">
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T01">顧客自助建檔</h3>
+        <p class="v2-feat__desc">員工把平板交給顧客，顧客自己完成建檔資料；員工以本人密碼返回後確認並建檔。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T02">基本資料填寫</h3>
+        <p class="v2-feat__desc">姓名、聯絡方式等基本資料由顧客本人填寫，減少櫃檯代抄與打字錯誤。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T03">健康聲明書</h3>
+        <p class="v2-feat__desc">在建檔流程中一併填寫健康聲明書，填寫結果與簽名保存在顧客紀錄。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T04">電子同意書</h3>
+        <p class="v2-feat__desc">顧客在平板上閱讀診所的同意書並完成簽署，文件直接歸到該顧客。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T05">電子簽名</h3>
+        <p class="v2-feat__desc">銷售單、耗療單與同意書都在平板上簽名，簽名可放大書寫，送出後留存紀錄。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T06">客戶中心</h3>
+        <p class="v2-feat__desc">搜尋顧客，查看客戶總覽、消費、療程與預約；需要修改時再開啟電腦版功能。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T07">預約管理</h3>
+        <p class="v2-feat__desc">今日預約清單、新增、修改、報到、取消，以及週與月總覽。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T08">銷售結帳</h3>
+        <p class="v2-feat__desc">平板開單、混合收款，顧客在電子銷售單上簽名；櫃檯確認收款後成立銷售單。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T09">療程消耗</h3>
+        <p class="v2-feat__desc">療程完成後建立耗療單，顧客簽名後立即扣除剩餘堂數。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T10">療程轉讓</h3>
+        <p class="v2-feat__desc">平板上建立療程轉讓單並由顧客簽署；療程轉讓也可在電腦版的異動作業中完成。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T11">醫師治療紀錄</h3>
+        <p class="v2-feat__desc">醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T12">治療紀錄</h3>
+        <p class="v2-feat__desc">於平板記錄療程施作部位及治療內容，並可透過<span class="v2-keep">人體圖（娃娃圖）</span>進行部位標註，與電腦版共用治療紀錄。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T13">電子文件管理</h3>
+        <p class="v2-feat__desc">待簽署文件清單，從文件找顧客或從顧客建立文件，交給顧客簽署。</p>
+      </article>
+      <article class="v2-feat" data-reveal>
+        <h3 class="v2-feat__name" data-feature="T14">影像中心（唯讀）</h3>
+        <p class="v2-feat__desc">搜尋顧客後瀏覽照片與術前術後比較；平板上只能瀏覽，不能新增、修改或刪除影像。</p>
+      </article>
+    </div>
+
+    <p class="v2-sec__title v2-center v2-mt" style="font-size:var(--fs-h3)" data-reveal>讓工作留在現場，讓資料留在系統。</p>
+    <div class="v2-actions" style="justify-content:center">
+      <a class="btn btn--primary" href="contact.html#start-form" data-cta="dtd_paperless">預約免費產品展示</a>
+      <a class="btn btn--ghost" href="system.html#tablet">平板版完整介紹</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
      產品畫面來源
      ================================================================= -->
 <section class="dtd-source" aria-label="產品畫面來源說明">
@@ -408,6 +540,7 @@
     <p class="dtd-source__note">
       本頁七張產品畫面擷取自 ClinicOS 展示環境，資料期間為 2026 年 7 月。
       畫面中的姓名、電話、品項與金額皆為示範資料，不對應任何真實顧客或診所。
+      平板無紙化專區的平板畫面使用合成資料（B001 合成診所）。
     </p>
   </div>
 </section>
@@ -420,9 +553,9 @@
     <div class="dtd-cta__copy">
       <p class="eyebrow" data-reveal>啟程</p>
       <h2 class="dtd-h2 dtd-cta__title" id="cta-title" data-reveal data-reveal-step="1">您診所的日常，<br>是哪一段最常卡住？</h2>
-      <p class="dtd-lead dtd-cta__lead" data-reveal data-reveal-step="2">約四十五分鐘，我們一起看您現在怎麼排預約、怎麼記療程、怎麼對帳，然後才談要不要換工具。</p>
+      <p class="dtd-lead dtd-cta__lead" data-reveal data-reveal-step="2">約四十五分鐘，我們一起看您現在怎麼排<span class="v2-keep">預約、</span>怎麼記療程、怎麼對帳，然後才談要不要換工具。</p>
       <div class="dtd-cta__actions" data-reveal data-reveal-step="3">
-        <a class="btn btn--on-ink" href="contact.html">預約產品導覽</a>
+        <a class="btn btn--on-ink" href="contact.html#start-form">預約免費產品展示</a>
         <a class="btn btn--ghost-on-ink" href="contact.html">聯絡我們</a>
       </div>
     </div>
@@ -464,25 +597,36 @@
 
       <div>
         <p class="footer__col-title">章節</p>
-        <ul class="footer__list">
-          <li><a href="index.html">緣起</a></li>
-          <li><a href="day.html">一天</a></li>
-          <li><a href="day-to-day.html">日常</a></li>
-          <li><a href="trust.html">信任</a></li>
-          <li><a href="management.html">經營</a></li>
-          <li><a href="future.html">未來</a></li>
-          <li><a href="contact.html">啟程</a></li>
-          <li><a href="together.html">同行</a></li>
+        <ul class="footer__list footer__chapters">
+          <li><a href="index.html"><span class="footer__ch-name">緣起</span><span class="footer__ch-desc">我們為什麼打造 ClinicOS</span></a></li>
+          <li><a href="day.html"><span class="footer__ch-name">一天</span><span class="footer__ch-desc">跟著診所走過一天的工作流程</span></a></li>
+          <li><a href="day-to-day.html"><span class="footer__ch-name">日常</span><span class="footer__ch-desc">讓繁瑣的日常作業更有效率</span></a></li>
+          <li><a href="trust.html"><span class="footer__ch-name">信任</span><span class="footer__ch-desc">守護診所與顧客之間的信任</span></a></li>
+          <li><a href="management.html"><span class="footer__ch-name">經營</span><span class="footer__ch-desc">從營運數據掌握經營方向</span></a></li>
+          <li><a href="future.html"><span class="footer__ch-name">未來</span><span class="footer__ch-desc">陪伴診所持續成長與發展</span></a></li>
+          <li><a href="contact.html"><span class="footer__ch-name">啟程</span><span class="footer__ch-desc">預約展示與系統導入</span></a></li>
+          <li><a href="together.html"><span class="footer__ch-name">同行</span><span class="footer__ch-desc">認識我們與顧問服務</span></a></li>
         </ul>
       </div>
 
       <div>
+        <p class="footer__col-title">探索</p>
+        <ul class="footer__list">
+          <li><a href="system.html">系統介紹</a></li>
+          <li><a href="/game/">ClinicOS GAME</a></li>
+          <li><a href="/clinic/">互動式診所</a></li>
+          <li><a href="https://stephen.clinicos.com.tw" target="_blank" rel="noopener" data-expert-link="footer">Stephen Lee 個人網站<span class="v2-visually-hidden">（另開新分頁）</span></a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer__col-title">支援</p>
         <ul class="footer__list">
           <li><a href="together.html">常見問題</a></li>
-          <li><a href="contact.html">預約產品導覽</a></li>
+          <li><a href="contact.html">預約免費產品展示</a></li>
           <li><a href="contact.html">聯絡顧問</a></li>
           <li><a href="security.html">資訊安全與資料保護</a></li>
+          <li><a href="privacy.html">隱私權政策</a></li>
+          <li><a href="privacy.html#pp-cookie-title" data-consent-open>Cookie 設定</a></li>
         </ul>
       </div>
     </div>

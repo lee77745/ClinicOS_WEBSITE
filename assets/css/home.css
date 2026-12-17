@@ -45,6 +45,7 @@ main {
   --navy:      #16274C;
   --navy-deep: #101D3A;
   --gold:      #A8814B;
+  --gold-text: #B28A53;   /* C23 ADDENDUM-04 OD-A3-03：深藍底上的金色「文字」（同色相、提高明度）4.66:1；裝飾線條與圖示仍用 --gold */
   --card-r:    18px;
   --shadow-xs: 0 1px 2px rgba(16, 29, 58, 0.05);
   --shadow-sm: 0 8px 28px rgba(16, 29, 58, 0.07);
@@ -382,7 +383,7 @@ main {
   max-width: 620px;
   margin-left: auto;
 }
-.mth__kicker { color: var(--gold); letter-spacing: var(--ls-caption); }
+.mth__kicker { color: var(--gold-text); letter-spacing: var(--ls-caption); }
 .mth__title {
   margin-top: var(--gap-para);
   font-family: var(--ff-display);

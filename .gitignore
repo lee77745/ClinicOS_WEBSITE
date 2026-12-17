@@ -10,3 +10,7 @@ node_modules/
 assets/fonts/超研澤細行楷.ttf
 assets/fonts/超研澤中鋼筆行楷.ttf
 assets/fonts/徽宗宮體W5.TTC
+
+# Withdrawn screenshot (B8). Kept on disk, never committed or shipped.
+assets/img/v2/phone-employee-home-390.jpg
+assets/img/v2/zoom/phone-employee-home.jpg
