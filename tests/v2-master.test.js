@@ -204,7 +204,10 @@ test('R3 發布前檢查（preview 模式）全部通過；release 模式仍擋�
   const ids = release.results.filter((r) => r.fail).map((r) => r.id);
   // MOBILE-002 第四批之後占位已全部補齊（R1 通過）；預覽限定素材改由 R5 擋下
   // C21：Singapore 已確認，R2 不再因區域標記失敗（規格變更）；開發樹保留 B8 原檔，release 模式由 R6 擋下
-  for (const id of ['R3', 'R5', 'R6']) assert.ok(ids.includes(id), `release 模式應擋下 ${id}`);
+  for (const id of ['R3', 'R5']) assert.ok(ids.includes(id), `release 模式應擋下 ${id}`);
+  // C24 ADDENDUM-01：R6 只在 B8 原檔仍在時擋下（開發樹保留原檔＝擋下；乾淨 checkout 沒有＝通過），與 GATE22-05 相同規則
+  const b8 = ['assets/img/v2/phone-employee-home-390.jpg', 'assets/img/v2/zoom/phone-employee-home.jpg'].some((p) => fs.existsSync(path.join(ROOT, p)));
+  assert.equal(ids.includes('R6'), b8, `R6 應${b8 ? '' : '不'}擋下`);
   assert.ok(ids.every((id) => id.startsWith('R')), `G 項不應失敗：${ids.join(',')}`);
 });
 
