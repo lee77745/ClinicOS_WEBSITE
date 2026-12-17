@@ -3,13 +3,13 @@
   "interactive": {
     "name": "clinicos-interactive",
     "version": "0.1.0",
-    "commit": "e135b6bee796d9a2493b1df32ac77e976493ceaf",
+    "commit": "049fb77772f97b53d24677b2220f7c64d9c7dbf5",
     "dirty": false
   },
   "build": {
     "mode": "production",
     "viteMode": "clinic",
-    "builtAt": "2026-12-17T18:52:37.041Z",
+    "builtAt": "2026-12-17T19:55:54.828Z",
     "base": "./",
     "noindex": true,
     "debugHooks": "?debug=1 exposes read-only diagnostics only"
@@ -31,19 +31,19 @@
   ],
   "files": [
     {
-      "path": "assets/clinicApp-TCJCfK7G.js",
+      "path": "assets/clinicApp-DM_yzrq4.js",
       "bytes": 974683,
-      "sha256": "923bc889d9937fb4a35c4ad8f9daae8a146ff60504e46137b529add2aab9c09a"
+      "sha256": "8772365f6f31bfae47204de5882d09dc5249fd65ec3005d1157ce44b565c839e"
     },
     {
-      "path": "assets/index-BMnyhRod.css",
-      "bytes": 43314,
-      "sha256": "f0dac4ddebb09a07e895aaac417d841465bdff02ed857a1bb842b42676d1d57d"
+      "path": "assets/index-BN9NjDLP.css",
+      "bytes": 43607,
+      "sha256": "6dd5e300d56ed3d951f901c08f83adfa566a36739430b90bae5ccdddbec5709b"
     },
     {
-      "path": "assets/index-DDZDF99U.js",
+      "path": "assets/index-Bnf565lX.js",
       "bytes": 14587,
-      "sha256": "face5a78a4a72a9d164d8a0c3aa53d186302c9da043c12e150eb4f6c2b57e1ed"
+      "sha256": "169b30a06a686d25ccf97a32b43696f28892bffa3977d3bec8dc530034a6ef45"
     },
     {
       "path": "characters/consult/consult_full_idle.png",
@@ -113,7 +113,7 @@
     {
       "path": "index.html",
       "bytes": 1458,
-      "sha256": "281ffe48b38d2eb9ef005a4bf0d3815aaaee420e27d2e61370f2d23fc09d1754"
+      "sha256": "f8d0b756289ad06ec87f1e7d11fc019a213e7b0f0d58634a35cccb73955877f4"
     },
     {
       "path": "models/characters/reception-cast.glb",
