@@ -289,7 +289,7 @@ test('A4-GATE-01 Cookie／來源追溯制度指紋：R8 服務商證據與 Owner
   const p = gate.fingerprints(ROOT);
   assert.match(p.consent || '', /^[0-9A-F]{16}$/);
   const ev = JSON.parse(read('scripts/release-evidence.json')).items;
-  for (const id of ['R8-PROVIDER', 'R8-OWNER']) assert.equal(ev.find((i) => i.id === id).bind, 'consent', id);
+  for (const id of ['R8-PROVIDER-GA4', 'R8-PROVIDER-CLARITY', 'R8-OWNER']) assert.equal(ev.find((i) => i.id === id).bind, 'consent', id);   // C24 ADDENDUM-01：R8-PROVIDER 拆分
   const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'a4-fp-'));
   try {
     // C23 ADDENDUM-05：consent 指紋另含 url-guard.js（測試複製清單隨之增加，斷言不變）

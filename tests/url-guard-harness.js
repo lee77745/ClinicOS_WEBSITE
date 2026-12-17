@@ -34,4 +34,14 @@ function attachHistory(win, opts = {}) {
   return calls;
 }
 
-module.exports = { URL_GUARD_SRC, attachHistory };
+/**
+ * C24 ADDENDUM-01（OD-C24-02）：clarity.js 首發停用（CLARITY_LAUNCH = false）。既有測試要驗證「未來啟用時」的同意、網址與 referrer 行為，
+ * 只在測試記憶體中把開關改成 true；開關不存在就丟出例外（避免測試默默失效）。正式檔案不變。
+ */
+function clarityEnabledForTest(src) {
+  const off = 'var CLARITY_LAUNCH = false;';
+  if (!src.includes(off)) throw new Error('clarity.js 找不到首發停用開關');
+  return src.replace(off, 'var CLARITY_LAUNCH = true;');
+}
+
+module.exports = { URL_GUARD_SRC, attachHistory, clarityEnabledForTest };

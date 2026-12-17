@@ -70,7 +70,8 @@ test('PV-06 利用地區揭露服務（含 GA4），不宣稱只在新加坡處�
 
 test('PV-07 Cookie、Clarity 與 GA4 告知存在；不新增 Cookie 橫幅（P-11、P-12）；C22 OD-49 起有全站 privacy.html，表單告知仍保留', () => {
   const t = text(notice(read('contact.html')));
-  assert.match(t, /Cookie、瀏覽器儲存技術、Microsoft Clarity 及 Google Analytics 網站分析服務/);
+  // C24 ADDENDUM-01（OD-C24-02）：Clarity 首發停用 → 告知寫明「目前未啟用」；Cookie 與 GA4 揭露保留
+  assert.match(t, /Cookie、瀏覽器儲存技術及 Google Analytics 網站分析服務（Microsoft Clarity 目前未啟用）/);
   // 規格變更：C21 OD-47 只規劃 → C22 OD-49 核准獨立政策頁；全站政策不取代表單告知
   assert.ok(fs.existsSync(path.join(ROOT, 'privacy.html')), 'OD-49：全站隱私權政策頁');
   for (const f of FORMS) assert.match(read(f), /data-privacy-notice="c19"/, `${f} 表單告知仍在`);

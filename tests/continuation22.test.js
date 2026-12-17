@@ -113,7 +113,8 @@ test('PP-08 sitemap 本輪不變（政策頁靠頁尾入口；SEO Phase 2 未啟
 test('GATE22-01 真實清冊：沒有任何項目被預設為 PASS／NOT_APPLICABLE（只有 Owner 能填）', () => {
   /* C24 規格變更：Owner 於 C24 §0／§5 核准 C23 視覺（CF-UAT-01／02 PASS、C23_DESIGN_FREEZE APPROVED），只有 R9-UAT-C23 依此填 PASS，
      且必須綁 visual 指紋並填齊 Owner、日期、引用。其他項目仍不得預設放行。 */
-  const OWNER_APPROVED = { 'R9-UAT-C23': { appliesTo: '655EB31BA69E913A', date: '2026-12-18' } };
+  // C24 ADDENDUM-01：Owner 核准 OD-C24-02（V2 首發停用 Clarity）→ 只登錄「發布策略」，不代表 R8 其他項目通過
+  const OWNER_APPROVED = { 'R9-UAT-C23': { appliesTo: '655EB31BA69E913A', date: '2026-12-18', ref: /C24-MASTER/ }, 'R8-CLARITY-LAUNCH-STRATEGY': { appliesTo: 'V2 首發（clarity.js CLARITY_LAUNCH=false）', date: '2026-12-18', ref: /OD-C24-02/ } };
   for (const i of realItems()) {
     const ok = OWNER_APPROVED[i.id];
     if (ok) {
@@ -121,7 +122,7 @@ test('GATE22-01 真實清冊：沒有任何項目被預設為 PASS／NOT_APPLICA
       assert.equal(i.approvedBy, 'Owner', i.id);
       assert.equal(i.date, ok.date, i.id);
       assert.equal(i.appliesTo, ok.appliesTo, i.id);
-      assert.match(i.ref, /C24-MASTER/, i.id);
+      assert.match(i.ref, ok.ref, i.id);
       continue;
     }
     assert.ok(!['PASS', 'NOT_APPLICABLE'].includes(i.status), `${i.id} 不得預設放行`);
@@ -130,7 +131,7 @@ test('GATE22-01 真實清冊：沒有任何項目被預設為 PASS／NOT_APPLICA
   const ids = realItems().map((i) => i.id);
   for (const id of ['R2-UAT-VISUAL', 'R2-GA4-ADMIN', 'R2-CLARITY-ADMIN', 'R2-NOTIFY-TARGET', 'R2-NOTIFY-RECEIPT', 'R2-RETENTION-PRACTICE',
     // C23 規格變更：R8 拆為 PROVIDER／LEGAL／OWNER（技術條件改由 G13 自動檢查）；新增 R9
-    'R7-OWNER-APPROVAL', 'R7-EFFECTIVE-DATE', 'R8-PROVIDER', 'R8-LEGAL', 'R8-OWNER', 'R9-UAT-C23', 'R9-HOTFIX-INTEGRATION']) assert.ok(ids.includes(id), id);
+    'R7-OWNER-APPROVAL', 'R7-EFFECTIVE-DATE', 'R8-PROVIDER-GA4', 'R8-PROVIDER-CLARITY', 'R8-CLARITY-LAUNCH-STRATEGY', 'R8-INFRA-LOGS', 'R8-LEGAL', 'R8-OWNER', 'R9-UAT-C23', 'R9-HOTFIX-INTEGRATION']) assert.ok(ids.includes(id), id);
   const text = JSON.stringify(realItems()); // 只檢查項目本身；說明文字裡的「不放密碼」不算
   assert.doesNotMatch(text, /[A-Z]:\\\\|password|密碼|token|83037685/i, '清冊項目不得含路徑、憑證或公司識別資料');
 });
@@ -213,7 +214,7 @@ test('GATE22-07 合成情境：所有人工證據齊備（只用暫存 fixture�
     ev.done();
   }
   // C24：真實清冊只有 Owner 已核准的 R9-UAT-C23 為 PASS（見 GATE22-01）；其他項目未被 fixture 改動
-  assert.equal(realItems().filter((i) => i.id !== 'R9-UAT-C23').every((i) => i.status !== 'PASS'), true, '真實清冊未被改動');
+  assert.equal(realItems().filter((i) => !['R9-UAT-C23', 'R8-CLARITY-LAUNCH-STRATEGY'].includes(i.id)).every((i) => i.status !== 'PASS'), true, '真實清冊未被改動');
 });
 
 test('GATE22-08 內容改動後，綁定指紋的核准自動失效', async () => {

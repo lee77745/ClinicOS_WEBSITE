@@ -3,31 +3,31 @@
   "game": {
     "name": "clinicos-game",
     "version": "0.1.0",
-    "commit": "4eb94e72831dfb08c6e5db125d083e792eb65ea3",
+    "commit": "ce03d52ecc5f08a67a8dac8dad86236a4fbfb9cb",
     "dirty": false
   },
   "build": {
     "mode": "production",
-    "builtAt": "2026-12-17T16:54:31.460Z",
+    "builtAt": "2026-12-17T18:52:32.410Z",
     "base": "./",
     "debugDisabled": true,
     "noindex": true
   },
   "files": [
     {
-      "path": "assets/Game-ohraCYMe.js",
-      "bytes": 853017,
-      "sha256": "56eca2be4af076819af9c3f3a82be6479662b5bfc1fd7c503e407b41cb5727dc"
+      "path": "assets/Game-CvI14-NX.js",
+      "bytes": 853068,
+      "sha256": "124a233d51bc241fa470272c699c1d12649e3dba58e01bbba577d27194c8c777"
     },
     {
-      "path": "assets/index-Ddbcs1QN.js",
-      "bytes": 167786,
-      "sha256": "5028107e0e45754a03579f4aa67ac304f3e5587ac9c8639864d5b84404e6a783"
+      "path": "assets/index-CJkcqxnG.css",
+      "bytes": 61661,
+      "sha256": "ed83803cb4aba4b28f5c218f2945f46348abe8a9c94fc23d74d986913a9efcf1"
     },
     {
-      "path": "assets/index-DlMdslGd.css",
-      "bytes": 61025,
-      "sha256": "a538d217b4ae2f98d263ef30a8cd805d413a0dd4409cb68784183715b79845b5"
+      "path": "assets/index-DQoylUQU.js",
+      "bytes": 168471,
+      "sha256": "d89b36d9b8661554eff68641c1caca6318fa797bb1b110615f0b58c101ab8d2a"
     },
     {
       "path": "avatars/director_annoyed.png",
@@ -86,8 +86,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1422,
-      "sha256": "5e5a18c6e63de1b089baacd77c41e68b495cdb63ff7188505c1cbb5f000bb94b"
+      "bytes": 1448,
+      "sha256": "a61f71776baef8425b93c96508e655dcd3e0015eeca8f8fe92d1c0bb1c4ee561"
     }
   ]
 }

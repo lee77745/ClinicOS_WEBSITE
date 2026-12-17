@@ -22,10 +22,10 @@ delete process.env.SMTP_HOST;
 
 const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const { URL_GUARD_SRC, attachHistory } = require('./url-guard-harness.js');
+const { URL_GUARD_SRC, attachHistory, clarityEnabledForTest } = require('./url-guard-harness.js');
 const CONSENT_SRC = read('assets/js/consent.js');
 const GA4_SRC = read('assets/js/ga4.js');
-const CLARITY_SRC = read('assets/js/clarity.js');
+const CLARITY_SRC = clarityEnabledForTest(read('assets/js/clarity.js'));   // C24 ADDENDUM-01：首發停用；這裡以測試替身打開開關，驗證未來啟用時的行為（預設停用另由 continuation24a1 驗證）
 const SITE_SRC = read('assets/js/site.js');
 const ATTR_SRC = SITE_SRC.slice(SITE_SRC.indexOf('var V2_ATTR_FIRST'), SITE_SRC.indexOf("var lastSig = ''")) + '\nwindow.__attr = attribution;';
 const PAGES = ['index.html', 'day.html', 'day-to-day.html', 'trust.html', 'management.html', 'future.html', 'together.html', 'contact.html',
@@ -371,7 +371,7 @@ test('A5-GATE-01 consent 指紋涵蓋 url-guard.js（不另建 Gate）；改動�
   assert.match(src, /url-guard\.js 應同步載入 1 次/);
   assert.match(src, /未共用 url-guard\.js/);
   const ev = JSON.parse(read('scripts/release-evidence.json')).items;
-  for (const id of ['R8-PROVIDER', 'R8-OWNER']) assert.equal(ev.find((i) => i.id === id).bind, 'consent', id);
+  for (const id of ['R8-PROVIDER-GA4', 'R8-PROVIDER-CLARITY', 'R8-OWNER']) assert.equal(ev.find((i) => i.id === id).bind, 'consent', id);   // C24 ADDENDUM-01：R8-PROVIDER 拆為 GA4／Clarity
 });
 
 test('A5-PP-01 隱私權政策：說明網址整理、整理未完成不啟動、無法改變已送出的請求、Clarity referrer 條件；不過度宣稱', () => {

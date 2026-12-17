@@ -86,7 +86,12 @@
     close();
     if (was === 'granted') {
       clearAnalyticsCookies();
-      try { window.location.reload(); } catch (e) { /* 已停止後續事件 */ }
+      /* C24 ADDENDUM-01：GAME／3D 在 <html data-consent-reload="off"> 宣告不重新載入，避免撤回時遊戲與診所的進度被清空。
+         分析停止由 ga4.js 的 onChange 處理（Consent Mode 改為 denied＋官方停用旗標 ga-disable-*）；Clarity 首發停用。
+         官網原生頁維持撤回後重新載入。 */
+      var keep = false;
+      try { keep = document.documentElement.getAttribute('data-consent-reload') === 'off'; } catch (e) { keep = false; }
+      if (!keep) { try { window.location.reload(); } catch (e) { /* 已停止後續事件 */ } }
     }
   }
 
@@ -114,7 +119,7 @@
           '<p class="consent__desc">維持網站基本運作，例如記住您的 Cookie 選擇、避免表單重複計算、保存健檢作答進度。不包含任何分析服務。</p></div>' +
           '<span class="consent__always">一律啟用</span></div>' +
         '<div class="consent__row"><div><p class="consent__name"><label for="consent-analytics">網站分析</label></p>' +
-          '<p class="consent__desc">Google Analytics 與 Microsoft Clarity，用於網站流量統計、了解頁面使用情形及改善網站內容。預設關閉。</p></div>' +
+          '<p class="consent__desc">Google Analytics，用於網站流量統計、了解頁面使用情形及改善網站內容（Microsoft Clarity 目前未啟用）。預設關閉。</p></div>' +
           '<input class="consent__check" type="checkbox" id="consent-analytics" data-consent-analytics></div>' +
         '<button class="consent__btn" type="button" data-consent-save>儲存設定</button>' +
       '</div>' +

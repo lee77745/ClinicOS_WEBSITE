@@ -19,7 +19,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const same = (a, b, msg) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
 const CONSENT_SRC = read('assets/js/consent.js');
 const GA4_SRC = read('assets/js/ga4.js');
-const CLARITY_SRC = read('assets/js/clarity.js');
+const CLARITY_SRC = require('./url-guard-harness.js').clarityEnabledForTest(read('assets/js/clarity.js'));   // C24 ADDENDUM-01：首發停用；這裡以測試替身打開開關，驗證未來啟用時的行為（預設停用另由 continuation24a1 驗證）
 const { URL_GUARD_SRC, attachHistory } = require('./url-guard-harness.js');
 const PAGES = ['index.html', 'day.html', 'day-to-day.html', 'trust.html', 'management.html', 'future.html', 'contact.html',
   'together.html', 'system.html', 'clinic-checkup.html', 'security.html', 'privacy.html', 'intro/index.html'];
@@ -373,7 +373,7 @@ test('GATE23-01 G13 目前通過；R8／R9 在 release 模式擋下（缺人工�
   const release = runGate(ROOT, { mode: 'release' });
   for (const id of ['R8', 'R9']) assert.equal(release.results.find((r) => r.id === id).fail, true, id);
   const r8 = release.results.find((r) => r.id === 'R8').errors.join('\n');
-  for (const id of ['R8-PROVIDER', 'R8-LEGAL', 'R8-OWNER']) assert.match(r8, new RegExp(id));
+  for (const id of ['R8-PROVIDER-GA4', 'R8-INFRA-LOGS', 'R8-LEGAL', 'R8-OWNER']) assert.match(r8, new RegExp(id));   // C24 ADDENDUM-01：Clarity 首發停用 → R8-PROVIDER-CLARITY 不列入
 });
 
 test('GATE23-02 R9 視覺驗收綁定 density.css 指紋；所有證據齊備（暫存 fixture）時 R8／R9 放行', async () => {

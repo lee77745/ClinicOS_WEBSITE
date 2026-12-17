@@ -363,6 +363,75 @@ function gateGa4(root, files) {
   return { id: 'G11', name: `GA4 全站一份載入器（${pages.length} 個對外頁面，各 1 次；無 inline gtag）`, errors };
 }
 
+/* ---- C24 ADDENDUM-01 RC-C24-CLEAN-BUILD-001：素材引用完整性 ----
+   G14 PREVIEW_ASSET_INTEGRITY（預覽也檢查）：對外頁面、GAME／3D 入口頁與 assets/css 引用的本機檔案都存在（不得破圖、不得缺檔）。
+   R10 RELEASE_REFERENCE_INTEGRITY（只在 release 失敗）：同一批引用必須是 Git 已提交的檔案，且不是預覽限定素材
+   （Git checkout 用 git ls-files 判斷；非 Git 匯出目錄〔git archive〕只有已提交內容，以存在與否判斷）。
+   素材資格本身仍由 R5（預覽限定）、R6／G10（撤回素材）負責，這裡不重複。 */
+const REF_SKIP = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
+export function localReferences(root, files) {
+  const refs = [];
+  const add = (from, raw, base) => {
+    const v = String(raw || '').trim();
+    if (!v || REF_SKIP.test(v)) return;
+    const pathPart = v.split(/[?#]/)[0];
+    if (!pathPart) return;
+    let rel = pathPart.startsWith('/') ? pathPart.slice(1) : join(base, pathPart).split(sep).join('/');
+    if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+    if (!extname(rel)) return;   // 路由（例如 /products）由伺服器轉址，不是檔案
+    refs.push({ from, ref: v, file: rel.replace(/^\.\//, '') });
+  };
+  const pages = servedPages(files).concat(files.filter((f) => /^(game|clinic)\/index\.html$/.test(f)));
+  for (const f of pages) {
+    const src = readFileSync(join(root, f), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    const base = dirname(f);
+    for (const m of src.matchAll(/\s(?:src|href|data-zoom-src|poster)="([^"]*)"/g)) add(f, m[1], base);
+    for (const m of src.matchAll(/\ssrcset="([^"]*)"/g)) for (const part of m[1].split(',')) add(f, part.trim().split(/\s+/)[0], base);
+  }
+  for (const f of files.filter((x) => /^assets\/css\/.*\.css$/.test(x))) {
+    const src = readFileSync(join(root, f), 'utf8');
+    for (const m of src.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) add(f, m[1], dirname(f));
+  }
+  return refs;
+}
+function gateReferences(root, files) {
+  const refs = localReferences(root, files);
+  const missing = refs.filter((r) => !existsSync(join(root, r.file)));
+  const preview = [];
+  try { preview.push(...previewOnlyFiles(root, files)); } catch (e) { /* 由 R5 回報 */ }
+  let tracked = null;
+  if (existsSync(join(root, '.git'))) {
+    try { tracked = new Set(execFileSync('git', ['-C', root, '-c', 'core.quotepath=false', 'ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean)); } catch (e) { tracked = null; }
+  }
+  const uniq = (list) => [...new Map(list.map((r) => [r.file, r])).values()];
+  const g14 = uniq(missing).map((r) => `${r.from}：引用的檔案不存在 ${r.file}`);
+  const r10 = [];
+  for (const r of uniq(refs)) {
+    if (!existsSync(join(root, r.file))) r10.push(`${r.from}：引用的檔案不在發布樹 ${r.file}`);
+    else if (tracked && !tracked.has(r.file)) r10.push(`${r.from}：引用的檔案未提交（發布樹不會有） ${r.file}`);
+    else if (preview.includes(r.file)) r10.push(`${r.from}：引用預覽限定素材 ${r.file}`);
+  }
+  if (!tracked && existsSync(join(root, '.git'))) r10.unshift('無法讀取 Git 追蹤清單（fail-closed）');
+  return [
+    { id: 'G14', name: `素材引用完整（${uniq(refs).length} 個本機檔案引用都存在；PREVIEW_ASSET_INTEGRITY）`, errors: g14 },
+    { id: 'R10', name: '發布引用完整：所有引用都是已提交、非預覽限定的檔案（RELEASE_REFERENCE_INTEGRITY）', releaseOnly: true, errors: r10 },
+  ];
+}
+/** data-asset-use="preview-only" 圖片的所有檔案（src、srcset、data-zoom-src）。 */
+function previewOnlyFiles(root, files) {
+  const out = new Set();
+  for (const f of servedPages(files)) {
+    const src = readFileSync(join(root, f), 'utf8');
+    for (const m of src.matchAll(/<img\b[^>]*data-asset-use="preview-only"[^>]*>/g)) {
+      for (const a of m[0].matchAll(/(?:src|data-zoom-src|srcset)="([^"]+)"/g)) for (const p of a[1].split(',')) {
+        const v = p.trim().split(/\s+/)[0];
+        if (v && !REF_SKIP.test(v)) out.add(v.startsWith('/') ? v.slice(1) : join(dirname(f), v).split(sep).join('/'));
+      }
+    }
+  }
+  return [...out];
+}
+
 /* ---- R6 發布樹不得含撤回素材檔案（開發工作樹保留原檔屬預期，所以只在 release 模式失敗） ---- */
 function gateRetiredFiles(root) {
   let list = [];
@@ -473,8 +542,20 @@ export function evidenceProblem(item, prints) {
   if (item.bind && item.appliesTo !== prints[item.bind]) return `核准的版本（${item.appliesTo}）不是目前內容（${prints[item.bind]}），需重新核准`;
   return null;
 }
-function evidenceErrors(items, gate, prints) {
-  const list = items.filter((i) => i.gate === gate);
+/* C24 ADDENDUM-01：Clarity 發布開關（assets/js/clarity.js）。只有 CLARITY_LAUNCH === true 且守門判斷存在時才算啟用；
+   讀不到檔案或格式不對 → 視為 enabled=null（fail-closed：Clarity 服務商證據仍然必要）。 */
+export function clarityLaunch(root) {
+  const p = join(root, 'assets', 'js', 'clarity.js');
+  if (!existsSync(p)) return { enabled: null, guarded: false };
+  const src = readFileSync(p, 'utf8');
+  const m = src.match(/\bvar CLARITY_LAUNCH = (true|false);/);
+  const guardAt = src.indexOf('if (CLARITY_LAUNCH !== true) return;');
+  const guarded = !!m && guardAt > src.indexOf(m[0]) && guardAt < src.indexOf('PROJECT_ID');
+  return { enabled: m && guarded ? m[1] === 'true' : null, guarded };
+}
+/* requiredWhen：'clarity-enabled' 的項目只有在 Clarity 開啟（或無法確認關閉）時才是發布必要條件。 */
+function evidenceErrors(items, gate, prints, ctx = {}) {
+  const list = items.filter((i) => i.gate === gate).filter((i) => !(i.requiredWhen === 'clarity-enabled' && ctx.clarityEnabled === false));
   if (!list.length) return [`release-evidence.json 沒有 ${gate} 項目`];
   return list.flatMap((i) => { const p = evidenceProblem(i, prints); return p ? [`${i.id} ${i.title}：${p}`] : []; });
 }
@@ -563,6 +644,10 @@ function gateConsentTech(root, files) {
   return { id: 'G13', name: 'Cookie 事前同意、字型自行託管與全域排版標準（技術條件：載入順序、頁尾設定入口、無 Google Fonts、無 zoom／scale、版型屬性、告知含政策連結）', errors };
 }
 
+function clarityLaunchErrors(root) {
+  const c = clarityLaunch(root);
+  return c.enabled === null ? ['assets/js/clarity.js：找不到 Clarity 發布開關（var CLARITY_LAUNCH = true|false; 與其後的 fail-closed 守門），無法確認 Clarity 是否停用'] : [];
+}
 function gatePrivacyEvidence(root, files, items, prints) {
   const r2 = evidenceErrors(items, 'R2', prints);
   const r7 = [];
@@ -573,7 +658,7 @@ function gatePrivacyEvidence(root, files, items, prints) {
   return [
     { id: 'R2E', name: 'R2 個資人工證據（Owner 核准；缺證據不算通過）', releaseOnly: true, errors: r2 },
     { id: 'R7', name: '全站隱私權政策可正式發布（生效日期、GAME／3D 入口、Owner 核准最終版本）', releaseOnly: true, errors: r7 },
-    { id: 'R8', name: 'Cookie 同意制度（技術條件見 G13；服務商整合證據、法律適用性、Owner 最終核准）', releaseOnly: true, errors: evidenceErrors(items, 'R8', prints) },
+    { id: 'R8', name: 'Cookie 同意制度（技術條件見 G13；服務商整合證據、法律適用性、Owner 最終核准）', releaseOnly: true, errors: [...clarityLaunchErrors(root), ...evidenceErrors(items, 'R8', prints, { clarityEnabled: clarityLaunch(root).enabled })] },
     { id: 'R9', name: 'C23 Owner 視覺與 Cookie 驗收（綁視覺密度檔指紋）、正式安全 Hotfix 整合證據', releaseOnly: true, errors: evidenceErrors(items, 'R9', prints) },
   ];
 }
@@ -613,7 +698,7 @@ export function runGate(root = ROOT, opts = {}) {
   const results = [
     gatePrice(root, files), gateFree(root, files), gateBadges(root), gateTablet14(root, cfg), gateProse(root),
     gateGame(cfg, opts.game), gateClinic(cfg, opts.clinic), gateProgress(root, files), gateZoom(root),
-    gateRetired(root, files), gateGa4(root, files), gatePrivacyTech(root, files), gateConsentTech(root, files),
+    gateRetired(root, files), gateGa4(root, files), gatePrivacyTech(root, files), gateConsentTech(root, files), ...gateReferences(root, files),
     ...gateReleaseOnly(root, files), gateUnreleased(root, cfg, opts), gateBundles(root, files), gateRetiredFiles(root),
     ...evidence,
   ];

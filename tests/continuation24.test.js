@@ -23,7 +23,7 @@ const CONSENT_SRC = read('assets/js/consent.js');
 const GA4_SRC = read('assets/js/ga4.js');
 const FAKE = { email: 'c24.synthetic@example.invalid', phone: '0900000000' };
 const GTAG = 'script:https://www.googletagmanager.com/gtag/js?id=G-EVWRZJ0137';
-const APPS = { game: { commit: '4eb94e72831dfb08c6e5db125d083e792eb65ea3', key: 'game' }, clinic: { commit: '96f926d54845b303247efc0746e1fc58dd50cafc', key: 'interactive' } };
+const APPS = { game: { commit: 'ce03d52ecc5f08a67a8dac8dad86236a4fbfb9cb', key: 'game' }, clinic: { commit: 'e135b6bee796d9a2493b1df32ac77e976493ceaf', key: 'interactive' } };   /* C24 ADDENDUM-01 重建（原 4eb94e7／96f926d） */
 const bundles = (app) => fs.readdirSync(path.join(ROOT, app, 'assets')).filter((f) => f.endsWith('.js')).map((f) => read(`${app}/assets/${f}`)).join('\n');
 
 function storage() {

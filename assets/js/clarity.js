@@ -23,6 +23,14 @@
 (function () {
   'use strict';
 
+  /* C24 ADDENDUM-01 OD-C24-02（Owner 核准方案 A）：V2 首發停用 Microsoft Clarity，程式保留。
+     單一發布開關：只有 CLARITY_LAUNCH === true 才繼續（缺少、拼錯或任何其他值一律停用）。
+     停用時：不載入遠端程式、不建立 window.clarity、不設定 Cookie、不送事件、不預先連線。
+     不會因訪客同意、正式網域或 GA4 啟用而自動開啟。改為 true 前，必須完成 CLARITY_FUTURE_ENABLEMENT_CHECKLIST.md
+     （Owner 授權、服務商實際資料驗證、政策更新），並更新 release-evidence 的 R8-PROVIDER-CLARITY。 */
+  var CLARITY_LAUNCH = false;
+  if (CLARITY_LAUNCH !== true) return;
+
   var PROJECT_ID = 'yohi4nm3vo';
 
   /* 正式網域白名單。採白名單而非黑名單：沒列到的一律不追蹤，
