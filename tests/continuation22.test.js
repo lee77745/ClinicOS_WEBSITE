@@ -169,7 +169,13 @@ test('GATE22-04 Cookie 要求未確認 → R8 擋下；證據檔讀不到也擋�
 test('GATE22-05 B8 仍在發布樹、非乾淨 checkout → R6 擋下（沿用 C21）', async () => {
   const { runGate } = await gateMod();
   const r6 = runGate(ROOT, { mode: 'release' }).results.find((r) => r.id === 'R6');
-  assert.equal(r6.fail, true);
+  /* C24：開發工作樹仍保留 B8 原始檔（不刪除）→ R6 必須擋下；乾淨 checkout（c24\rc-checkout）沒有 B8 → R6 應通過。
+     兩種情況都檢查「R6 結果與 B8 是否存在完全一致」，不放寬。 */
+  const retired = JSON.parse(read('lib/retired-assets.json'));
+  const list = (Array.isArray(retired) ? retired : retired.paths || retired.files || []).map((x) => (typeof x === 'string' ? x : x.path));
+  assert.ok(list.length >= 2, '撤回素材清冊');
+  const present = list.some((p) => fs.existsSync(path.join(ROOT, p.replace(/^\//, ''))));
+  assert.equal(r6.fail, present, `B8 ${present ? '存在' : '不存在'}`);
 });
 
 test('GATE22-06 人工證據規則：狀態、Owner、日期、引用、適用版本、內容指紋', async () => {

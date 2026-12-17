@@ -76,8 +76,13 @@ test('TYPO-03 13 頁：typography.css 在 density 之後、consent 之前；<mai
     assert.match(html, new RegExp(`<main id="main" data-layout="${lay}"`), f);
   }
   assert.match(read('contact.html'), /<section class="st-form" id="start-form" data-layout="task"/);
-  // CRLF 檔案沒有混入裸 LF
-  for (const f of ['day-to-day.html', 'clinic-checkup.html']) assert.equal((read(f).match(/(?<!\r)\n/g) || []).length, 0, f);
+  // 換行一致：沒有 CRLF 與裸 LF 混用（C24：Windows 工作樹為 CRLF、Git 與乾淨 checkout／Linux 部署為 LF，兩者都合格）
+  for (const f of ['day-to-day.html', 'clinic-checkup.html']) {
+    const s = read(f);
+    const crlf = (s.match(/\r\n/g) || []).length;
+    const bare = (s.match(/(?<!\r)\n/g) || []).length;
+    assert.ok(crlf === 0 || bare === 0, `${f} 換行混用：CRLF ${crlf}、LF ${bare}`);
+  }
 });
 
 test('TYPO-04 禁止事項：無 zoom／scale、無 !important、無固定高度裁切、無全域 keep-all／nowrap；density.css 不再宣告字級（浮動入口例外）', () => {
