@@ -47,7 +47,7 @@ test('PP-02 政策內容：14 段、Owner 核准公司資訊、不公開地址�
   assert.doesNotMatch(html, /地址|路\d|號\d*樓|負責人/, '不得新增地址或負責人');
   // C24 FINAL RELEASE（OD-C24-DIRECT-RELEASE-001 §14）：生效日期依實際正式發布日期登錄
   assert.doesNotMatch(html, /data-pending-legal="effective-date"/);
-  assert.match(html, /生效日期：2026 年 12 月 18 日（官網 V2 正式發布日）/);
+  assert.match(html, /生效日期：2026 年 12 月 19 日（官網 V2 正式發布日）/);
 });
 
 test('PP-03 政策不宣稱未經驗證的事項', () => {
