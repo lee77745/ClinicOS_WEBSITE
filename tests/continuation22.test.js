@@ -45,8 +45,9 @@ test('PP-02 政策內容：14 段、Owner 核准公司資訊、不公開地址�
   }
   for (const t of ['恩傳有限公司', '83037685', 'clinicos@clinicos.com.tw', '02-2268-8833', 'https://lin.ee/sp5MbgH']) assert.ok(html.includes(t), t);
   assert.doesNotMatch(html, /地址|路\d|號\d*樓|負責人/, '不得新增地址或負責人');
-  assert.match(html, /data-pending-legal="effective-date"/);
-  assert.doesNotMatch(html, /生效日期：\s*\d{4}/, '不得自行填入生效日期');
+  // C24 FINAL RELEASE（OD-C24-DIRECT-RELEASE-001 §14）：生效日期依實際正式發布日期登錄
+  assert.doesNotMatch(html, /data-pending-legal="effective-date"/);
+  assert.match(html, /生效日期：2026 年 12 月 18 日（官網 V2 正式發布日）/);
 });
 
 test('PP-03 政策不宣稱未經驗證的事項', () => {
@@ -155,7 +156,7 @@ test('GATE22-03 R7：頁面存在但未經 Owner 核准、生效日期未定、G
   assert.equal(r7.fail, true);
   const joined = r7.errors.join('\n');
   assert.match(joined, /R7-OWNER-APPROVAL/);
-  assert.match(joined, /生效日期仍待確認/);
+  assert.doesNotMatch(joined, /生效日期仍待確認/);   // C24 FINAL RELEASE：生效日期已登錄；R7 仍因 Owner 證據擋下（OWNER_APPROVED_DEFERRED_AFTER_RELEASE 不視為通過）
   /* C24 規格變更：GAME／3D 已在原始碼加入隱私權政策與 Cookie 設定入口並重新建置 → 不再列為缺口；
      缺入口、順序錯誤的擋下情境改由 tests/continuation24.test.js 以暫存 fixture 驗證。 */
   assert.doesNotMatch(joined, /尚無隱私權政策入口|尚無 Cookie 設定入口|載入順序不正確/);
@@ -210,7 +211,7 @@ test('GATE22-07 合成情境：所有人工證據齊備（只用暫存 fixture�
     assert.equal(out.results.find((r) => r.id === 'R8').fail, false);
     const r7 = out.results.find((r) => r.id === 'R7');
     assert.ok(r7.errors.every((e) => !/R7-OWNER-APPROVAL|R7-EFFECTIVE-DATE/.test(e)), '人工項目已放行');
-    assert.equal(r7.fail, true, '生效日期標記與 GAME／3D 入口仍擋下');
+    assert.equal(r7.fail, false, 'C24 FINAL RELEASE：生效日期已登錄、GAME／3D 入口已具備，人工證據齊備時 R7 放行');
   } finally {
     ev.done();
   }

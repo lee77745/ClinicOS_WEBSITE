@@ -508,7 +508,8 @@
     var path = window.location.pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
     if (path !== '' && path !== '/index') return;            // 首頁才自動邀請
     // C23：Cookie 選擇尚未完成時不自動彈出，避免與同意橫幅重疊（做出選擇後的下一次造訪才邀請）
-    try { if (window.ClinicOSConsent && window.ClinicOSConsent.state() === 'unknown') return; } catch (e) { /* ignore */ }
+    // C24 FINAL RELEASE Owner D-10：面板不再主動顯示時，就沒有重疊問題 → 只在面板會主動顯示時才延後邀請
+    try { if (window.ClinicOSConsent && window.ClinicOSConsent.autoPrompt === true && window.ClinicOSConsent.state() === 'unknown') return; } catch (e) { /* ignore */ }
 
     var store = null;
     try {

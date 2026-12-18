@@ -102,3 +102,13 @@ test('A2-D7-01 site.js 廣告來源紀錄：GA4 與 Clarity 首發都停用時�
   assert.match(site, /state\(\) === 'granted'\) && analyticsLaunched\(\)/);
   assert.match(read('assets/js/clarity.js'), /window\.ClinicOSClarityLaunch = CLARITY_LAUNCH === true;[^\n]*\r?\n\s*if \(CLARITY_LAUNCH !== true\) return;/);
 });
+
+test('A2-D10-01 Owner D-10：首發不主動跳出 Cookie 面板（AUTO_PROMPT = false），頁尾入口保留；未顯示不等於同意；遊戲邀請只在面板會主動顯示時延後', () => {
+  const c = read('assets/js/consent.js');
+  assert.match(c, /var AUTO_PROMPT = false;/);
+  assert.match(c, /if \(AUTO_PROMPT === true && state\(\) === 'unknown'\) open\(false\);/);
+  assert.match(c, /closest\('\[data-consent-open\]'\)/);
+  assert.match(c, /autoPrompt: AUTO_PROMPT === true/);
+  assert.match(read('assets/js/site.js'), /ClinicOSConsent\.autoPrompt === true && window\.ClinicOSConsent\.state\(\) === 'unknown'\) return;/);
+  for (const f of ['index.html', 'contact.html', 'privacy.html']) assert.match(read(f), /data-consent-open/, `${f} 頁尾入口`);
+});

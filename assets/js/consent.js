@@ -20,6 +20,7 @@
 
   var KEY = 'clinicos_consent_v1';
   var POLICY = '2026-12-c23';                 // 政策或分析目的有重大變更時更新 → 重新詢問
+  var AUTO_PROMPT = false;                    // C24 FINAL RELEASE Owner D-10：首發不主動跳出（見 onReady）；只有字面 true 才主動顯示
   var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000; // 180 天（本機預覽初步設計值，待 Owner 定案）
   var STATES = { granted: 1, denied: 1 };
   var memory = null;                          // 瀏覽器儲存不可用時，只在本頁記住選擇
@@ -177,7 +178,10 @@
       open(true);
       root.querySelector('#consent-title').focus();
     });
-    if (state() === 'unknown') open(false);
+    /* C24 FINAL RELEASE Owner D-10：GA4、Clarity、廣告來源紀錄首發均停用，沒有需要事前同意的非必要功能 →
+       首次進站不主動顯示面板，只保留頁尾「Cookie 設定」入口；未顯示面板不代表同意（state 仍為 unknown）。
+       日後啟用任何需事前同意的功能時：AUTO_PROMPT 改回 true，並更新 POLICY 版本使既有選擇失效、重新取得同意。 */
+    if (AUTO_PROMPT === true && state() === 'unknown') open(false);
   }
 
   window.ClinicOSConsent = Object.freeze({
@@ -186,6 +190,7 @@
     deny: deny,
     open: function () { open(true); },
     onChange: function (fn) { if (typeof fn === 'function') listeners.push(fn); },
+    autoPrompt: AUTO_PROMPT === true,
     KEY: KEY,
     POLICY: POLICY,
     MAX_AGE_MS: MAX_AGE_MS,
