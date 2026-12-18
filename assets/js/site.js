@@ -63,8 +63,13 @@
   var attribution = (function () {
     var local = safeStore('localStorage');
     var session = safeStore('sessionStorage');
+    /* C24 ADDENDUM-02 Owner D-7：GA4 與 Clarity 首發都停用時，不再建立只依附於網站分析同意的廣告來源紀錄（§25 資料最小化）；
+       任一分析服務日後經 Owner 授權啟用（GA4_LAUNCH／CLARITY_LAUNCH = true）才恢復。 */
+    function analyticsLaunched() {
+      try { return !!((window.ClinicOSAnalytics && window.ClinicOSAnalytics.launch === true) || window.ClinicOSClarityLaunch === true); } catch (e) { return false; }
+    }
     function granted() {
-      try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted'); } catch (e) { return false; }
+      try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted') && analyticsLaunched(); } catch (e) { return false; }
     }
     /* 受控清冊在 ga4.js（伺服器端另有同一份清冊再驗證）；清冊不存在時不建立任何紀錄 */
     function ctl(key, value) {

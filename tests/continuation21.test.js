@@ -17,7 +17,8 @@ const ROOT = path.join(__dirname, '..');
 /* vm 內建立的陣列／物件與外部 realm 的原型不同：先轉成純 JSON 再比較 */
 const same = (a, b, msg) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const GA4_SRC = read('assets/js/ga4.js');
+/* C24 A2 Owner D-7：出貨值 GA4_LAUNCH = false（首發停用）；本檔驗證「啟用時」的既有保護（ON 分支），測試環境中把開關換成 true，斷言不變。OFF 分支見 continuation24a2.test.js。 */
+const GA4_SRC = read('assets/js/ga4.js').replace('var GA4_LAUNCH = false;', 'var GA4_LAUNCH = true;');
 const { URL_GUARD_SRC, attachHistory } = require('./url-guard-harness.js');
 const FORMS = ['contact.html', 'intro/index.html', 'clinic-checkup.html'];
 const SERVED = ['index.html', 'day.html', 'day-to-day.html', 'trust.html', 'management.html', 'future.html',
@@ -198,8 +199,8 @@ test('PN-01 告知：GA4 揭露、分析資料保存分開說明、資料最小�
   assert.equal(texts[1], texts[0]);
   assert.equal(texts[2], texts[0]);
   const t = texts[0];
-  // C24 ADDENDUM-01（OD-C24-02）：Clarity 首發停用 → 告知改為「目前未啟用」，GA4 揭露保留
-  assert.match(t, /Gmail 電子郵件服務及 Google Analytics 網站分析服務（Microsoft Clarity 網站分析服務目前未啟用）/);
+  // C24 ADDENDUM-02 Owner D-7：GA4 與 Clarity 首發都停用 → 第五點寫明兩者「目前均未啟用」
+  assert.match(t, /LINE 通訊服務及 Gmail 電子郵件服務（Google Analytics 與 Microsoft Clarity 網站分析服務目前均未啟用）/);
   assert.match(t, /網站使用分析資料依各分析服務之實際保存設定及適用規範處理，與聯絡表單資料之保存期間分別管理/);
   assert.match(t, /本網站採取資料最小化及遮罩措施，避免將聯絡表單所填寫的內容傳送至網站分析服務/);
   assert.doesNotMatch(t, /不會取得|完全匿名|不屬於個人資料|十四個月|14 ?個月/, '不得有絕對性或未證實的承諾');

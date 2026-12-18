@@ -98,7 +98,7 @@
   /* ---------------- 介面 ---------------- */
   var root = null;
   var lastFocus = null;
-  var TEXT = '我們使用必要的網站儲存技術維持網站功能，並在您同意後使用網站分析服務，以改善網站內容及使用體驗。您可以接受或拒絕非必要的分析服務，並隨時變更設定。';
+  var TEXT = '我們使用必要的網站儲存技術維持網站功能。網站分析服務（Google Analytics、Microsoft Clarity）目前均未啟用；日後若啟用，會先更新說明，並在您同意後才使用。您可以隨時檢視或變更設定。';
   var STATUS = { granted: '目前選擇：已接受網站分析服務。', denied: '目前選擇：已拒絕非必要的分析服務。', unknown: '您尚未選擇。' };
 
   function privacyHref() { return '/privacy.html#pp-cookie-title'; }
@@ -119,7 +119,7 @@
           '<p class="consent__desc">維持網站基本運作，例如記住您的 Cookie 選擇、避免表單重複計算、保存健檢作答進度。不包含任何分析服務。</p></div>' +
           '<span class="consent__always">一律啟用</span></div>' +
         '<div class="consent__row"><div><p class="consent__name"><label for="consent-analytics">網站分析</label></p>' +
-          '<p class="consent__desc">Google Analytics，用於網站流量統計、了解頁面使用情形及改善網站內容（Microsoft Clarity 目前未啟用）。預設關閉。</p></div>' +
+          '<p class="consent__desc">Google Analytics 與 Microsoft Clarity 目前均未啟用，接受此選項也不會載入任何分析服務；日後若啟用，會先更新隱私權政策並再次說明。預設關閉。</p></div>' +
           '<input class="consent__check" type="checkbox" id="consent-analytics" data-consent-analytics></div>' +
         '<button class="consent__btn" type="button" data-consent-save>儲存設定</button>' +
       '</div>' +

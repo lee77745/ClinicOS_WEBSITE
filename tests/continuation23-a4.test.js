@@ -34,7 +34,8 @@ const PAGES = ['index.html', 'day.html', 'day-to-day.html', 'trust.html', 'manag
   'system.html', 'intro/index.html', 'clinic-checkup.html', 'security.html', 'privacy.html'];
 const DAY = 24 * 60 * 60 * 1000;
 const CONSENT_SRC = read('assets/js/consent.js');
-const GA4_SRC = read('assets/js/ga4.js');
+/* C24 A2 Owner D-7：出貨值 GA4_LAUNCH = false（首發停用）；本檔驗證「啟用時」的既有保護（ON 分支），測試環境中把開關換成 true，斷言不變。OFF 分支見 continuation24a2.test.js。 */
+const GA4_SRC = read('assets/js/ga4.js').replace('var GA4_LAUNCH = false;', 'var GA4_LAUNCH = true;');
 const { URL_GUARD_SRC, attachHistory } = require('./url-guard-harness.js');
 const SITE_SRC = read('assets/js/site.js');
 /* site.js 只取「來源追溯」這一段（常數、safeStore、attribution），不載入整支（避免 DOM 依賴） */
@@ -325,7 +326,7 @@ test('A4-PP-02 三處表單告知相同，含 12 個月自聯繫結束起算、�
   });
   assert.equal(blocks[1], blocks[0]);
   assert.equal(blocks[2], blocks[0]);
-  for (const s of ['自諮詢或服務聯繫結束之日起保存十二個月', '另行記錄保存原因及期限', '個人資料告知同意與網站分析同意互相獨立', '最長保存 90 天']) assert.ok(blocks[0].includes(s), s);
+  for (const s of ['自諮詢或服務聯繫結束之日起保存十二個月', '另行記錄保存原因及期限', '個人資料告知同意與網站分析同意互相獨立', '不會建立廣告來源紀錄']) assert.ok(blocks[0].includes(s), s);   // C24 A2 Owner D-7：兩項分析服務首發停用，告知改為不建立來源紀錄（政策保留日後啟用時的 90 天規則）
 });
 
 /* ---------------- 版面修正（§4） ---------------- */

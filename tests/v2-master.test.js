@@ -204,7 +204,9 @@ test('R3 發布前檢查（preview 模式）全部通過；release 模式仍擋�
   const ids = release.results.filter((r) => r.fail).map((r) => r.id);
   // MOBILE-002 第四批之後占位已全部補齊（R1 通過）；預覽限定素材改由 R5 擋下
   // C21：Singapore 已確認，R2 不再因區域標記失敗（規格變更）；開發樹保留 B8 原檔，release 模式由 R6 擋下
-  for (const id of ['R3', 'R5']) assert.ok(ids.includes(id), `release 模式應擋下 ${id}`);
+  // C24 ADDENDUM-02：15 張產品素材已全部以正式版合成資料重拍並取代，R5 改為通過；R3 仍擋下（平板等未上線功能）
+  assert.ok(ids.includes('R3'), 'release 模式應擋下 R3');
+  assert.ok(!ids.includes('R5'), 'R5 已無預覽限定素材');
   // C24 ADDENDUM-01：R6 只在 B8 原檔仍在時擋下（開發樹保留原檔＝擋下；乾淨 checkout 沒有＝通過），與 GATE22-05 相同規則
   const b8 = ['assets/img/v2/phone-employee-home-390.jpg', 'assets/img/v2/zoom/phone-employee-home.jpg'].some((p) => fs.existsSync(path.join(ROOT, p)));
   assert.equal(ids.includes('R6'), b8, `R6 應${b8 ? '' : '不'}擋下`);
@@ -266,7 +268,7 @@ test('UAT-R2-003 手機版完整功能：M01–M22 每項一張卡（依內部�
   assert.match(sys, /id="panel-mobile"[^>]*data-feature-key="mobile"/);
   // 候選版權限行為與正式版不同的截圖（B2）只能作預覽：一定帶 preview-only 標記，正式發布由 R5 擋下
   const m10 = mobile.slice(mobile.indexOf('data-mfeature="M10"'), mobile.indexOf('</article>', mobile.indexOf('data-mfeature="M10"')));
-  assert.match(m10, /phone-images-390\.jpg"[^>]*data-asset-use="preview-only"/);
+  assert.doesNotMatch(m10, /phone-images-390\.jpg"[^>]*data-asset-use="preview-only"/);   // C24 A2：B2 已改為正式版實拍（合成照片）
 });
 
 test('UAT-R2-001 三端主要分類統一為電腦版、平板版、手機版；公開頁面不再用「桌機」', () => {

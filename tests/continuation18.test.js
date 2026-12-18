@@ -38,32 +38,32 @@ test('PC-02 已驗證的庫存管理保留（首頁描述、首頁內文、系�
   assert.match(read('intro/index.html'), /<h3 class="v2-feat__name">庫存管理<\/h3><p class="v2-feat__desc">品項、領用與盤點，用掉的東西也有人管。<\/p>/);
 });
 
-test('PS-01 公開頁面不再宣稱醫師電子簽署', () => {
-  const words = /醫師簽名|醫師簽署|醫師.{0,6}簽名|以本人身分|密碼簽名|紀錄鎖定/;
+test('PS-01 公開頁面不宣稱醫師簽署的法律效力（C24 A2 Owner D-4 取代 OD-16：只描述已驗證能力）', () => {
+  const words = /具(備|有)?法律效力|等同.{0,4}親筆|符合.{0,10}(電子簽章|法規)|以本人身分簽名|永久不可修改/;
   for (const f of PAGES) {
     const m = claimText(read(f)).match(words);
     assert.equal(m, null, `${f} 仍含「${m && m[0]}」`);
   }
 });
 
-test('PS-02 醫師治療紀錄（T11a）與顧客簽名相關功能保留', () => {
+test('PS-02 醫師治療紀錄（T11）採 D-4 已驗證文字，顧客簽名相關功能保留', () => {
   const sys = read('system.html');
-  assert.match(sys, /data-feature="T11">醫師治療紀錄<\/h4>\s*<p class="v2-feat__desc">醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。<\/p>/);
+  assert.match(sys, /data-feature="T11">醫師治療紀錄<\/h4>\s*<p class="v2-feat__desc">醫師在平板上完成治療紀錄後，以本人密碼確認醫師簽署；簽署後該版本改為唯讀，修改需建立修訂並重新簽署。<\/p>/);
   assert.match(sys, /data-feature="T04 T05">電子同意書與電子簽名<\/h4>/);
   assert.match(sys, /標註施作部位、治療紀錄、耗療簽名扣堂。/);
-  assert.match(read('day-to-day.html'), /data-feature="T11">醫師治療紀錄<\/h3>\s*<p class="v2-feat__desc">醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。<\/p>/);
+  assert.match(read('day-to-day.html'), /data-feature="T11">醫師治療紀錄<\/h3>\s*<p class="v2-feat__desc">醫師在平板上完成治療紀錄後，以本人密碼確認醫師簽署；簽署後該版本改為唯讀，修改需建立修訂並重新簽署。<\/p>/);
   assert.match(read('day-to-day.html'), /data-feature="T05">電子簽名<\/h3>/);
   assert.match(read('day.html'), /醫師在平板上的人體圖標註施作部位，留下治療紀錄。<\/span>/);
 });
 
-test('PS-03 顯示醫師簽署區的截圖 tab-doctor-record 只能作預覽（正式發布由 R5 擋下）', () => {
-  assert.match(read('system.html'), /tab-doctor-record-800\.jpg"[^>]*data-asset-use="preview-only"/);
+test('PS-03 tab-doctor-record 改為正式版實拍（含真實醫師簽署列，Owner D-2），不再是預覽限定', () => {
+  assert.doesNotMatch(read('system.html'), /tab-doctor-record-800\.jpg"[^>]*data-asset-use="preview-only"/);
 });
 
-test('PS-04 功能清冊 T11 說明不再描述醫師簽名，狀態值不變', () => {
+test('PS-04 功能清冊 T11 說明採 D-4 已驗證文字，狀態值不變', () => {
   const cfg = JSON.parse(read('scripts/feature-status.json'));
   const t11 = cfg.tablet14.items.find((it) => it.id === 'T11');
-  assert.ok(t11.desc.startsWith('醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。'));
+  assert.ok(t11.desc.startsWith('醫師在平板上完成治療紀錄後，以本人密碼確認醫師簽署；簽署後該版本改為唯讀，修改需建立修訂並重新簽署。'));
   assert.equal(t11.statusKey, 'tablet');
   assert.equal(cfg.features.tablet.status, 'uat');
   assert.equal(cfg.features['tablet.transfer'].status, 'dev');

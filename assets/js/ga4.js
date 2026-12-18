@@ -28,8 +28,9 @@
 
   /* C24 ADDENDUM-02 OD-C24-FAST-02：GA4 首發備援的單一發布開關。只有 GA4_LAUNCH === true 才可能載入 gtag.js；
      缺少、拼錯或任何其他值一律停用（不載入、不送 page_view 與事件、不設 Cookie、不預先連線；GAME／3D 共用本檔，不能繞過）。
-     目前維持 true：GA4 證據仍可在其他發布前置工作期間取得（§21）；若成為最後的關鍵路徑阻擋，改為 false 並同步政策（見 GA4_FUTURE_ENABLEMENT_CHECKLIST.md）。 */
-  var GA4_LAUNCH = true;
+     C24 ADDENDUM-02 Owner D-7（2026-12-18）：V2 首發直接停用 GA4（與 Clarity 一同停用），保留程式與日後啟用能力；
+     日後啟用須取得獨立 Owner 授權並完成 GA4_FUTURE_ENABLEMENT_CHECKLIST.md。 */
+  var GA4_LAUNCH = false;
 
   var MEASUREMENT_ID = 'G-EVWRZJ0137';
 
@@ -204,6 +205,7 @@
 
   window.ClinicOSAnalytics = Object.freeze({
     get enabled() { return active; },
+    launch: GA4_LAUNCH === true,
     event: event,
     sanitize: sanitize,
     cleanLocation: cleanLocation,

@@ -24,7 +24,8 @@ const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const { URL_GUARD_SRC, attachHistory, clarityEnabledForTest } = require('./url-guard-harness.js');
 const CONSENT_SRC = read('assets/js/consent.js');
-const GA4_SRC = read('assets/js/ga4.js');
+/* C24 A2 Owner D-7：出貨值 GA4_LAUNCH = false（首發停用）；本檔驗證「啟用時」的既有保護（ON 分支），測試環境中把開關換成 true，斷言不變。OFF 分支見 continuation24a2.test.js。 */
+const GA4_SRC = read('assets/js/ga4.js').replace('var GA4_LAUNCH = false;', 'var GA4_LAUNCH = true;');
 const CLARITY_SRC = clarityEnabledForTest(read('assets/js/clarity.js'));   // C24 ADDENDUM-01：首發停用；這裡以測試替身打開開關，驗證未來啟用時的行為（預設停用另由 continuation24a1 驗證）
 const SITE_SRC = read('assets/js/site.js');
 const ATTR_SRC = SITE_SRC.slice(SITE_SRC.indexOf('var V2_ATTR_FIRST'), SITE_SRC.indexOf("var lastSig = ''")) + '\nwindow.__attr = attribution;';

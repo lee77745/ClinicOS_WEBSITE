@@ -35,10 +35,10 @@ test('CF-T12-02 平板卡片數量與順序不變（12 張，T11 與 T12 各一�
     ['T01', 'T03', 'T04', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13', 'T14']);
 });
 
-test('CF-T11-01 醫師治療紀錄維持 OD-16 文字（不宣稱醫師簽名）', () => {
+test('CF-T11-01 醫師治療紀錄採 D-4 已驗證文字（不宣稱法律效力）', () => {
   const p = tabletPanel();
-  assert.match(p, /data-feature="T11">醫師治療紀錄<\/h4>\s*<p class="v2-feat__desc">醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。<\/p>/);
-  assert.doesNotMatch(plain(p.slice(p.indexOf('data-feature="T11"'), p.indexOf('data-feature="T12"'))), /簽名|簽署/);
+  assert.match(p, /data-feature="T11">醫師治療紀錄<\/h4>\s*<p class="v2-feat__desc">醫師在平板上完成治療紀錄後，以本人密碼確認醫師簽署；簽署後該版本改為唯讀，修改需建立修訂並重新簽署。<\/p>/);
+  assert.doesNotMatch(plain(p.slice(p.indexOf('data-feature="T11"'), p.indexOf('data-feature="T12"'))), /電子簽章|法律效力/);
 });
 
 test('CF-T12-03 day-to-day.html T12 同步更名；feature-status 清冊一致', () => {

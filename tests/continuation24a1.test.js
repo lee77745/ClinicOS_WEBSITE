@@ -92,7 +92,9 @@ test('A1-CL-04 R8：Clarity 停用時不要求 Clarity 服務商證據，但 GA4
   const t = r8.errors.join('\n');
   assert.equal(r8.fail, true);
   assert.doesNotMatch(t, /R8-PROVIDER-CLARITY/);
-  for (const id of ['R8-PROVIDER-GA4', 'R8-INFRA-LOGS', 'R8-LEGAL', 'R8-OWNER']) assert.match(t, new RegExp(id), id);
+  // C24 A2 Owner D-7：GA4 首發停用 → R8-PROVIDER-GA4 依 requiredWhen 不列入（見 A2-GA4-03／04）；日誌、法律、Owner 仍要求
+  assert.doesNotMatch(t, /R8-PROVIDER-GA4/);
+  for (const id of ['R8-INFRA-LOGS', 'R8-LEGAL', 'R8-OWNER']) assert.match(t, new RegExp(id), id);
   assert.doesNotMatch(t, /R8-CLARITY-LAUNCH-STRATEGY/);
   const ev = JSON.parse(read('scripts/release-evidence.json')).items;
   const c = ev.find((i) => i.id === 'R8-PROVIDER-CLARITY');
@@ -104,13 +106,13 @@ test('A1-POL-01 政策、三張表單告知、同意面板：Clarity 寫成「�
   const pp = read('privacy.html');
   assert.match(pp, /Microsoft Clarity 目前未啟用/);
   assert.doesNotMatch(pp, /並使用 Microsoft Clarity 了解頁面使用情形|本網站使用 Microsoft Clarity/);
-  assert.match(pp, /本網站使用 Google Analytics 進行網站流量統計/);
+  assert.match(pp, /Google Analytics 目前未啟用/);   // C24 A2 Owner D-7
+  assert.doesNotMatch(pp, /本網站使用 Google Analytics 進行網站流量統計/);
   const notice = (f) => (read(f).match(/<ul[^>]*data-privacy-notice="c19"[\s\S]*?<\/ul>/) || [''])[0].replace(/\s+/g, ' ');   // 各頁縮排不同：比較正規化後的內容（同 G12）
   const n0 = notice(FORMS[0]);
-  assert.match(n0, /Microsoft Clarity 網站分析服務目前未啟用/);
-  assert.match(n0, /Microsoft Clarity 目前未啟用/);
+  assert.match(n0, /Google Analytics 與 Microsoft Clarity 網站分析服務目前均未啟用/);   // C24 A2 Owner D-7
   for (const f of FORMS.slice(1)) assert.equal(notice(f), n0, f);
-  assert.match(read('assets/js/consent.js'), /Google Analytics，用於網站流量統計.*（Microsoft Clarity 目前未啟用）/);
+  assert.match(read('assets/js/consent.js'), /Google Analytics 與 Microsoft Clarity 目前均未啟用，接受此選項也不會載入任何分析服務/);   // C24 A2 Owner D-7
 });
 
 /* ---------------- RC-C24-CLEAN-BUILD-001 ---------------- */
@@ -120,9 +122,9 @@ test('A1-RC-01 G14／R10：引用不存在 → G14 擋；引用未提交或預�
   const out = runGate(ROOT, { mode: 'release' }).results;
   assert.equal(out.find((r) => r.id === 'G14').errors.length, 0);
   const r10 = out.find((r) => r.id === 'R10').errors;
-  // 預覽限定截圖 13 組＝26 檔（R5 同一批）；重建後尚未提交的 GAME／3D 建置檔也會被列出，提交後即消失
+  // C24 ADDENDUM-02：15 張產品素材全部以正式版合成資料重拍並提交 → 官網引用已無未提交或預覽限定檔（重建後尚未提交的 GAME／3D 建置檔仍會被列出）
   const site = r10.filter((e) => !/^(game|clinic)\/index\.html：/.test(e));
-  assert.equal(site.length, 26);
+  assert.equal(site.length, 0);
   for (const e of site) assert.match(e, /^system\.html：引用的檔案未提交（發布樹不會有） assets\/img\/v2\//);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c24a1-ref-'));
   try {

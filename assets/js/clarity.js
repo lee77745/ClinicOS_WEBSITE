@@ -29,6 +29,7 @@
      不會因訪客同意、正式網域或 GA4 啟用而自動開啟。改為 true 前，必須完成 CLARITY_FUTURE_ENABLEMENT_CHECKLIST.md
      （Owner 授權、服務商實際資料驗證、政策更新），並更新 release-evidence 的 R8-PROVIDER-CLARITY。 */
   var CLARITY_LAUNCH = false;
+  window.ClinicOSClarityLaunch = CLARITY_LAUNCH === true; // C24 A2 D-7：供 site.js 判斷是否仍有啟用中的分析服務（廣告來源紀錄）
   if (CLARITY_LAUNCH !== true) return;
 
   var PROJECT_ID = 'yohi4nm3vo';

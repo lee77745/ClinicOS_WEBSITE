@@ -5,7 +5,8 @@
   "history": [
     { "date": "2026-12-10", "basis": "ed032466", "note": "初版核對（R2-03）" },
     { "date": "2026-12-16", "basis": "d3f0a0e4", "evidence": "E:/Build/TASK-CLINICOS-WEBSITE-V2-MASTER-001/ELIGIBILITY_EVIDENCE_FROM_2.md（git 唯讀；48 列「是否實際驗證」都是否）", "note": "CONTINUATION-17：desktop、mobile、remote-sign 沿用 live；desktop.bonus 沿用 part（正式版仍有英文欄位 Calculation Lines／Confirm）；tablet 維持 uat＝EVIDENCE_PENDING（程式已在正式版、沒有功能開關，但新群組與新診所預設關閉、需權限設定，且沒有正式版畫面或 O-10 實機證據）；tablet.transfer 維持 dev（證據列為待確認）" },
-    { "date": "2026-12-16", "basis": "d3f0a0e4", "note": "CONTINUATION-18 OD-15／OD-16：只修正文案宣稱（庫存採購→庫存管理；T11 移除醫師簽名），狀態值不變" }
+    { "date": "2026-12-16", "basis": "d3f0a0e4", "note": "CONTINUATION-18 OD-15／OD-16：只修正文案宣稱（庫存採購→庫存管理；T11 移除醫師簽名），狀態值不變" },
+    { "date": "2026-12-18", "basis": "d3f0a0e4", "evidence": "E:/Build/TASK-CLINICOS-WEBSITE-V2-MASTER-001/C24_PRODUCT_FUNCTION_VERIFICATION_REPORT.md", "note": "C24 ADDENDUM-02 Owner D-1／D-4／D-5：C2 改用獎金設定中心畫面並同步說明；T11 醫師簽署與 T10 療程轉讓於正式版隔離環境實際操作驗證通過，文案只描述已驗證能力；狀態值不變（tablet 仍 uat、tablet.transfer 仍 dev，待平板整體證據與 GAME P07 同步）" }
   ],
   "labels": {
     "live": { "short": "已上線", "long": "已上線" },
@@ -39,8 +40,8 @@
       { "id": "T07", "name": "預約管理", "statusKey": "tablet", "matrix": "#5", "roles": "櫃檯、諮詢師", "desc": "今日預約清單、新增、修改、報到、取消，以及週與月總覽。", "system": "預約管理", "game": null, "threeD": "lobby", "screenshot": "tab-booking-800", "ad": "preview_only" },
       { "id": "T08", "name": "銷售結帳", "statusKey": "tablet", "matrix": "#7", "roles": "諮詢師、櫃檯、顧客", "desc": "平板開單、混合收款，顧客在電子銷售單上簽名；櫃檯確認收款後成立銷售單。", "system": "銷售結帳", "game": "P03", "threeD": "consult", "screenshot": "tab-checkout-800", "ad": "preview_only" },
       { "id": "T09", "name": "療程消耗", "statusKey": "tablet", "matrix": "#8", "roles": "護理與療程人員、顧客", "desc": "療程完成後建立耗療單，顧客簽名後立即扣除剩餘堂數。", "system": "療程消耗", "game": "P06", "threeD": "treatment", "screenshot": "tab-usage-800", "ad": "preview_only" },
-      { "id": "T10", "name": "療程轉讓", "statusKey": "tablet.transfer", "matrix": "#9", "roles": "櫃檯、顧客", "desc": "平板上建立療程轉讓單並由顧客簽署；平板版開發中，目前在桌機版異動作業完成。", "system": "療程轉讓", "game": "P07", "threeD": null, "screenshot": "tab-transfer-800", "ad": "not_allowed" },
-      { "id": "T11", "name": "醫師治療紀錄", "statusKey": "tablet", "matrix": "#14", "roles": "醫師", "desc": "醫師在平板上完成治療紀錄，紀錄保存在該顧客的資料中。（CONTINUATION-18 OD-16：醫師電子簽署 T11b 在正式版尚未啟用，不宣稱；截圖 tab-doctor-record 顯示醫師簽署區，改為預覽限定）", "system": "醫師治療紀錄", "game": "P05", "threeD": "doctor", "screenshot": "tab-doctor-record-800", "ad": "preview_only" },
+      { "id": "T10", "name": "療程轉讓", "statusKey": "tablet.transfer", "matrix": "#9", "roles": "櫃檯、顧客", "desc": "平板上建立療程轉讓單並由轉讓人簽署；同一診所、免費，簽署後立即完成轉讓，也可在桌機版異動作業完成。（C24 A2 Owner D-5：正式版實際操作驗證通過；狀態值待與平板整體及 GAME P07 一併調整）", "system": "療程轉讓", "game": "P07", "threeD": null, "screenshot": "tab-transfer-800", "ad": "not_allowed" },
+      { "id": "T11", "name": "醫師治療紀錄", "statusKey": "tablet", "matrix": "#14", "roles": "醫師", "desc": "醫師在平板上完成治療紀錄後，以本人密碼確認醫師簽署；簽署後該版本改為唯讀，修改需建立修訂並重新簽署。（C24 A2 Owner D-4：正式版 d3f0a0e4 隔離環境實際操作驗證：醫師密碼重驗簽署、保存與查閱、簽署後唯讀鎖定（伺服器拒絕寫入）、建立修訂需重新簽署、非醫師不可簽署；未取得法律專業確認前不宣稱特定電子簽章法律效力）", "system": "醫師治療紀錄", "game": "P05", "threeD": "doctor", "screenshot": "tab-doctor-record-800", "ad": "preview_only" },
       { "id": "T12", "name": "治療紀錄", "formerName": "人體部位標註（C23 FINAL-UAT-CLOSEOUT 依 Owner 確認更名）", "statusKey": "tablet", "matrix": "#16", "roles": "醫師、護理與療程人員", "desc": "於平板記錄療程施作部位及治療內容，並可透過人體圖（娃娃圖）進行部位標註，與電腦版共用治療紀錄。", "system": "治療紀錄", "game": "P05", "threeD": "doctor", "screenshot": "tab-body-chart-800", "ad": "preview_only" },
       { "id": "T13", "name": "電子文件管理", "statusKey": "tablet", "matrix": "#10", "roles": "櫃檯、諮詢師", "desc": "待簽署文件清單；從文件找顧客，或從顧客建立文件，再交給顧客簽署。", "system": "電子文件管理", "game": "P08", "threeD": null, "screenshot": null, "ad": "preview_only" },
       { "id": "T14", "name": "影像中心（唯讀）", "statusKey": "tablet", "matrix": "#15", "roles": "諮詢師、醫師", "desc": "搜尋顧客後瀏覽照片與術前術後比較；平板上只能瀏覽，不能新增、修改或刪除影像。", "system": "影像中心（唯讀）", "game": null, "threeD": "consult", "screenshot": "tab-media-800", "ad": "preview_only" }

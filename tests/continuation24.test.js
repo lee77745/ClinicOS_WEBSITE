@@ -20,7 +20,8 @@ const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const { URL_GUARD_SRC, attachHistory } = require('./url-guard-harness.js');
 const CONSENT_SRC = read('assets/js/consent.js');
-const GA4_SRC = read('assets/js/ga4.js');
+/* C24 A2 Owner D-7：出貨值 GA4_LAUNCH = false（首發停用）；本檔驗證「啟用時」的既有保護（ON 分支），測試環境中把開關換成 true，斷言不變。OFF 分支見 continuation24a2.test.js。 */
+const GA4_SRC = read('assets/js/ga4.js').replace('var GA4_LAUNCH = false;', 'var GA4_LAUNCH = true;');
 const FAKE = { email: 'c24.synthetic@example.invalid', phone: '0900000000' };
 const GTAG = 'script:https://www.googletagmanager.com/gtag/js?id=G-EVWRZJ0137';
 const APPS = { game: { commit: 'e123020a053f3084f0fc0bdb2b546d5db5b664d0', key: 'game' }, clinic: { commit: '049fb77772f97b53d24677b2220f7c64d9c7dbf5', key: 'interactive' } };   /* C24 ADDENDUM-01 重建（原 4eb94e7／96f926d；ADDENDUM-01 最終 e123020／049fb77） */
