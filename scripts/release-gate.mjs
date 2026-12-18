@@ -544,6 +544,15 @@ export function evidenceProblem(item, prints) {
 }
 /* C24 ADDENDUM-01：Clarity 發布開關（assets/js/clarity.js）。只有 CLARITY_LAUNCH === true 且守門判斷存在時才算啟用；
    讀不到檔案或格式不對 → 視為 enabled=null（fail-closed：Clarity 服務商證據仍然必要）。 */
+/* C24 ADDENDUM-02：GA4 發布開關（assets/js/ga4.js），規則同 clarityLaunch。 */
+export function ga4Launch(root) {
+  const p = join(root, 'assets', 'js', 'ga4.js');
+  if (!existsSync(p)) return { enabled: null, guarded: false };
+  const src = readFileSync(p, 'utf8');
+  const m = src.match(/\bvar GA4_LAUNCH = (true|false);/);
+  const guarded = !!m && /if \(GA4_LAUNCH !== true \|\| started/.test(src);
+  return { enabled: m && guarded ? m[1] === 'true' : null, guarded };
+}
 export function clarityLaunch(root) {
   const p = join(root, 'assets', 'js', 'clarity.js');
   if (!existsSync(p)) return { enabled: null, guarded: false };
@@ -555,7 +564,7 @@ export function clarityLaunch(root) {
 }
 /* requiredWhen：'clarity-enabled' 的項目只有在 Clarity 開啟（或無法確認關閉）時才是發布必要條件。 */
 function evidenceErrors(items, gate, prints, ctx = {}) {
-  const list = items.filter((i) => i.gate === gate).filter((i) => !(i.requiredWhen === 'clarity-enabled' && ctx.clarityEnabled === false));
+  const list = items.filter((i) => i.gate === gate).filter((i) => !(i.requiredWhen === 'clarity-enabled' && ctx.clarityEnabled === false) && !(i.requiredWhen === 'ga4-enabled' && ctx.ga4Enabled === false));
   if (!list.length) return [`release-evidence.json 沒有 ${gate} 項目`];
   return list.flatMap((i) => { const p = evidenceProblem(i, prints); return p ? [`${i.id} ${i.title}：${p}`] : []; });
 }
@@ -644,12 +653,15 @@ function gateConsentTech(root, files) {
   return { id: 'G13', name: 'Cookie 事前同意、字型自行託管與全域排版標準（技術條件：載入順序、頁尾設定入口、無 Google Fonts、無 zoom／scale、版型屬性、告知含政策連結）', errors };
 }
 
+function ga4LaunchErrors(root) {
+  return ga4Launch(root).enabled === null ? ['assets/js/ga4.js：找不到 GA4 發布開關（var GA4_LAUNCH = true|false; 與 start() 的 fail-closed 守門），無法確認 GA4 首發狀態'] : [];
+}
 function clarityLaunchErrors(root) {
   const c = clarityLaunch(root);
   return c.enabled === null ? ['assets/js/clarity.js：找不到 Clarity 發布開關（var CLARITY_LAUNCH = true|false; 與其後的 fail-closed 守門），無法確認 Clarity 是否停用'] : [];
 }
 function gatePrivacyEvidence(root, files, items, prints) {
-  const r2 = evidenceErrors(items, 'R2', prints);
+  const r2 = evidenceErrors(items, 'R2', prints, { ga4Enabled: ga4Launch(root).enabled });
   const r7 = [];
   const p = join(root, 'privacy.html');
   if (existsSync(p) && /data-pending-legal/.test(readFileSync(p, 'utf8'))) r7.push('privacy.html：生效日期仍待確認（data-pending-legal）');
@@ -658,7 +670,7 @@ function gatePrivacyEvidence(root, files, items, prints) {
   return [
     { id: 'R2E', name: 'R2 個資人工證據（Owner 核准；缺證據不算通過）', releaseOnly: true, errors: r2 },
     { id: 'R7', name: '全站隱私權政策可正式發布（生效日期、GAME／3D 入口、Owner 核准最終版本）', releaseOnly: true, errors: r7 },
-    { id: 'R8', name: 'Cookie 同意制度（技術條件見 G13；服務商整合證據、法律適用性、Owner 最終核准）', releaseOnly: true, errors: [...clarityLaunchErrors(root), ...evidenceErrors(items, 'R8', prints, { clarityEnabled: clarityLaunch(root).enabled })] },
+    { id: 'R8', name: 'Cookie 同意制度（技術條件見 G13；服務商整合證據、法律適用性、Owner 最終核准）', releaseOnly: true, errors: [...ga4LaunchErrors(root), ...clarityLaunchErrors(root), ...evidenceErrors(items, 'R8', prints, { clarityEnabled: clarityLaunch(root).enabled, ga4Enabled: ga4Launch(root).enabled })] },
     { id: 'R9', name: 'C23 Owner 視覺與 Cookie 驗收（綁視覺密度檔指紋）、正式安全 Hotfix 整合證據', releaseOnly: true, errors: evidenceErrors(items, 'R9', prints) },
   ];
 }

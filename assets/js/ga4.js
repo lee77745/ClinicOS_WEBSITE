@@ -26,6 +26,11 @@
 
   if (window.ClinicOSAnalytics) return;   // 重複引用：已初始化
 
+  /* C24 ADDENDUM-02 OD-C24-FAST-02：GA4 首發備援的單一發布開關。只有 GA4_LAUNCH === true 才可能載入 gtag.js；
+     缺少、拼錯或任何其他值一律停用（不載入、不送 page_view 與事件、不設 Cookie、不預先連線；GAME／3D 共用本檔，不能繞過）。
+     目前維持 true：GA4 證據仍可在其他發布前置工作期間取得（§21）；若成為最後的關鍵路徑阻擋，改為 false 並同步政策（見 GA4_FUTURE_ENABLEMENT_CHECKLIST.md）。 */
+  var GA4_LAUNCH = true;
+
   var MEASUREMENT_ID = 'G-EVWRZJ0137';
 
   /* 正式網域白名單：與 clarity.js 相同的兩個正式網域，但不含 Render 預設網域。
@@ -137,7 +142,7 @@
 
   /* C23 ADDENDUM-05 初始化順序：同意有效 → url-guard.js 已完成網址清理且目前網址符合規格 → 正式網域 → 才載入。 */
   function start() {
-    if (started || !hostAllowed || !consentGranted() || !urlSafe()) return;
+    if (GA4_LAUNCH !== true || started || !hostAllowed || !consentGranted() || !urlSafe()) return;
     started = true;
     var existing = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js"]');
     /* 頁面已有其他 gtag.js（例如誤把舊版 inline 片段帶回來）：不重複初始化，
