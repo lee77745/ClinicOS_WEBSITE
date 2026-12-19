@@ -431,6 +431,9 @@
   .v2-mcta.is-idle { opacity: 0; pointer-events: none; transform: translateY(6px); }
   .v2-mcta { transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
   body.is-locked .v2-mcta--bar { display: none; }
+  /* AD-LANDING-001：表單區在畫面上時，底部翻頁列與固定 CTA 讓開，不遮表單標籤與送出鈕（site.js v2-form-in-view） */
+  body.v2-form-in-view .v2-mcta--bar,
+  body.v2-form-in-view .mobile-chapter-pager { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 @media (max-width: 359px) {
   .v2-mcta--inline { padding: 0 12px; font-size: 0.8125rem; }

@@ -325,14 +325,62 @@
       submitBtn.textContent = on ? '正在送出…' : submitLabel;
     };
 
+    /* AD-LANDING-001：欄位就近中文錯誤提示（離開欄位、送出時）。電話規則與伺服器相同
+       （server.js PHONE_PATTERN＋至少 7 個數字），前端不會擋下伺服器會接受的號碼。 */
+    var PHONE_RULE = /^[+()\-.\s\d#]{7,30}$/;
+    var fieldLabel = function (el) {
+      var label = el.id ? contactForm.querySelector('label[for="' + el.id + '"]') : null;
+      return label ? label.textContent.replace(/[*＊]|（選填）/g, '').trim() : '此欄位';
+    };
+    var fieldMessage = function (el) {
+      if (el.name === 'website' || !el.willValidate) return '';   // honeypot never blocks a human
+      el.setCustomValidity('');                                   // 先清掉上一次的結果，再以原生規則與本規則重新判斷
+      if (el.type === 'checkbox') return el.required && !el.checked ? '請先閱讀並勾選個人資料蒐集告知。' : '';
+      var v = String(el.value || '').trim();
+      if (el.required && !v) return '請填寫' + fieldLabel(el) + '。';
+      if (el.name === 'phone' && v && (!PHONE_RULE.test(v) || (v.match(/\d/g) || []).length < 7)) {
+        return '請填寫可聯繫的電話號碼，例如 02\u20112268\u20118833 或 0912\u2011345\u2011678。';   // \u2011 不斷行連字號：範例號碼不被拆行
+      }
+      if (v && !el.checkValidity()) return el.type === 'email' ? 'Email 格式不正確，請確認或留空。' : '請確認' + fieldLabel(el) + '的內容。';
+      return '';
+    };
+    var showFieldError = function (el, msg) {
+      var id = (el.id || el.name) + '-error';
+      var node = document.getElementById(id);
+      if (!node && msg) {
+        node = document.createElement('p');
+        node.className = 'field__error';
+        node.id = id;
+        var anchor = el.type === 'checkbox' ? (el.closest('label') || el) : el;
+        anchor.parentNode.insertBefore(node, anchor.nextSibling);
+      }
+      if (node) { node.textContent = msg; node.hidden = !msg; }
+      var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== id; });
+      if (msg) { ids.push(id); el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+      el.setCustomValidity(msg);
+      return !msg;
+    };
+    var isControl = function (el) { return el && el.name && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && el.name !== 'website'; };
+    contactForm.addEventListener('focusout', function (e) {
+      if (isControl(e.target) && e.target.type !== 'checkbox') showFieldError(e.target, fieldMessage(e.target));
+    });
+    var recheck = function (e) {
+      var el = e.target;
+      if (isControl(el) && (el.type === 'checkbox' || el.getAttribute('aria-invalid') === 'true')) showFieldError(el, fieldMessage(el));
+    };
+    contactForm.addEventListener('input', recheck);
+    contactForm.addEventListener('change', recheck);
+
     var firstInvalid = function () {
       var controls = contactForm.querySelectorAll('input[name], select[name], textarea[name]');
+      var first = null;
       for (var i = 0; i < controls.length; i += 1) {
         var el = controls[i];
-        if (el.name === 'website') continue;            // honeypot never blocks a human
-        if (el.willValidate && !el.checkValidity()) return el;
+        if (!isControl(el)) continue;
+        if (!showFieldError(el, fieldMessage(el)) && !first) first = el;
       }
-      return null;
+      return first;
     };
 
     var collect = function () {
@@ -384,7 +432,7 @@
       if (invalid) {
         var msg = invalid.type === 'checkbox'
           ? ['請先閱讀並勾選個人資料蒐集告知。']
-          : ['請確認表單內容。', '標示 * 的欄位為必填，電話請填寫可聯繫的格式；Email 若有填寫也請確認格式。'];
+          : ['請確認表單內容：' + fieldLabel(invalid) + '尚未正確填寫。', '標示 * 的欄位為必填，電話請填寫可聯繫的格式；Email 若有填寫也請確認格式。'];
         showStatus(msg, true, false);
         invalid.focus();
         return;                                          // 前端驗證失敗：不送 API
@@ -501,11 +549,34 @@
        （不強行關閉選單）。
      - X、點遮罩、Esc、「先逛逛官網」都能關閉；關閉後焦點回到原位。
      - 沒有圖片、沒有輸入欄位；只送匿名的 Clarity 事件名稱。
+     - AD-LANDING-001：Facebook／Instagram 廣告進站（任何頁面）這次工作階段都不自動邀請，
+       讓首屏 CTA 直接可點；首頁「先自己看看」與浮動「互動體驗」的遊戲入口不變。
      Styles live in components.css (.game-invite).
      --------------------------------------------------------------- */
+  /* AD-LANDING-001：進站網址是否為 Meta（Facebook／Instagram）廣告。
+     url-guard.js 會在 site.js 之前把 utm_*／fbclid 從網址列移除，所以讀「這次導覽的原始網址」
+     （Navigation Timing 的 name 不受 history.replaceState 影響）；讀不到時退回目前網址。
+     只在記憶體判斷一次是／否，不保存、不送出任何參數值。
+     規則：utm_source 為 facebook／instagram（含 Meta 動態參數 fb／ig，大小寫不拘）或帶有 fbclid。 */
+  function isMetaAdLanding() {
+    var href = '';
+    try {
+      var nav = window.performance && window.performance.getEntriesByType && window.performance.getEntriesByType('navigation')[0];
+      if (nav && nav.name) href = String(nav.name);
+    } catch (e) { href = ''; }
+    if (!href) href = String(window.location.href || '');
+    var q = href.split('#')[0].split('?')[1] || '';
+    return /(?:^|&)fbclid=/.test(q) || /(?:^|&)utm_source=(?:facebook|instagram|fb|ig)(?:&|$)/i.test(q);
+  }
+
   (function gameInvite() {
     var KEY = 'clinicos_game_invite_v1';
+    var adLanding = isMetaAdLanding();
     var path = window.location.pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
+    if (adLanding) {                                          // 廣告進站：本工作階段不自動邀請（任何頁面都記錄）
+      try { window.sessionStorage.setItem(KEY, 'from-ad'); } catch (e) { /* 無法記錄：至少這一頁不彈出 */ }
+      return;
+    }
     if (path !== '' && path !== '/index') return;            // 首頁才自動邀請
     // C23：Cookie 選擇尚未完成時不自動彈出，避免與同意橫幅重疊（做出選擇後的下一次造訪才邀請）
     // C24 FINAL RELEASE Owner D-10：面板不再主動顯示時，就沒有重疊問題 → 只在面板會主動顯示時才延後邀請
@@ -970,6 +1041,20 @@
     };
     window.addEventListener('scroll', onScrollCheck, { passive: true });
     window.setTimeout(show, 3000);
+
+    /* AD-LANDING-001：往下捲動閱讀時收起啟動鈕，往上捲動或回到頁首附近再出現，
+       避免捲動時壓住內文；選單打開時不收。表單區在畫面上時整組隱藏（見 mobileCta 的 v2-form-in-view）。 */
+    var lastY = window.scrollY || 0;
+    var travel = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY || 0;
+      var d = y - lastY;
+      lastY = y;
+      if (!d) return;
+      travel = (d > 0) === (travel > 0) ? travel + d : d;   // 同方向累計，換方向重新計算
+      if (y < 120 || travel < -48) stack.classList.remove('is-scroll-hidden');
+      else if (travel > 24 && menu.hidden) stack.classList.add('is-scroll-hidden');
+    }, { passive: true });
   })();
 
   /* ---------------------------------------------------------------
@@ -1018,6 +1103,11 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) { cta.classList.toggle('is-idle', entry.isIntersecting); });
       }, { threshold: 0.15 }).observe(formEl);
+      /* AD-LANDING-001：表單區只要出現在畫面上，底部翻頁列／固定 CTA 與浮動「互動體驗」都讓開，
+         不遮表單標籤、欄位與送出鈕（components.css／v2.css 的 body.v2-form-in-view） */
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { document.body.classList.toggle('v2-form-in-view', entry.isIntersecting); });
+      }, { threshold: 0 }).observe(formEl);
     }
   })();
 

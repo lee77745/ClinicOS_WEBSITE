@@ -412,6 +412,9 @@ html body .field__textarea::placeholder { color: var(--c-text-mute); opacity: 1;
 html body .field__input[aria-invalid="true"],
 html body .field__select[aria-invalid="true"],
 html body .field__textarea[aria-invalid="true"] { border-color: #9B2C2C; border-width: 2px; }
+/* AD-LANDING-001：欄位就近錯誤提示（site.js 產生 p.field__error，以 aria-describedby 連結欄位） */
+html body .field__error { margin: 6px 0 0; font-size: var(--fs-label); line-height: 1.5; color: #9B2C2C; }
+html body .field__error[hidden] { display: none; }
 html body .v2-consent,
 html body .ck-lead .v2-consent {
   font-size: var(--fs-label);
