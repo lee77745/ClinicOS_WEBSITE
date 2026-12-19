@@ -37,7 +37,9 @@ const CONSENT_SRC = read('assets/js/consent.js');
 /* C24 A2 Owner D-7：出貨值 GA4_LAUNCH = false（首發停用）；本檔驗證「啟用時」的既有保護（ON 分支），測試環境中把開關換成 true，斷言不變。OFF 分支見 continuation24a2.test.js。 */
 const GA4_SRC = read('assets/js/ga4.js').replace('var GA4_LAUNCH = false;', 'var GA4_LAUNCH = true;');
 const { URL_GUARD_SRC, attachHistory } = require('./url-guard-harness.js');
-const SITE_SRC = read('assets/js/site.js');
+/* Owner 2026-12-19：出貨版維持 D-11（analyticsLaunched 固定 false，來源紀錄停用）；本檔驗證「啟用時」的既有保護，測試環境切回啟用分支 */
+const SITE_SRC = read('assets/js/site.js').replace(/return false;(\r?\n\s*\}\r?\n\s*function granted\(\))/, "return !!((window.ClinicOSAnalytics && window.ClinicOSAnalytics.launch === true) || window.ClinicOSClarityLaunch === true);$1");
+if (!/ClinicOSAnalytics\.launch === true\) \|\| window\.ClinicOSClarityLaunch/.test(SITE_SRC)) throw new Error('attribution ON-branch patch did not apply');
 /* site.js 只取「來源追溯」這一段（常數、safeStore、attribution），不載入整支（避免 DOM 依賴） */
 const ATTR_SRC = SITE_SRC.slice(SITE_SRC.indexOf("var V2_ATTR_FIRST"), SITE_SRC.indexOf("var lastSig = ''")) + '\nwindow.__attr = attribution;';
 
@@ -50,7 +52,7 @@ function env({ href = 'https://clinicos.com.tw/intro/', consent, local, session 
   const u = new URL(href);
   const reloads = [];
   const ls = local || storage();
-  if (consent) ls.setItem('clinicos_consent_v1', JSON.stringify({ v: 1, policy: '2026-12-c23', analytics: consent, ts: Date.now() }));
+  if (consent) ls.setItem('clinicos_consent_v1', JSON.stringify({ v: 1, policy: '2026-12-v2ga4', analytics: consent, ts: Date.now() }));
   const win = {
     location: { hostname: u.hostname, href: u.href, pathname: u.pathname, search: u.search, reload: () => reloads.push(1) },
     localStorage: ls,
@@ -157,7 +159,7 @@ test('A4-ATTR-06 同意當下（ADDENDUM-05 規格變更）：從 unknown 到站
 });
 
 test('A4-ATTR-07 同意紀錄到期（180 天）或政策版本變更 → 視為 unknown，來源紀錄一併清除', () => {
-  for (const c of [{ v: 1, policy: '2026-12-c23', analytics: 'granted', ts: Date.now() - 181 * DAY }, { v: 1, policy: 'old', analytics: 'granted', ts: Date.now() }]) {
+  for (const c of [{ v: 1, policy: '2026-12-v2ga4', analytics: 'granted', ts: Date.now() - 181 * DAY }, { v: 1, policy: 'old', analytics: 'granted', ts: Date.now() }]) {
     const local = storage({ clinicos_consent_v1: JSON.stringify(c), clinicos_attr_first_v1: v2rec() });
     const e = env({ href: AD, local });
     assert.equal(e.win.ClinicOSConsent.state(), 'unknown');
@@ -326,7 +328,7 @@ test('A4-PP-02 三處表單告知相同，含 12 個月自聯繫結束起算、�
   });
   assert.equal(blocks[1], blocks[0]);
   assert.equal(blocks[2], blocks[0]);
-  for (const s of ['自諮詢或服務聯繫結束之日起保存十二個月', '另行記錄保存原因及期限', '個人資料告知同意與網站分析同意互相獨立', '不會建立廣告來源紀錄']) assert.ok(blocks[0].includes(s), s);   // C24 A2 Owner D-7：兩項分析服務首發停用，告知改為不建立來源紀錄（政策保留日後啟用時的 90 天規則）
+  for (const s of ['自諮詢或服務聯繫結束之日起保存十二個月', '另行記錄保存原因及期限', '個人資料告知同意與網站分析同意互相獨立', '不建立廣告來源紀錄']) assert.ok(blocks[0].includes(s), s);   // Owner 2026-12-19：GA4 啟用，來源紀錄仍停用（D-11；政策保留日後啟用時的 90 天規則）
 });
 
 /* ---------------- 版面修正（§4） ---------------- */

@@ -147,7 +147,7 @@ test('GATE22-02 R2 技術條件通過但人工證據缺少 → preview 通過、
   const r2e = release.results.find((r) => r.id === 'R2E');
   assert.equal(r2e.fail, true);
   assert.ok(r2e.errors.length > 0);
-  assert.ok(!r2e.errors.some((e) => e.startsWith('R2-GA4-ADMIN')), 'C24 A2 Owner D-7：GA4 首發停用，R2-GA4-ADMIN 依 requiredWhen 不列入');
+  assert.ok(r2e.errors.some((e) => e.startsWith('R2-GA4-ADMIN')), 'Owner 2026-12-19：GA4 啟用，R2-GA4-ADMIN 依 requiredWhen 恢復為必要');
 });
 
 test('GATE22-03 R7：頁面存在但未經 Owner 核准、生效日期未定、GAME／3D 無入口 → 擋下', async () => {

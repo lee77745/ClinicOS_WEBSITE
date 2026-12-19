@@ -19,8 +19,8 @@
   if (window.ClinicOSConsent) return;
 
   var KEY = 'clinicos_consent_v1';
-  var POLICY = '2026-12-c23';                 // 政策或分析目的有重大變更時更新 → 重新詢問
-  var AUTO_PROMPT = false;                    // C24 FINAL RELEASE Owner D-10：首發不主動跳出（見 onReady）；只有字面 true 才主動顯示
+  var POLICY = '2026-12-v2ga4';                 // 政策或分析目的有重大變更時更新 → 重新詢問
+  var AUTO_PROMPT = true;                     // Owner 2026-12-19：GA4 啟用，首次進站詢問（取代 D-10）；只有字面 true 才主動顯示
   var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000; // 180 天（本機預覽初步設計值，待 Owner 定案）
   var STATES = { granted: 1, denied: 1 };
   var memory = null;                          // 瀏覽器儲存不可用時，只在本頁記住選擇
@@ -99,7 +99,7 @@
   /* ---------------- 介面 ---------------- */
   var root = null;
   var lastFocus = null;
-  var TEXT = '我們使用必要的網站儲存技術維持網站功能。網站分析服務（Google Analytics、Microsoft Clarity）目前均未啟用；日後若啟用，會先更新說明，並在您同意後才使用。您可以隨時檢視或變更設定。';
+  var TEXT = '我們使用必要的網站儲存技術維持網站功能。經您同意後，本網站會使用 Google Analytics 統計網站流量（Microsoft Clarity 目前未啟用）。您可以隨時檢視或變更設定。';
   var STATUS = { granted: '目前選擇：已接受網站分析服務。', denied: '目前選擇：已拒絕非必要的分析服務。', unknown: '您尚未選擇。' };
 
   function privacyHref() { return '/privacy.html#pp-cookie-title'; }
@@ -120,7 +120,7 @@
           '<p class="consent__desc">維持網站基本運作，例如記住您的 Cookie 選擇、避免表單重複計算、保存健檢作答進度。不包含任何分析服務。</p></div>' +
           '<span class="consent__always">一律啟用</span></div>' +
         '<div class="consent__row"><div><p class="consent__name"><label for="consent-analytics">網站分析</label></p>' +
-          '<p class="consent__desc">Google Analytics 與 Microsoft Clarity 目前均未啟用，接受此選項也不會載入任何分析服務；日後若啟用，會先更新隱私權政策並再次說明。預設關閉。</p></div>' +
+          '<p class="consent__desc">接受後，本網站會載入 Google Analytics 統計網站流量（不含表單內容）；Microsoft Clarity 目前未啟用。預設關閉。</p></div>' +
           '<input class="consent__check" type="checkbox" id="consent-analytics" data-consent-analytics></div>' +
         '<button class="consent__btn" type="button" data-consent-save>儲存設定</button>' +
       '</div>' +

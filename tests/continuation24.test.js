@@ -32,7 +32,7 @@ function storage() {
   return { map, getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) };
 }
 /** 應用程式頁面：index.html 的順序 consent.js → url-guard.js → ga4.js（GAME／3D 不載入 clarity.js、site.js）。 */
-function appPage({ href, consent, policy = '2026-12-c23' }) {
+function appPage({ href, consent, policy = '2026-12-v2ga4' }) {
   const u = new URL(href);
   const log = [];
   const ls = storage();

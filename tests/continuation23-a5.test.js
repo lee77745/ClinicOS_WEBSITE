@@ -27,7 +27,9 @@ const CONSENT_SRC = read('assets/js/consent.js');
 /* C24 A2 Owner D-7：出貨值 GA4_LAUNCH = false（首發停用）；本檔驗證「啟用時」的既有保護（ON 分支），測試環境中把開關換成 true，斷言不變。OFF 分支見 continuation24a2.test.js。 */
 const GA4_SRC = read('assets/js/ga4.js').replace('var GA4_LAUNCH = false;', 'var GA4_LAUNCH = true;');
 const CLARITY_SRC = clarityEnabledForTest(read('assets/js/clarity.js'));   // C24 ADDENDUM-01：首發停用；這裡以測試替身打開開關，驗證未來啟用時的行為（預設停用另由 continuation24a1 驗證）
-const SITE_SRC = read('assets/js/site.js');
+/* Owner 2026-12-19：出貨版維持 D-11（analyticsLaunched 固定 false，來源紀錄停用）；本檔驗證「啟用時」的既有保護，測試環境切回啟用分支 */
+const SITE_SRC = read('assets/js/site.js').replace(/return false;(\r?\n\s*\}\r?\n\s*function granted\(\))/, "return !!((window.ClinicOSAnalytics && window.ClinicOSAnalytics.launch === true) || window.ClinicOSClarityLaunch === true);$1");
+if (!/ClinicOSAnalytics\.launch === true\) \|\| window\.ClinicOSClarityLaunch/.test(SITE_SRC)) throw new Error('attribution ON-branch patch did not apply');
 const ATTR_SRC = SITE_SRC.slice(SITE_SRC.indexOf('var V2_ATTR_FIRST'), SITE_SRC.indexOf("var lastSig = ''")) + '\nwindow.__attr = attribution;';
 const PAGES = ['index.html', 'day.html', 'day-to-day.html', 'trust.html', 'management.html', 'future.html', 'together.html', 'contact.html',
   'system.html', 'intro/index.html', 'clinic-checkup.html', 'security.html', 'privacy.html'];
@@ -43,7 +45,7 @@ function storage(initial) {
   return { map, getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) };
 }
 /** 頁面順序：consent.js → url-guard.js → ga4.js → clarity.js →（defer）site.js 來源追溯段落。log 記錄 replaceState 與外部腳本插入的先後。 */
-function page({ href = 'https://clinicos.com.tw/', consent, ts = Date.now(), policy = '2026-12-c23', local, session, referrer = '', history = {}, scripts = ['consent', 'guard', 'ga4', 'clarity', 'attr'] } = {}) {
+function page({ href = 'https://clinicos.com.tw/', consent, ts = Date.now(), policy = '2026-12-v2ga4', local, session, referrer = '', history = {}, scripts = ['consent', 'guard', 'ga4', 'clarity', 'attr'] } = {}) {
   const u = new URL(href);
   const log = [];
   const listeners = {};

@@ -72,7 +72,8 @@ test('PV-07 Cookie、Clarity 與 GA4 告知存在；不新增 Cookie 橫幅（P-
   const t = text(notice(read('contact.html')));
   // C24 ADDENDUM-02 Owner D-7：GA4 與 Clarity 首發都停用 → 告知寫明兩者「目前均未啟用」；必要 Cookie 與日後啟用條件保留
   assert.match(t, /必要的 Cookie 及瀏覽器儲存技術維持網站運作/);
-  assert.match(t, /Google Analytics 與 Microsoft Clarity 網站分析服務目前均未啟用/);
+  // Owner 2026-12-19：GA4 啟用（僅同意後），Clarity 仍未啟用
+  assert.match(t, /本網站使用 Google Analytics 網站分析服務，僅在您同意後啟用（Microsoft Clarity 目前未啟用）/);
   // 規格變更：C21 OD-47 只規劃 → C22 OD-49 核准獨立政策頁；全站政策不取代表單告知
   assert.ok(fs.existsSync(path.join(ROOT, 'privacy.html')), 'OD-49：全站隱私權政策頁');
   for (const f of FORMS) assert.match(read(f), /data-privacy-notice="c19"/, `${f} 表單告知仍在`);

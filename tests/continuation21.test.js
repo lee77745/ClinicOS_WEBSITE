@@ -200,7 +200,8 @@ test('PN-01 告知：GA4 揭露、分析資料保存分開說明、資料最小�
   assert.equal(texts[2], texts[0]);
   const t = texts[0];
   // C24 ADDENDUM-02 Owner D-7：GA4 與 Clarity 首發都停用 → 第五點寫明兩者「目前均未啟用」
-  assert.match(t, /LINE 通訊服務及 Gmail 電子郵件服務（Google Analytics 與 Microsoft Clarity 網站分析服務目前均未啟用）/);
+  // Owner 2026-12-19：GA4 啟用（僅同意後），Clarity 仍未啟用
+  assert.match(t, /LINE 通訊服務及 Gmail 電子郵件服務（Google Analytics 網站分析服務僅在您同意後使用；Microsoft Clarity 目前未啟用）/);
   assert.match(t, /網站使用分析資料依各分析服務之實際保存設定及適用規範處理，與聯絡表單資料之保存期間分別管理/);
   assert.match(t, /本網站採取資料最小化及遮罩措施，避免將聯絡表單所填寫的內容傳送至網站分析服務/);
   assert.doesNotMatch(t, /不會取得|完全匿名|不屬於個人資料|十四個月|14 ?個月/, '不得有絕對性或未證實的承諾');

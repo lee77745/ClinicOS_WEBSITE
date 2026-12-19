@@ -30,7 +30,8 @@
      缺少、拼錯或任何其他值一律停用（不載入、不送 page_view 與事件、不設 Cookie、不預先連線；GAME／3D 共用本檔，不能繞過）。
      C24 ADDENDUM-02 Owner D-7（2026-12-18）：V2 首發直接停用 GA4（與 Clarity 一同停用），保留程式與日後啟用能力；
      日後啟用須取得獨立 Owner 授權並完成 GA4_FUTURE_ENABLEMENT_CHECKLIST.md。 */
-  var GA4_LAUNCH = false;
+  /* Owner 2026-12-19：正式啟用 GA4（與 AD-LANDING-001 同批部署）；同意機制不變，首次進站詢問（consent.js AUTO_PROMPT）。 */
+  var GA4_LAUNCH = true;
 
   var MEASUREMENT_ID = 'G-EVWRZJ0137';
 

@@ -66,7 +66,8 @@
     /* C24 ADDENDUM-02 Owner D-7：GA4 與 Clarity 首發都停用時，不再建立只依附於網站分析同意的廣告來源紀錄（§25 資料最小化）；
        任一分析服務日後經 Owner 授權啟用（GA4_LAUNCH／CLARITY_LAUNCH = true）才恢復。 */
     function analyticsLaunched() {
-      try { return !!((window.ClinicOSAnalytics && window.ClinicOSAnalytics.launch === true) || window.ClinicOSClarityLaunch === true); } catch (e) { return false; }
+      /* Owner 2026-12-19（維持 D-11）：GA4 啟用後，廣告來源紀錄仍停用，不隨分析服務恢復；日後恢復需另行授權。 */
+      return false;
     }
     function granted() {
       try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted') && analyticsLaunched(); } catch (e) { return false; }

@@ -28,7 +28,7 @@ const bundles = (app) => fs.readdirSync(path.join(ROOT, app, 'assets')).filter((
 /** 正式網域、已同意、網址已清理：只差 Clarity 開關。回傳插入的外部程式與 window.clarity。 */
 function runClarity(src) {
   const inserted = [];
-  const ls = new Map([['clinicos_consent_v1', JSON.stringify({ v: 1, policy: '2026-12-c23', analytics: 'granted', ts: Date.now() })]]);
+  const ls = new Map([['clinicos_consent_v1', JSON.stringify({ v: 1, policy: '2026-12-v2ga4', analytics: 'granted', ts: Date.now() })]]);
   const win = {
     location: { hostname: 'clinicos.com.tw', href: 'https://clinicos.com.tw/', pathname: '/', search: '', hash: '', reload() {} },
     localStorage: { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) },
@@ -92,8 +92,8 @@ test('A1-CL-04 R8：Clarity 停用時不要求 Clarity 服務商證據，但 GA4
   const t = r8.errors.join('\n');
   assert.equal(r8.fail, true);
   assert.doesNotMatch(t, /R8-PROVIDER-CLARITY/);
-  // C24 A2 Owner D-7：GA4 首發停用 → R8-PROVIDER-GA4 依 requiredWhen 不列入（見 A2-GA4-03／04）；日誌、法律、Owner 仍要求
-  assert.doesNotMatch(t, /R8-PROVIDER-GA4/);
+  // Owner 2026-12-19：GA4 啟用 → R8-PROVIDER-GA4 依 requiredWhen 恢復為必要（見 A2-GA4-03／04）；日誌、法律、Owner 仍要求
+  assert.match(t, /R8-PROVIDER-GA4/);
   for (const id of ['R8-INFRA-LOGS', 'R8-LEGAL', 'R8-OWNER']) assert.match(t, new RegExp(id), id);
   assert.doesNotMatch(t, /R8-CLARITY-LAUNCH-STRATEGY/);
   const ev = JSON.parse(read('scripts/release-evidence.json')).items;
@@ -106,13 +106,14 @@ test('A1-POL-01 政策、三張表單告知、同意面板：Clarity 寫成「�
   const pp = read('privacy.html');
   assert.match(pp, /Microsoft Clarity 目前未啟用/);
   assert.doesNotMatch(pp, /並使用 Microsoft Clarity 了解頁面使用情形|本網站使用 Microsoft Clarity/);
-  assert.match(pp, /Google Analytics 目前未啟用/);   // C24 A2 Owner D-7
-  assert.doesNotMatch(pp, /本網站使用 Google Analytics 進行網站流量統計/);
+  // Owner 2026-12-19：GA4 啟用（僅同意後），政策、告知、面板改為使用中寫法；不得出現 GA4「目前未啟用」
+  assert.match(pp, /Google Analytics 使用中<\/strong>：[^<]*您選擇「接受分析服務」後/);
+  assert.doesNotMatch(pp, /Google Analytics 目前未啟用/);
   const notice = (f) => (read(f).match(/<ul[^>]*data-privacy-notice="c19"[\s\S]*?<\/ul>/) || [''])[0].replace(/\s+/g, ' ');   // 各頁縮排不同：比較正規化後的內容（同 G12）
   const n0 = notice(FORMS[0]);
-  assert.match(n0, /Google Analytics 與 Microsoft Clarity 網站分析服務目前均未啟用/);   // C24 A2 Owner D-7
+  assert.match(n0, /本網站使用 Google Analytics 網站分析服務，僅在您同意後啟用（Microsoft Clarity 目前未啟用）/);
   for (const f of FORMS.slice(1)) assert.equal(notice(f), n0, f);
-  assert.match(read('assets/js/consent.js'), /Google Analytics 與 Microsoft Clarity 目前均未啟用，接受此選項也不會載入任何分析服務/);   // C24 A2 Owner D-7
+  assert.match(read('assets/js/consent.js'), /接受後，本網站會載入 Google Analytics 統計網站流量（不含表單內容）；Microsoft Clarity 目前未啟用/);
 });
 
 /* ---------------- RC-C24-CLEAN-BUILD-001 ---------------- */

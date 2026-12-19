@@ -72,7 +72,7 @@ const run = (env, src) => {
   return vm.runInContext(src, env.ctx);
 };
 const dataLayer = (env) => (env.win.dataLayer || []).map((a) => Array.prototype.slice.call(a));
-const record = (analytics, ts = Date.now(), policy = '2026-12-c23') => ({ v: 1, policy, analytics, ts });
+const record = (analytics, ts = Date.now(), policy = '2026-12-v2ga4') => ({ v: 1, policy, analytics, ts });
 
 /* ---------------- 同意狀態 ---------------- */
 
@@ -111,7 +111,7 @@ test('CONSENT-06／07 拒絕：保存 denied；從 unknown 拒絕不重新載入
 });
 
 test('CONSENT-15／16 政策版本變更或超過 180 天：視為尚未選擇並移除舊紀錄', () => {
-  for (const saved of [record('granted', Date.now() - 181 * DAY), record('granted', Date.now(), '2025-01-old'), { v: 2, analytics: 'granted', ts: Date.now(), policy: '2026-12-c23' }]) {
+  for (const saved of [record('granted', Date.now() - 181 * DAY), record('granted', Date.now(), '2025-01-old'), { v: 2, analytics: 'granted', ts: Date.now(), policy: '2026-12-v2ga4' }]) {
     const env = makeEnv({ saved });
     run(env, CONSENT_SRC);
     assert.equal(env.win.ClinicOSConsent.state(), 'unknown');
@@ -289,7 +289,7 @@ test('PAGE-03 三張表單告知：一致、含政策連結與同意說明；表
   const block = (f) => (read(f).match(/<ul data-privacy-notice="c19">[\s\S]*?<\/ul>/) || [''])[0].replace(/\s+/g, ' ');
   const a = block('contact.html');
   assert.ok(a.includes('<a href="/privacy.html">隱私權政策</a>'));
-  assert.ok(a.includes('並於您同意後才啟用'));   // C24 A2 Owner D-7：目前未啟用，日後啟用仍須同意
+  assert.ok(a.includes('僅在您同意後啟用'));   // Owner 2026-12-19：GA4 啟用，仍須同意
   assert.ok(a.includes('十二個月'));
   for (const f of FORMS) {
     assert.equal(block(f), a, f);
@@ -303,8 +303,8 @@ test('PAGE-03 三張表單告知：一致、含政策連結與同意說明；表
 });
 
 test('PAGE-04 consent.js 介面：接受與拒絕同一樣式、不預勾、不遮蔽整頁、文字符合指令；首頁遊戲邀請在選擇前不彈出', () => {
-  // C24 A2 Owner D-7：面板文字改為兩項分析服務目前均未啟用（不讓訪客誤以為同意會啟用）
-  assert.match(CONSENT_SRC, /我們使用必要的網站儲存技術維持網站功能。網站分析服務（Google Analytics、Microsoft Clarity）目前均未啟用；日後若啟用，會先更新說明，並在您同意後才使用。您可以隨時檢視或變更設定。/);
+  // Owner 2026-12-19：GA4 啟用 → 面板說明同意後使用 GA4；Clarity 仍未啟用
+  assert.match(CONSENT_SRC, /我們使用必要的網站儲存技術維持網站功能。經您同意後，本網站會使用 Google Analytics 統計網站流量（Microsoft Clarity 目前未啟用）。您可以隨時檢視或變更設定。/);
   assert.match(CONSENT_SRC, /class="consent__btn" type="button" data-consent-accept>接受分析服務/);
   assert.match(CONSENT_SRC, /class="consent__btn" type="button" data-consent-reject>拒絕非必要服務/);
   assert.doesNotMatch(CONSENT_SRC, /data-consent-analytics checked|id="consent-analytics" checked/, '分析勾選不得預先勾選');
@@ -376,7 +376,7 @@ test('GATE23-01 G13 目前通過；R8／R9 在 release 模式擋下（缺人工�
   for (const id of ['R8', 'R9']) assert.equal(release.results.find((r) => r.id === id).fail, true, id);
   const r8 = release.results.find((r) => r.id === 'R8').errors.join('\n');
   for (const id of ['R8-INFRA-LOGS', 'R8-LEGAL', 'R8-OWNER']) assert.match(r8, new RegExp(id));
-  assert.doesNotMatch(r8, /R8-PROVIDER-GA4/);   // C24 A2 Owner D-7：GA4 首發停用   // C24 ADDENDUM-01：Clarity 首發停用 → R8-PROVIDER-CLARITY 不列入
+  assert.match(r8, /R8-PROVIDER-GA4/);   // Owner 2026-12-19：GA4 啟用 → GA4 服務商證據恢復為必要   // C24 ADDENDUM-01：Clarity 首發停用 → R8-PROVIDER-CLARITY 不列入
 });
 
 test('GATE23-02 R9 視覺驗收綁定 density.css 指紋；所有證據齊備（暫存 fixture）時 R8／R9 放行', async () => {
