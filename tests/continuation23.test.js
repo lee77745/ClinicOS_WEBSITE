@@ -76,13 +76,13 @@ const record = (analytics, ts = Date.now(), policy = '2026-12-v2ga4') => ({ v: 1
 
 /* ---------------- 同意狀態 ---------------- */
 
-test('CONSENT-01／04 首次訪客：狀態 unknown；不建立任何分析 Cookie 或請求', () => {
+test('CONSENT-01／04 首次訪客（Owner 2026-12-29 告知型）：狀態 unknown；GA4 進站即載入一次；Clarity 仍需同意、不載入；本站程式不寫 Cookie', () => {
   const env = makeEnv();
   run(env, CONSENT_SRC); run(env, GA4_SRC); run(env, CLARITY_SRC);
   assert.equal(env.win.ClinicOSConsent.state(), 'unknown');
-  assert.equal(env.appended.length, 0, '沒有任何外部腳本');
-  assert.equal(env.win.gtag, undefined);
-  assert.equal(env.win.dataLayer, undefined);
+  assert.equal(env.win.ClinicOSConsent.analyticsAllowed(), true);
+  same(env.appended.map((e) => e.src), ['https://www.googletagmanager.com/gtag/js?id=G-EVWRZJ0137'], '只有 GA4，沒有 Clarity');
+  assert.equal(env.win.ClinicOSAnalytics.enabled, true);
   assert.equal(env.win.clarity, undefined);
   assert.equal(env.cookieWrites.length, 0);
 });
@@ -99,12 +99,14 @@ test('CONSENT-05／08 接受：只保存選擇、政策版本與時間；重新�
   assert.equal(again.win.ClinicOSConsent.state(), 'granted');
 });
 
-test('CONSENT-06／07 拒絕：保存 denied；從 unknown 拒絕不重新載入；重新整理後仍拒絕', () => {
+test('CONSENT-06／07 關閉（拒絕）：保存 denied；告知型從 unknown 關閉也重新載入（GA4 已在執行）；已關閉者再關閉不重新載入；重新整理後仍關閉、不載入', () => {
   const env = makeEnv();
   run(env, CONSENT_SRC);
   env.win.ClinicOSConsent.deny();
   assert.equal(env.win.ClinicOSConsent.state(), 'denied');
-  assert.equal(env.reloads.length, 0);
+  assert.equal(env.reloads.length, 1, 'Owner 2026-12-29：unknown 時 GA4 已執行，關閉後重新載入使其停止');
+  env.win.ClinicOSConsent.deny();
+  assert.equal(env.reloads.length, 1, '已關閉：不再重新載入');
   const again = makeEnv({ storage: env.win.localStorage });
   run(again, CONSENT_SRC); run(again, GA4_SRC); run(again, CLARITY_SRC);
   assert.equal(again.appended.length, 0);
@@ -122,7 +124,7 @@ test('CONSENT-15／16 政策版本變更或超過 180 天：視為尚未選擇�
   assert.equal(fresh.win.ClinicOSConsent.state(), 'granted');
 });
 
-test('CONSENT-17／18 儲存不可用或資料毀損：安全預設為未同意；選擇只在本頁有效', () => {
+test('CONSENT-17／18 儲存不可用或資料毀損：視為尚未選擇（告知型：GA4 預設執行）；關閉選擇只在本頁有效', () => {
   const broken = makeEnv({ storage: makeStorage({}, { broken: true }) });
   run(broken, CONSENT_SRC);
   assert.equal(broken.win.ClinicOSConsent.state(), 'unknown');
@@ -131,7 +133,7 @@ test('CONSENT-17／18 儲存不可用或資料毀損：安全預設為未同意�
   const corrupt = makeEnv({ storage: makeStorage({ clinicos_consent_v1: '{not json' }) });
   run(corrupt, CONSENT_SRC); run(corrupt, GA4_SRC);
   assert.equal(corrupt.win.ClinicOSConsent.state(), 'unknown');
-  assert.equal(corrupt.appended.length, 0);
+  assert.equal(corrupt.appended.length, 1, 'Owner 2026-12-29：告知型，unknown 預設載入 GA4');
 });
 
 test('CONSENT-11／13 撤回：通知監聽者、只清除本站分析 Cookie、重新載入頁面', () => {
@@ -150,10 +152,13 @@ test('CONSENT-11／13 撤回：通知監聽者、只清除本站分析 Cookie、
 
 /* ---------------- GA4 ---------------- */
 
-test('CONSENT-02／19 GA4：未同意、已拒絕、沒有 consent.js、非正式網域 → 一律不下載 gtag.js', () => {
+test('CONSENT-02／19 GA4（Owner 2026-12-29 告知型）：已關閉、沒有 consent.js、非正式網域 → 一律不下載 gtag.js；unknown 在正式網域會載入', () => {
+  const unknown = makeEnv();
+  run(unknown, CONSENT_SRC); run(unknown, GA4_SRC);
+  assert.equal(unknown.appended.length, 1, 'unknown：告知型預設載入');
   const cases = [
-    { name: 'unknown', env: makeEnv(), consent: true },
     { name: 'denied', env: makeEnv({ saved: record('denied') }), consent: true },
+    { name: 'local unknown', env: makeEnv({ href: 'http://127.0.0.1:4372/' }), consent: true },
     { name: 'no consent.js', env: makeEnv(), consent: false },
     { name: 'local granted', env: makeEnv({ href: 'http://127.0.0.1:4372/', saved: record('granted') }), consent: true },
     { name: 'onrender granted', env: makeEnv({ href: 'https://clinicos-website.onrender.com/', saved: record('granted') }), consent: true },
@@ -179,16 +184,17 @@ test('CONSENT-05／26／28／30 GA4：同意後只載入一次；Consent Mode �
   same(calls[0], ['consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]);
 });
 
-test('CONSENT-29 GA4：同意前的事件不暫存、不補送；同意後才開始送', () => {
+test('CONSENT-29 GA4（Owner 2026-12-29 告知型）：進站即送事件（含 contact_click）；關閉後不再送、不暫存；之後按接受也不重複初始化', () => {
   const env = makeEnv();
   run(env, CONSENT_SRC); run(env, GA4_SRC);
-  env.win.ClinicOSAnalytics.event('click_demo', { cta: 'home_hero' });
-  env.win.ClinicOSAnalytics.event('lead_submit', { form: 'contact' });
+  env.win.ClinicOSAnalytics.event('contact_click', { method: 'line', placement: 'mobile_line' });
+  same(dataLayer(env).filter((c) => c[0] === 'event'), [['event', 'contact_click', { method: 'line', placement: 'mobile_line' }]]);
   env.win.ClinicOSConsent.grant();
-  const kinds = dataLayer(env).map((c) => c[0]);
-  same(kinds, ['consent', 'js', 'set', 'config'], '同意前的事件沒有被補送');
+  same(dataLayer(env).filter((c) => c[0] === 'config').length, 1, '已在執行：接受不重複 config');
+  env.win.ClinicOSConsent.deny();
+  const before = dataLayer(env).length;
   env.win.ClinicOSAnalytics.event('click_demo', { cta: 'home_hero' });
-  same(dataLayer(env).filter((c) => c[0] === 'event'), [['event', 'click_demo', { cta: 'home_hero' }]]);
+  assert.equal(dataLayer(env).length, before, '關閉後不再送事件');
 });
 
 test('CONSENT-11／12 GA4：撤回後更新為 denied、設定官方停用旗標、之後不再送事件', () => {
@@ -289,7 +295,7 @@ test('PAGE-03 三張表單告知：一致、含政策連結與同意說明；表
   const block = (f) => (read(f).match(/<ul data-privacy-notice="c19">[\s\S]*?<\/ul>/) || [''])[0].replace(/\s+/g, ' ');
   const a = block('contact.html');
   assert.ok(a.includes('<a href="/privacy.html">隱私權政策</a>'));
-  assert.ok(a.includes('僅在您同意後啟用'));   // Owner 2026-12-19：GA4 啟用，仍須同意
+  assert.ok(a.includes('預設啟用，您可隨時透過頁尾「Cookie 設定」關閉'));   // Owner 2026-12-29：GA4 告知型，可關閉
   assert.ok(a.includes('十二個月'));
   for (const f of FORMS) {
     assert.equal(block(f), a, f);
@@ -302,17 +308,20 @@ test('PAGE-03 三張表單告知：一致、含政策連結與同意說明；表
   }
 });
 
-test('PAGE-04 consent.js 介面：接受與拒絕同一樣式、不預勾、不遮蔽整頁、文字符合指令；首頁遊戲邀請在選擇前不彈出', () => {
-  // Owner 2026-12-19：GA4 啟用 → 面板說明同意後使用 GA4；Clarity 仍未啟用
-  assert.match(CONSENT_SRC, /我們使用必要的網站儲存技術維持網站功能。經您同意後，本網站會使用 Google Analytics 統計網站流量（Microsoft Clarity 目前未啟用）。您可以隨時檢視或變更設定。/);
+test('PAGE-04 consent.js 介面（Owner 2026-12-29 告知型）：橫幅只告知（知道了＋Cookie 設定＋隱私權政策）、不遮蔽整頁、文字符合指令；勾選反映實際設定；首頁遊戲邀請在告知待處理時不彈出', () => {
+  assert.match(CONSENT_SRC, /var NOTICE_MODE = true;/);
+  assert.match(CONSENT_SRC, /我們使用必要的網站儲存技術維持網站功能，並使用 Google Analytics 統計網站流量（不含表單內容；Microsoft Clarity 目前未啟用）。如不希望被統計，可在「Cookie 設定」關閉網站分析。/);
+  assert.match(CONSENT_SRC, /class="consent__btn" type="button" data-consent-ack>知道了/);
+  // 事前同意型的接受／拒絕按鈕保留在程式（NOTICE_MODE 不是 true 時使用），同一樣式
   assert.match(CONSENT_SRC, /class="consent__btn" type="button" data-consent-accept>接受分析服務/);
   assert.match(CONSENT_SRC, /class="consent__btn" type="button" data-consent-reject>拒絕非必要服務/);
-  assert.doesNotMatch(CONSENT_SRC, /data-consent-analytics checked|id="consent-analytics" checked/, '分析勾選不得預先勾選');
-  assert.match(CONSENT_SRC, /\.checked = state\(\) === 'granted'/, '勾選狀態只反映訪客已做的選擇');
+  assert.match(CONSENT_SRC, /href="' \+ privacyHref\(\) \+ '">隱私權政策</, '保留隱私權政策連結');
+  assert.doesNotMatch(CONSENT_SRC, /data-consent-analytics checked|id="consent-analytics" checked/, '分析勾選不寫死在標記中');
+  assert.match(CONSENT_SRC, /\.checked = analyticsAllowed\(\)/, '勾選狀態只反映目前實際設定（告知型預設啟用）');
   const css = read('assets/css/consent.css');
   assert.doesNotMatch(css, /inset:\s*0|100vh|backdrop/, '不遮蔽整頁');
   assert.match(css, /min-height: 44px/);
-  assert.match(read('assets/js/site.js'), /ClinicOSConsent\.state\(\) === 'unknown'\) return;/);
+  assert.match(read('assets/js/site.js'), /cs\.promptPending\(\)/);
 });
 
 /* ---------------- 字型、視覺密度 ---------------- */
@@ -352,10 +361,11 @@ test('CSS-01 視覺密度：不用 zoom／scale；頁首 68／60px；按鈕與�
 
 /* ---------------- 隱私權政策 ---------------- */
 
-test('POLICY-01 政策反映實作：事先同意、撤回方式、同意紀錄 180 天、字型自行託管、未登記活動代碼記為其他', () => {
+test('POLICY-01 政策反映實作：GA4 告知與關閉（Owner 2026-12-29）、撤回方式、同意紀錄 180 天、字型自行託管、未登記活動代碼記為其他', () => {
   const html = read('privacy.html');
   const text = html.replace(/<[^>]+>/g, '');
-  for (const t of ['事先同意', '接受分析服務', 'Cookie 設定', '撤回前已傳送給分析服務的資料，本網站無法刪除', 'clinicos_consent_v1', '180 天',
+  assert.doesNotMatch(text, /在您選擇「接受分析服務」之前，本網站不載入任何網站分析服務/, 'GA4 已改為告知型，不得再宣稱事前同意');
+  for (const t of ['告知與關閉', '您進入網站時即會載入', 'Cookie 設定', '撤回前已傳送給分析服務的資料，本網站無法刪除', 'clinicos_consent_v1', '180 天',
     '廣告相關同意一律設為拒絕', '由本網站主機直接提供，不另連線第三方字型服務', '未登記的值一律以「其他」記錄']) assert.ok(text.includes(t), t);
   assert.doesNotMatch(html, /<dt class="details__term">Google Fonts<\/dt>/);
   // ADDENDUM-03 REV-02 規格變更：Cookie 清冊改為摘要表＋完整技術清冊（表格），服務提供者仍為 6 列 details__row

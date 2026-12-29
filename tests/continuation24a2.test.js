@@ -104,12 +104,14 @@ test('A2-D7-01 site.js 廣告來源紀錄：Owner 2026-12-19 維持 D-11 停用�
   assert.match(read('assets/js/clarity.js'), /window\.ClinicOSClarityLaunch = CLARITY_LAUNCH === true;[^\n]*\r?\n\s*if \(CLARITY_LAUNCH !== true\) return;/);
 });
 
-test('A2-D10-01 Owner 2026-12-19（取代 D-10）：GA4 啟用，首次進站主動詢問（AUTO_PROMPT = true）；頁尾入口保留；未選擇不等於同意；遊戲邀請在面板顯示時延後', () => {
+test('A2-D10-01 Owner 2026-12-29（告知型）：首次進站顯示告知一次（AUTO_PROMPT = true），按「知道了」後不再顯示且不寫成同意；頁尾入口保留；遊戲邀請在告知待處理時延後', () => {
   const c = read('assets/js/consent.js');
   assert.match(c, /var AUTO_PROMPT = true;/);
-  assert.match(c, /if \(AUTO_PROMPT === true && state\(\) === 'unknown'\) open\(false\);/);
+  assert.match(c, /if \(AUTO_PROMPT === true && state\(\) === 'unknown' && !\(NOTICE_MODE === true && noticeAcked\(\)\)\) open\(false\);/);
   assert.match(c, /closest\('\[data-consent-open\]'\)/);
   assert.match(c, /autoPrompt: AUTO_PROMPT === true/);
-  assert.match(read('assets/js/site.js'), /ClinicOSConsent\.autoPrompt === true && window\.ClinicOSConsent\.state\(\) === 'unknown'\) return;/);
+  assert.match(c, /function ackNotice\(\) \{[\s\S]*?NOTICE_KEY[\s\S]*?close\(\);\r?\n  \}/);
+  assert.doesNotMatch(c.match(/function ackNotice\(\) \{[\s\S]*?\r?\n  \}/)[0], /save\(|grant\(/, '知道了不等於同意');
+  assert.match(read('assets/js/site.js'), /typeof cs\.promptPending === 'function' \? cs\.promptPending\(\)/);
   for (const f of ['index.html', 'contact.html', 'privacy.html']) assert.match(read(f), /data-consent-open/, `${f} 頁尾入口`);
 });

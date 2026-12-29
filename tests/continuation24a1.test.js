@@ -107,13 +107,13 @@ test('A1-POL-01 政策、三張表單告知、同意面板：Clarity 寫成「�
   assert.match(pp, /Microsoft Clarity 目前未啟用/);
   assert.doesNotMatch(pp, /並使用 Microsoft Clarity 了解頁面使用情形|本網站使用 Microsoft Clarity/);
   // Owner 2026-12-19：GA4 啟用（僅同意後），政策、告知、面板改為使用中寫法；不得出現 GA4「目前未啟用」
-  assert.match(pp, /Google Analytics 使用中<\/strong>：[^<]*您選擇「接受分析服務」後/);
+  assert.match(pp, /Google Analytics 使用中<\/strong>：[^<]*您進入網站時即會載入[^<]*「Cookie 設定」關閉/);   // Owner 2026-12-29：告知型
   assert.doesNotMatch(pp, /Google Analytics 目前未啟用/);
   const notice = (f) => (read(f).match(/<ul[^>]*data-privacy-notice="c19"[\s\S]*?<\/ul>/) || [''])[0].replace(/\s+/g, ' ');   // 各頁縮排不同：比較正規化後的內容（同 G12）
   const n0 = notice(FORMS[0]);
-  assert.match(n0, /本網站使用 Google Analytics 網站分析服務，僅在您同意後啟用（Microsoft Clarity 目前未啟用）/);
+  assert.match(n0, /本網站使用 Google Analytics 網站分析服務，預設啟用，您可隨時透過頁尾「Cookie 設定」關閉（Microsoft Clarity 目前未啟用）/);
   for (const f of FORMS.slice(1)) assert.equal(notice(f), n0, f);
-  assert.match(read('assets/js/consent.js'), /接受後，本網站會載入 Google Analytics 統計網站流量（不含表單內容）；Microsoft Clarity 目前未啟用/);
+  assert.match(read('assets/js/consent.js'), /本網站使用 Google Analytics 統計網站流量（不含表單內容），預設啟用；取消勾選並儲存即可關閉。Microsoft Clarity 目前未啟用。/);   // Owner 2026-12-29：告知型
 });
 
 /* ---------------- RC-C24-CLEAN-BUILD-001 ---------------- */

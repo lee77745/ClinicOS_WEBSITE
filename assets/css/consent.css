@@ -71,6 +71,10 @@
   body.has-consent .float-launcher,
   body.has-consent .v2-mcta,
   body.has-consent .mobile-chapter-pager { visibility: hidden; }
+  /* Owner 2026-12-29 告知型（FB 廣告量測）：底部諮詢／LINE 固定列與章節翻頁列保持可見，告知卡片放在固定列上方 */
+  body.has-consent-notice .consent { bottom: calc(64px + env(safe-area-inset-bottom) + 8px); max-height: calc(80vh - 72px); }
+  body.has-consent-notice .v2-mcta,
+  body.has-consent-notice .mobile-chapter-pager { visibility: visible; }
 }
 /* 手機選單開啟時，選單優先 */
 body.is-locked .consent { display: none; }

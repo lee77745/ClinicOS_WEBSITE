@@ -173,7 +173,7 @@ test('A4-ATTR-08 前端受控清冊與伺服器清冊完全相同（url-guard.js
   const block = URL_GUARD_SRC.slice(URL_GUARD_SRC.indexOf('var CONTROLLED = {'), URL_GUARD_SRC.indexOf('};', URL_GUARD_SRC.indexOf('var CONTROLLED = {')) + 2);
   const ctl = vm.runInNewContext(block.replace('var CONTROLLED =', 'CONTROLLED =') + ';CONTROLLED', {});
   assert.deepEqual(JSON.parse(JSON.stringify(ctl)), JSON.parse(JSON.stringify(policy.CONTROLLED)));
-  assert.deepEqual(policy.CONTROLLED.utm_campaign, [], 'OD-C23-02：不建立活動代碼清冊');
+  assert.deepEqual(policy.CONTROLLED.utm_campaign, ['clinicos'], 'Owner 2026-12-29：活動代碼清冊只有 FB 廣告 clinicos');
 });
 
 /* ---------------- 伺服器端整理（前端可被繞過） ---------------- */

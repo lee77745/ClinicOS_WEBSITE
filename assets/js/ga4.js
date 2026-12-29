@@ -16,8 +16,8 @@
      page_referrer 只保留來源網域（站內來源保留路徑）。
    - 不啟用 Google 信號與廣告個人化；Consent Mode 只授予 analytics_storage，廣告類一律 denied。
 
-   C23 事前同意：只有「正式網域」且「訪客已同意網站分析」（consent.js）才下載 gtag.js。
-   同意前不載入、不送事件、不暫存事件待補送；撤回後停止送出並以官方停用旗標關閉。
+   Owner 2026-12-29：由 C23 事前同意改為「告知＋可關閉」——正式網域進站即載入 gtag.js；
+   訪客在「Cookie 設定」關閉網站分析後不再載入，已載入時停止送出並以官方停用旗標關閉。
    C23 ADDENDUM-05（OD-A4-01）：另須 url-guard.js 已把瀏覽器網址清理完成（ClinicOSUrlGuard.safe()），
    清理失敗或沒有 url-guard.js 時不載入；受控清冊由 url-guard.js 提供。
    ===================================================================== */
@@ -80,7 +80,7 @@
   }
 
   /* C23 ADDENDUM-05：網址已由 url-guard.js 清理（不再帶 utm_*）。page_location ＝ 清理後的網址路徑，
-     加上 url-guard.js 到站時已分類的受控來源（只有已同意的訪客才有）；不以原始網址作為替代來源。 */
+     加上 url-guard.js 到站時已分類的受控來源（未關閉網站分析的訪客才有）；不以原始網址作為替代來源。 */
   function pageLocationNow() {
     var base = cleanLocation(window.location.href);
     if (!base) return '';
@@ -120,6 +120,7 @@
     clinic_checkup_lead_submit: {},
     clinic_checkup_demo_click: {},
     clinic_checkup_floating_click: {},
+    contact_click: { method: /^(?:line|form)$/, placement: TOKEN },   // Owner 2026-12-29：諮詢／LINE 按鈕點擊（FB 廣告成效）
   };
 
   /* 回傳過濾後的參數；事件不在白名單回傳 null。 */
@@ -138,13 +139,15 @@
   var active = false;
   var started = false;
 
-  function consentGranted() {
-    try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted'); } catch (e) { return false; }
+  /* Owner 2026-12-29（FB 廣告量測）：改為「告知＋可關閉」——進站即計數，不再以同意作為載入前提；
+     訪客在「Cookie 設定」明確關閉網站分析（state() === 'denied'）時不載入。沒有 consent.js 時仍不載入（fail-closed）。 */
+  function analyticsAllowed() {
+    try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() !== 'denied'); } catch (e) { return false; }
   }
 
-  /* C23 ADDENDUM-05 初始化順序：同意有效 → url-guard.js 已完成網址清理且目前網址符合規格 → 正式網域 → 才載入。 */
+  /* 初始化順序：未關閉網站分析 → url-guard.js 已完成網址清理且目前網址符合規格 → 正式網域 → 才載入。 */
   function start() {
-    if (GA4_LAUNCH !== true || started || !hostAllowed || !consentGranted() || !urlSafe()) return;
+    if (GA4_LAUNCH !== true || started || !hostAllowed || !analyticsAllowed() || !urlSafe()) return;
     started = true;
     var existing = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js"]');
     /* 頁面已有其他 gtag.js（例如誤把舊版 inline 片段帶回來）：不重複初始化，
@@ -192,7 +195,7 @@
 
   start();
   if (window.ClinicOSConsent) {
-    window.ClinicOSConsent.onChange(function (value) { if (value === 'granted') start(); else stop(); });
+    window.ClinicOSConsent.onChange(function (value) { if (value === 'denied') stop(); else start(); });
   }
 
   function event(name, params) {

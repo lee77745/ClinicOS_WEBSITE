@@ -157,40 +157,58 @@ test('A5-URL-05 清理失敗（History API 不可用／拋出例外／呼叫後�
 
 const AD = `https://clinicos.com.tw/intro/?utm_source=Facebook&utm_medium=cpc&utm_campaign=${encodeURIComponent(FAKE.name)}&utm_term=${FAKE.phone}&gclid=abc&email=${encodeURIComponent(FAKE.email)}`;
 
-test('A5-CONS-01 UNKNOWN／DENIED／同意到期／政策版本變更：網址清理、不分類、不保存、不載入分析服務', () => {
-  const variants = [
-    ['unknown', {}], ['denied', { consent: 'denied' }],
-    ['expired', { consent: 'granted', ts: Date.now() - 181 * DAY }], ['policy', { consent: 'granted', policy: '2025-old' }],
-  ];
+test('A5-CONS-01 DENIED（已關閉網站分析）：網址清理、不分類、不保存、不載入分析服務', () => {
+  const p = page({ href: AD, consent: 'denied' });
+  assert.equal(p.win.location.href, 'https://clinicos.com.tw/intro/');
+  assert.equal(p.guard.landingTags(), null);
+  assert.equal(p.first(), null);
+  assert.equal(p.last(), null);
+  same(p.loaded(), []);
+  assert.equal(p.win.__attr.describe(), '');
+});
+
+test('A5-CONS-01b Owner 2026-12-29 告知型：UNKNOWN／同意到期／政策版本變更 → 網址清理、分類受控來源、只載入 GA4（page_location 帶受控來源）；不建立廣告來源紀錄、Clarity 不載入', () => {
+  const variants = [['unknown', {}], ['expired', { consent: 'granted', ts: Date.now() - 181 * DAY }], ['policy', { consent: 'granted', policy: '2025-old' }]];
   for (const [name, o] of variants) {
     const p = page(Object.assign({ href: AD }, o));
     assert.equal(p.win.location.href, 'https://clinicos.com.tw/intro/', name);
-    assert.equal(p.guard.landingTags(), null, name);
-    assert.equal(p.first(), null, name);
+    same(p.guard.landingTags(), { utm_source: 'facebook', utm_medium: 'cpc', utm_campaign: 'other' }, name);
+    same(p.loaded(), [GTAG], name);
+    const set = p.dataLayer().find((c) => c[0] === 'set')[1];
+    assert.equal(set.page_location, 'https://clinicos.com.tw/intro/?utm_source=facebook&utm_medium=cpc&utm_campaign=other', name);
+    assert.equal(p.first(), null, `${name}：廣告來源紀錄（D-11）仍只限到站時已同意`);
     assert.equal(p.last(), null, name);
-    same(p.loaded(), [], name);
-    assert.equal(p.win.__attr.describe(), '', name);
   }
 });
 
-test('A5-CONS-02 首次到站後接受：開始分析，但網址已清理、page_location 不含任何來源；不補記來源、不補送事件', () => {
+test('A5-CONS-01c Owner 2026-12-29：FB 廣告網址 utm_source=facebook&utm_medium=cpc&utm_campaign=clinicos → GA4 page_location 完整保留三個受控值（不被網址清理洗掉）', () => {
+  const p = page({ href: 'https://clinicos.com.tw/?utm_source=facebook&utm_medium=cpc&utm_campaign=clinicos&fbclid=XYZ' });
+  assert.equal(p.win.location.href, 'https://clinicos.com.tw/', '瀏覽器網址仍清理（fbclid 等移除）');
+  const cfg = p.dataLayer().find((c) => c[0] === 'config');
+  assert.equal(cfg[2].page_location, 'https://clinicos.com.tw/?utm_source=facebook&utm_medium=cpc&utm_campaign=clinicos');
+  assert.doesNotMatch(JSON.stringify(p.dataLayer()), /fbclid|XYZ/);
+});
+
+test('A5-CONS-02 首次到站（unknown）後接受：GA4 已在到站時載入且帶受控來源、事件照常送出；接受後才載入 Clarity；不補記廣告來源紀錄', () => {
   const p = page({ href: AD });
   p.win.ClinicOSAnalytics.event('click_demo', { cta: 'home_hero' });
+  same(p.dataLayer().filter((c) => c[0] === 'event'), [['event', 'click_demo', { cta: 'home_hero' }]]);
   p.win.ClinicOSConsent.grant();
   same(p.loaded(), [GTAG, CLARITY]);
   const set = p.dataLayer().find((c) => c[0] === 'set')[1];
-  assert.equal(set.page_location, 'https://clinicos.com.tw/intro/');
-  same(p.dataLayer().map((c) => c[0]), ['consent', 'js', 'set', 'config'], '同意前的事件不補送');
+  assert.equal(set.page_location, 'https://clinicos.com.tw/intro/?utm_source=facebook&utm_medium=cpc&utm_campaign=other');
+  assert.equal(p.dataLayer().filter((c) => c[0] === 'config').length, 1, '不重複初始化');
   assert.equal(p.first(), null);
   assert.equal(p.last(), null);
 });
 
-test('A5-CONS-03 首次到站後拒絕：不載入、不保存；網站功能不受影響', () => {
+test('A5-CONS-03 首次到站（unknown）後關閉：GA4 已載入 → 停止並重新載入；不保存來源；網站功能不受影響', () => {
   const p = page({ href: AD });
+  same(p.loaded(), [GTAG]);
   p.win.ClinicOSConsent.deny();
-  same(p.loaded(), []);
   assert.equal(p.first(), null);
-  assert.equal(p.reloads.length, 0, '從 unknown 拒絕不需重新載入');
+  assert.equal(p.reloads.length, 1, '告知型：關閉時 GA4 已在執行，重新載入使其停止');
+  assert.equal(p.guard.landingTags(), null, '關閉後丟棄本頁分類');
 });
 
 test('A5-CONS-04 GRANTED 到站：先分類（受控值）→ 清理網址 → 確認 → 才載入 GA4／Clarity；分析服務只看到受控值', () => {

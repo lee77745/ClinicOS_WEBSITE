@@ -107,8 +107,12 @@
     }
     /* C23 ADDENDUM-05：網址在 site.js 執行前已由 url-guard.js 清理；來源只取 url-guard.js 到站時
        （已同意）分類好的受控值，不再讀取網址。到站時尚未同意者沒有分類結果，之後按「接受」也不補記這一次來源。 */
+    /* Owner 2026-12-29：url-guard.js 改為告知型（未關閉即分類，供 GA4 歸因）；廣告來源「紀錄」（內部通知用，D-11 停用中）
+       仍維持原規則——只有到站時已同意者才記錄，到站後才按接受不補記。 */
+    var arrivalGranted = false;
+    try { arrivalGranted = !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted'); } catch (e) { arrivalGranted = false; }
     function capture() {
-      if (!granted()) return;
+      if (!granted() || !arrivalGranted) return;
       var guard = window.ClinicOSUrlGuard;
       var tags = guard && typeof guard.landingTags === 'function' ? guard.landingTags() : null;
       if (!tags) return;
@@ -227,11 +231,17 @@
       track('click_expert_site', { placement: a.getAttribute('data-expert-link') || 'other' });
       return;
     }
-    if (/^https:\/\/lin\.ee\//i.test(href)) { track('click_line'); return; }
+    /* Owner 2026-12-29（FB 廣告量測）：任何諮詢（預約展示／聯絡頁）或 LINE 連結點擊另送 contact_click（method：line／form；placement：固定代碼） */
+    if (/^https:\/\/lin\.ee\//i.test(href)) {
+      track('click_line');
+      track('contact_click', { method: 'line', placement: a.getAttribute('data-cta') || 'other' });
+      return;
+    }
     if (/(^|\/)game\/?(\?|#|$)/.test(href)) { track('start_game'); return; }
     if (/(^|\/)clinic\/?(\?|#|$)/.test(href)) { track('view_system', { target: 'clinic_3d' }); return; }
     if (/(^|\/)contact(\.html)?(\?|#|$)|#lead-form$|#start-form$/.test(href)) {
       track('click_demo', { cta: a.getAttribute('data-cta') || 'other' });   // 只用固定代碼，不送按鈕文字
+      track('contact_click', { method: 'form', placement: a.getAttribute('data-cta') || 'other' });
     }
   }, true);
 
@@ -581,7 +591,11 @@
     if (path !== '' && path !== '/index') return;            // 首頁才自動邀請
     // C23：Cookie 選擇尚未完成時不自動彈出，避免與同意橫幅重疊（做出選擇後的下一次造訪才邀請）
     // C24 FINAL RELEASE Owner D-10：面板不再主動顯示時，就沒有重疊問題 → 只在面板會主動顯示時才延後邀請
-    try { if (window.ClinicOSConsent && window.ClinicOSConsent.autoPrompt === true && window.ClinicOSConsent.state() === 'unknown') return; } catch (e) { /* ignore */ }
+    // Owner 2026-12-29 告知型：按「知道了」後 state 仍為 unknown → 改以 promptPending()（面板仍待處理）判斷
+    try {
+      var cs = window.ClinicOSConsent;
+      if (cs && (typeof cs.promptPending === 'function' ? cs.promptPending() : (cs.autoPrompt === true && cs.state() === 'unknown'))) return;
+    } catch (e) { /* ignore */ }
 
     var store = null;
     try {
@@ -1076,6 +1090,7 @@
     if (/^\/intro\//.test(p) && !localForm) target = '../contact.html#start-form';
     var label = '預約免費產品展示';
     var formEl = localForm || document.getElementById('start-form');
+    var OFFICIAL_LINE = 'https://lin.ee/sp5MbgH';
 
     var cta;
     var pager = document.querySelector('.mobile-chapter-pager');
@@ -1087,6 +1102,16 @@
       cta.textContent = label;
       var next = pager.querySelector('.mobile-chapter-pager__link--next');
       pager.insertBefore(cta, next || null);
+      /* Owner 2026-12-29（FB 廣告量測）：章節頁底部也提供 LINE（緊接在預約展示之後） */
+      var lineInline = document.createElement('a');
+      lineInline.className = 'v2-mcta__line v2-mcta__line--inline';
+      lineInline.href = OFFICIAL_LINE;
+      lineInline.target = '_blank';
+      lineInline.rel = 'noopener noreferrer';
+      lineInline.setAttribute('data-cta', 'mobile_line');
+      lineInline.setAttribute('aria-label', 'LINE 詢問（官方 LINE，另開視窗）');
+      lineInline.textContent = 'LINE';
+      pager.insertBefore(lineInline, next || null);
       pager.classList.add('has-v2-cta');
     } else {
       cta = document.createElement('div');
@@ -1095,10 +1120,24 @@
       cta.setAttribute('aria-label', '預約免費產品展示');
       cta.innerHTML =
         '<a class="v2-mcta__main" data-cta="mobile_fixed" href="' + target + '">' + label + '</a>' +
-        '<a class="v2-mcta__line" href="https://lin.ee/sp5MbgH" target="_blank" rel="noopener noreferrer">LINE 詢問</a>';
+        '<a class="v2-mcta__line" data-cta="mobile_line" href="' + OFFICIAL_LINE + '" target="_blank" rel="noopener noreferrer">LINE 詢問</a>';
       document.body.appendChild(cta);
       document.body.classList.add('has-v2-mcta-bar');
     }
+
+    /* Owner 2026-12-29（FB 廣告量測）：桌機（≥ 900px）固定左下角「LINE 諮詢」；諮詢入口沿用頁首固定的「預約免費產品展示」。
+       手機版由上方固定底部 CTA 提供（v2.css 只在 ≥ 900px 顯示本按鈕）。頁首 CTA 補固定代碼供 contact_click 的 placement 使用。 */
+    var headerCta = document.querySelector('.header__cta');
+    if (headerCta && !headerCta.getAttribute('data-cta')) headerCta.setAttribute('data-cta', 'header');
+    var dline = document.createElement('a');
+    dline.className = 'v2-dline';
+    dline.href = OFFICIAL_LINE;
+    dline.target = '_blank';
+    dline.rel = 'noopener noreferrer';
+    dline.setAttribute('data-cta', 'desktop_line');
+    dline.setAttribute('aria-label', 'LINE 諮詢（官方 LINE，另開視窗）');
+    dline.textContent = 'LINE 諮詢';
+    document.body.appendChild(dline);
 
     if (formEl && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {

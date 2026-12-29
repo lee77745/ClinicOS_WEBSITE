@@ -618,7 +618,11 @@ function gateConsentTech(root, files) {
   }
   for (const js of ['ga4.js', 'clarity.js']) {
     const src = readFileSync(join(root, 'assets', 'js', js), 'utf8');
-    if (!/ClinicOSConsent\.state\(\) === 'granted'/.test(src)) errors.push(`${js}：沒有以 Cookie 同意作為載入條件`);
+    /* Owner 2026-12-29（FB 廣告量測）：GA4 改為告知型（進站即載入），但訪客關閉網站分析（state() === 'denied'）時必須不載入；
+       Clarity 仍為事前同意（state() === 'granted'）。 */
+    if (js === 'ga4.js') {
+      if (!/ClinicOSConsent\.state\(\) !== 'denied'/.test(src) || !/!analyticsAllowed\(\)/.test(src)) errors.push(`${js}：沒有以「訪客未關閉網站分析」作為載入條件`);
+    } else if (!/ClinicOSConsent\.state\(\) === 'granted'/.test(src)) errors.push(`${js}：沒有以 Cookie 同意作為載入條件`);
     if (!/ClinicOSUrlGuard/.test(src) || !/!urlSafe\(\)/.test(src)) errors.push(`${js}：沒有以網址清理完成（url-guard.js）作為載入條件`);
   }
   if (!existsSync(join(root, 'assets', 'js', 'url-guard.js'))) errors.push('assets/js/url-guard.js：網址資料保護模組不存在');

@@ -28,7 +28,7 @@
   var CONTROLLED = {
     utm_source: ['google', 'facebook', 'instagram', 'line', 'youtube', 'threads', 'linkedin', 'newsletter', 'email', 'stephen', 'clinicos', 'qr'],
     utm_medium: ['cpc', 'ppc', 'paid_social', 'social', 'email', 'referral', 'organic', 'display', 'video', 'qr', 'offline', 'sms'],
-    utm_campaign: [],   // OD-C23-02：不建立活動代碼清冊；一律記為 other
+    utm_campaign: ['clinicos'],   // Owner 2026-12-29：FB 廣告活動代碼 clinicos；其他一律記為 other
   };
   function controlledUtm(key, value) {
     if (!Object.prototype.hasOwnProperty.call(CONTROLLED, key)) return '';
@@ -101,11 +101,13 @@
     return true;
   }
 
+  /* Owner 2026-12-29（FB 廣告量測）：改為「告知＋可關閉」——未關閉網站分析（state() !== 'denied'）即分類受控來源，
+     讓 GA4 能歸因廣告來源；明確關閉者不分類。沒有 consent.js 時不分類（fail-closed）。 */
   function granted() {
-    try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() === 'granted'); } catch (e) { return false; }
+    try { return !!(window.ClinicOSConsent && window.ClinicOSConsent.state() !== 'denied'); } catch (e) { return false; }
   }
 
-  /* ---------- 到站處理：先分類（僅限已同意），再清理 ---------- */
+  /* ---------- 到站處理：先分類（未關閉網站分析者），再清理 ---------- */
   var tags = null;
   if (granted()) {
     try {
@@ -116,9 +118,9 @@
     } catch (e) { tags = null; }
   }
   sanitize();
-  /* 撤回（或任何非 granted）時立即丟棄本次分類；之後重新同意也不復原 */
+  /* 關閉網站分析時立即丟棄本次分類；之後重新開啟也不復原 */
   try {
-    if (window.ClinicOSConsent) window.ClinicOSConsent.onChange(function (value) { if (value !== 'granted') tags = null; });
+    if (window.ClinicOSConsent) window.ClinicOSConsent.onChange(function (value) { if (value === 'denied') tags = null; });
   } catch (e) { /* ignore */ }
   try {
     window.addEventListener('hashchange', sanitize);

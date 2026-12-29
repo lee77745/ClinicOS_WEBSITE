@@ -93,11 +93,15 @@ test('C24-URL-02 已同意：/game/?mode=three 帶廣告參數 → 清理後保�
   assert.doesNotMatch(JSON.stringify(p.dataLayer()), /mode=|utm_term|example\.invalid|0900000000/);
 });
 
-test('C24-URL-03 尚未選擇／已拒絕／過期／政策版本不同：GAME 與 3D 都不載入 GA4、不保存來源；網址照樣清理', () => {
+test('C24-URL-03 Owner 2026-12-29 告知型：已關閉 → GAME 與 3D 都不載入 GA4；尚未選擇／政策版本不同 → 載入一次且帶受控來源；都不保存來源紀錄、網址照樣清理', () => {
   for (const app of ['game', 'clinic']) {
-    for (const opt of [{}, { consent: 'denied' }, { consent: 'granted', policy: '2025-old' }]) {
+    const off = appPage({ href: `https://clinicos.com.tw/${app}/?utm_source=google&utm_medium=cpc`, consent: 'denied' });
+    assert.equal(off.log.length, 0, `${app} denied 不得載入分析`);
+    assert.equal(off.win.location.href, `https://clinicos.com.tw/${app}/`);
+    for (const opt of [{}, { consent: 'granted', policy: '2025-old' }]) {
       const p = appPage({ href: `https://clinicos.com.tw/${app}/?utm_source=google&utm_medium=cpc`, ...opt });
-      assert.equal(p.log.length, 0, `${app} ${JSON.stringify(opt)} 不得載入分析`);
+      assert.deepEqual(p.log, ['script:https://www.googletagmanager.com/gtag/js?id=G-EVWRZJ0137'], `${app} ${JSON.stringify(opt)} 告知型載入一次`);
+      assert.equal(p.dataLayer().find((a) => a[0] === 'config')[2].page_location, `https://clinicos.com.tw/${app}/?utm_source=google&utm_medium=cpc`);
       assert.equal(p.win.location.href, `https://clinicos.com.tw/${app}/`);
       assert.equal(p.ls.getItem('clinicos_attr_first_v1'), null);
     }
